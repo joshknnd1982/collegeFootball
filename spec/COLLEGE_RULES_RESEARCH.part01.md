@@ -236,6 +236,8 @@ So a kick from a college hash has an opening about 8 percent narrower at 20 yard
 
 ## 7. Still not verified, and the session that settles each
 
+Each has a default in D-1032 (question Q-1042) so no work waits for it.
+
 - The CCCAA's playing rules (UNVERIFIED; C12.4 reads its Bylaw 4).
 - The replay runoff with fewer than 10 seconds left (not in the book; UNVERIFIED; C2.2 decides a default, the NFL ends the period).
 - Who chooses first in the odd extra periods from the third (INFERRED: the toss winner; C2.2 records it as a decision).
@@ -246,5 +248,5 @@ So a kick from a college hash has an opening about 8 percent narrower at 20 yard
 - Whether a challenge "succeeds" when only the spot moves and the first down does not change (UNVERIFIED; part 8; C2.2 decides).
 - Appendix F's signal pictures 11 to 14 (the text lost the pictures; their pairing INFERRED; part 8; only the crew's words use them).
 - The green dot's first year (UNVERIFIED; words only).
-- Overturned targeting fouls not counted toward the season's progression (INFERRED; C2.2).
+- Overturned targeting fouls not counted toward the season's progression (INFERRED; supported by [N26C], which speaks of upheld fouls; D-1032).
 - Every claim of parts 2 to 8 that the lead did not check is the helper's reading with its address: the rules audit (C3.9) reads each against the book.
