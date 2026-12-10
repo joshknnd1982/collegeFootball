@@ -46,7 +46,7 @@ def test_every_help_piece_is_a_string_of_its_procedure():
 
 
 def test_the_help_module_is_what_the_generator_writes_from_the_lifted_code():
-    script = need(GAME_ROOT / "work" / "make_help_texts_s74a.py")
+    script = need(GAME_ROOT / "game" / "tools" / "make_help_texts_s74a.py")       # C0.3: in the repository (the lifted code under work\lift is not)
     need(GAME_ROOT / "work" / "lift")
     spec = importlib.util.spec_from_file_location("make_help_texts_s74a", script)
     generator = importlib.util.module_from_spec(spec)

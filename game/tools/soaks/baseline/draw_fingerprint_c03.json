@@ -1,0 +1,32 @@
+{
+ "classic_2034": {
+  "draws": 4327,
+  "sha256": "c0cc2bb1c1d5c64e0f1f448d85a0ab556108ced82b7cd620ca83b8495dee4d11",
+  "scores": "(28, 39)"
+ },
+ "classic_11": {
+  "draws": 4211,
+  "sha256": "7c4924f0c28f4771ccf839e78280df335b5f4e91d34debd6f49c186f67689abf",
+  "scores": "(20, 23)"
+ },
+ "classic_77": {
+  "draws": 4373,
+  "sha256": "fa354a9c15099907ad75145c4d92fe35aaf570cfa1c47a13ceaf68037ec2788a",
+  "scores": "(3, 47)"
+ },
+ "nfl_2034": {
+  "draws": 5896,
+  "sha256": "bdd82dcdb8f755ce50c7b307f21d3659a37b5a487bb9ac4f610e0cbf66456f73",
+  "scores": "(21, 27)"
+ },
+ "nfl_11": {
+  "draws": 5734,
+  "sha256": "cd56a5002e8697349306085e4c3c093c9a6fcc7707391e8ebee60f38809acbeb",
+  "scores": "(27, 26)"
+ },
+ "nfl_77": {
+  "draws": 5657,
+  "sha256": "74550ade9688ce1f769fd8250aed89bd61a94a919cf62a1d4c86cb8452995722",
+  "scores": "(20, 16)"
+ }
+}

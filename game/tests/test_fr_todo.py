@@ -248,7 +248,7 @@ def test_the_frozen_plan_names_a_style_or_classic_for_every_opponent_style():
 
 
 def test_the_frozen_plan_is_what_the_script_with_the_yardstick_works_out():
-    path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "work", "make_game_plan_sx8e.py")
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "make_game_plan_sx8e.py")       # C0.3: in the repository
     if not os.path.exists(path):
         pytest.skip("the script is not here")
     spec = importlib.util.spec_from_file_location("make_game_plan_sx8e", path)
