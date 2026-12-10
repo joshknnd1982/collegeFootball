@@ -1,0 +1,267 @@
+team	level	stadium	city	state	capacity	surface	roof	elevation_m	tag
+University of Central Florida	FBS	Acrisure Bounce House	Orlando	FL	44206	natural grass	open		SRC-SECONDARY
+University of Pittsburgh	FBS	Acrisure Stadium	Pittsburgh	PA	68400	natural grass	open		SRC-SECONDARY
+New Mexico State University	FBS	Aggie Memorial Stadium	Las Cruces	NM	28853	artificial turf	open	1208	SRC-SECONDARY; elevation USGS
+University of Texas at San Antonio	FBS	Alamodome	San Antonio	TX	64000	artificial turf	dome		SRC-SECONDARY
+University of Washington	FBS	Husky Stadium	Seattle	WA	70083	artificial turf	open		SRC-SECONDARY
+Boise State University	FBS	Albertsons Stadium	Boise	ID	36387	artificial turf	open	823	SRC-SECONDARY; elevation USGS
+Wake Forest University	FBS	Allegacy Federal Credit Union Stadium	Winston-Salem	NC	31500	artificial turf	open		SRC-SECONDARY
+University of Nevada, Las Vegas	FBS	Allegiant Stadium	Paradise	NV	65000	artificial turf	dome	666	SRC-SECONDARY; elevation USGS
+Georgia Southern University	FBS	Allen E. Paulson Stadium	Statesboro	GA	25000	artificial turf	open		SRC-SECONDARY
+Boston College	FBS	Alumni Stadium	Chestnut Hill	MA	44500	artificial turf	open		SRC-SECONDARY
+Texas Christian University	FBS	Amon G. Carter Stadium	Fort Worth	TX	47000	natural grass	open	186	SRC-SECONDARY
+Liberty University	FBS	Arthur L. Williams Stadium	Lynchburg	VA	25000	artificial turf	open		SRC-SECONDARY
+Oregon State University	FBS	Autzen Stadium	Eugene	OR	54000	artificial turf	open	128	SRC-SECONDARY
+East Carolina University	FBS	Dowdy–Ficklen Stadium	Greenville	NC	51000	natural grass	open		SRC-SECONDARY
+Pennsylvania State University	FBS	Beaver Stadium	University Park	PA	106572	natural grass	open	351	SRC-SECONDARY
+Tulane University	FBS	Yulman Stadium	New Orleans	LA	30000	artificial turf	open		SRC-SECONDARY
+Kansas State University	FBS	Bill Snyder Family Football Stadium	Manhattan	KS	50000	artificial turf	open		SRC-SECONDARY
+U.S. Military Academy	FBS	Michie Stadium	West Point	NY	30000	artificial turf	open	102	SRC-SECONDARY
+Florida State University	FBS	Doak Campbell Stadium	Tallahassee	FL	67277	natural grass	open		SRC-SECONDARY
+Georgia Institute of Technology	FBS	Bobby Dodd Stadium	Atlanta	GA	51913	artificial turf	open		SRC-SECONDARY
+Oklahoma State University	FBS	Boone Pickens Stadium	Stillwater	OK	52305	artificial turf	open	274	SRC-SECONDARY
+James Madison University	FBS	Bridgeforth Stadium	Harrisonburg	VA	24877	artificial turf	open	396	SRC-SECONDARY
+Northern Illinois University	FBS	Huskie Stadium	DeKalb	IL	28211	artificial turf	open	265	SRC-SECONDARY
+Duke University	FBS	Wallace Wade Stadium	Durham	NC	35018	artificial turf	open		SRC-SECONDARY
+Coastal Carolina University	FBS	Brooks Stadium	Conway	SC	21000	artificial turf	open		SRC-SECONDARY
+Jacksonville State University	FBS	AmFirst Stadium	Jacksonville	AL	22500	artificial turf	open		SRC-SECONDARY
+University of Louisiana at Lafayette	FBS	Our Lady of Lourdes Stadium	Lafayette	LA	30000	artificial turf	open		SRC-SECONDARY
+University of California, Berkeley	FBS	California Memorial Stadium	Berkeley	CA	62467	artificial turf	open	125	SRC-SECONDARY
+University of Wisconsin-Madison	FBS	Camp Randall Stadium	Madison	WI	76057	artificial turf	open	268	SRC-SECONDARY
+University of Virginia	FBS	Scott Stadium	Charlottesville	VA	61500	natural grass	open		SRC-SECONDARY
+The University of Southern Mississippi	FBS	Renasant Stadium	Hattiesburg	MS	36000	artificial turf	open		SRC-SECONDARY
+Arizona State University	FBS	Casino Del Sol Stadium	Tucson	AZ	50782	artificial turf	open	741	SRC-SECONDARY; elevation USGS
+San Jose State University	FBS	CEFCU Stadium	San Jose	CA	18203	artificial turf	open	30	SRC-SECONDARY
+Arkansas State University	FBS	Centennial Bank Stadium	Jonesboro	AR	30406	artificial turf	open		SRC-SECONDARY
+Georgia State University	FBS	Center Parc Stadium	Atlanta	GA	24333	artificial turf	open		SRC-SECONDARY
+University of Hawaii, Manoa	FBS	Clarence T. C. Ching Athletics Complex	Honolulu	HI	15194	artificial turf	open		SRC-SECONDARY
+University of Texas at Austin	FBS	Darrell K Royal–Texas Memorial Stadium	Austin	TX	100119	artificial turf	open		SRC-SECONDARY
+University of North Texas	FBS	DATCU Stadium	Denton	TX	30100	artificial turf	open		SRC-SECONDARY
+University of Kansas	FBS	David Booth Kansas Memorial Stadium	Lawrence	KS	32000	artificial turf	open		SRC-SECONDARY
+Mississippi State University	FBS	Davis Wade Stadium	Mississippi State	MS	60311	natural grass	open		SRC-SECONDARY
+University of Delaware	FBS	Delaware Stadium	Newark	DE	18500	artificial turf	open		SRC-SECONDARY
+Kent State University	FBS	Dix Stadium	Kent	OH	25319	artificial turf	open		SRC-SECONDARY
+University of Arkansas, Fayetteville	FBS	Donald W. Reynolds Razorback Stadium, Frank Broyles Field	Fayetteville	AR	76212	artificial turf	open		SRC-SECONDARY
+Bowling Green State University	FBS	Doyt L. Perry Stadium	Bowling Green	OH	33572	artificial turf	open		SRC-SECONDARY
+Sam Houston State University	FBS	Elliott T. Bowers Stadium	Huntsville	TX	14000	artificial turf	open		SRC-SECONDARY
+U.S. Air Force Academy	FBS	Falcon Stadium	USAF Academy	CO	39441	artificial turf	open	2020	SRC-SECONDARY; elevation USGS
+North Dakota State University	FBS	Fargodome	Fargo	ND	18700	artificial turf	dome	274	SRC-SECONDARY
+University of Missouri, Columbia	FBS	Faurot Field	Columbia	MO	63609	artificial turf	open		SRC-SECONDARY
+Kennesaw State University	FBS	Fifth Third Stadium	Kennesaw	GA	10200	hybrid	open		SRC-SECONDARY
+Vanderbilt University	FBS	FirstBank Stadium	Nashville	TN	40350	artificial turf	open	158	SRC-SECONDARY
+University of Colorado Boulder	FBS	Folsom Field	Boulder	CO	50183	artificial turf	open	1627	SRC-SECONDARY; elevation USGS
+Clemson University	FBS	Memorial Stadium	Clemson	SC	81500	natural grass	open		SRC-SECONDARY
+University of Arizona	FBS	Mountain America Stadium	Tempe	AZ	53599	natural grass	open	360	SRC-SECONDARY; elevation USGS
+Miami University (Ohio)	FBS	Fred C. Yager Stadium	Oxford	OH	30087	artificial turf	open		SRC-SECONDARY
+Texas Tech University	FBS	Galaxy Stadium	Lubbock	TX	60229	artificial turf	open	972	SRC-SECONDARY; elevation USGS
+University of Oklahoma	FBS	Gaylord Family Oklahoma Memorial Stadium	Norman	OK	80126	natural grass	open		SRC-SECONDARY
+Southern Methodist University	FBS	Gerald J. Ford Stadium	Dallas	TX	33200	natural grass	open		SRC-SECONDARY
+University of Illinois Urbana-Champaign	FBS	Gies Memorial Stadium	Champaign	IL	60670	artificial turf	open		SRC-SECONDARY
+University of Toledo	FBS	Glass Bowl	Toledo	OH	26038	artificial turf	open		SRC-SECONDARY
+University of South Alabama	FBS	Hancock Whitney Stadium	Mobile	AL	25450	artificial turf	open		SRC-SECONDARY
+University of Miami (Florida)	FBS	Hard Rock Stadium	Miami Gardens	FL	64767	natural grass	open		SRC-SECONDARY
+California State University, Sacramento	FBS	Hornet Stadium	Sacramento	CA	21195	artificial turf	open		SRC-SECONDARY
+Western Kentucky University	FBS	Houchens Industries–L. T. Smith Stadium	Bowling Green	KY	22113	artificial turf	open		SRC-SECONDARY
+Florida Atlantic University	FBS	Flagler Credit Union Stadium	Boca Raton	FL	30000	natural grass	open		SRC-SECONDARY
+University of Minnesota, Twin Cities	FBS	Huntington Bank Stadium	Minneapolis	MN	50805	artificial turf	open		SRC-SECONDARY
+University of Akron	FBS	InfoCision Stadium–Summa Field	Akron	OH	30000	artificial turf	open		SRC-SECONDARY
+Syracuse University	FBS	JMA Wireless Dome	Syracuse	NY	42784	artificial turf	dome		SRC-SECONDARY
+Iowa State University	FBS	Jack Trice Stadium	Ames	IA	61500	natural grass	open		SRC-SECONDARY
+Texas State University	FBS	UFCU Stadium	San Marcos	TX	28388	artificial turf	open	177	SRC-SECONDARY
+Marshall University	FBS	Joan C. Edwards Stadium	Huntington	WV	30475	artificial turf	open		SRC-SECONDARY
+Louisiana Tech University	FBS	Joe Aillet Stadium	Ruston	LA	28562	artificial turf	open		SRC-SECONDARY
+University of Houston	FBS	TDECU Stadium	Houston	TX	39700	artificial turf	open		SRC-SECONDARY
+Middle Tennessee State University	FBS	Johnny "Red" Floyd Stadium	Murfreesboro	TN	27303	artificial turf	open		SRC-SECONDARY
+University of Wyoming	FBS	War Memorial Stadium	Laramie	WY	29811	artificial turf	open	2200	SRC-SECONDARY; elevation USGS
+Central Michigan University	FBS	Kelly/Shorts Stadium	Mount Pleasant	MI	35127	artificial turf	open		SRC-SECONDARY
+University of North Carolina, Chapel Hill	FBS	Kenan Stadium	Chapel Hill	NC	50500	artificial turf	open		SRC-SECONDARY
+Appalachian State University	FBS	Kidd Brewer Stadium	Boone	NC	40168	artificial turf	open	991	SRC-SECONDARY; elevation USGS
+University of Iowa	FBS	Kinnick Stadium	Iowa City	IA	69250	artificial turf	open		SRC-SECONDARY
+Old Dominion University	FBS	S.B. Ballard Stadium	Norfolk	VA	21944	artificial turf	open		SRC-SECONDARY
+University of Kentucky	FBS	Kroger Field	Lexington	KY	61000	artificial turf	open		SRC-SECONDARY
+Texas A&M University, College Station	FBS	Kyle Field	College Station	TX	102733	natural grass	open		SRC-SECONDARY
+University of Louisville	FBS	L&N Federal Credit Union Stadium	Louisville	KY	60800	artificial turf	open		SRC-SECONDARY
+Virginia Polytechnic Institute and State University	FBS	Lane Stadium/Worsham Field	Blacksburg	VA	65632	natural grass	open		SRC-SECONDARY
+Brigham Young University	FBS	LaVell Edwards Stadium	Provo	UT	62073	natural grass	open	1417	SRC-SECONDARY; elevation USGS
+Temple University	FBS	Lincoln Financial Field	Philadelphia	PA	67594	hybrid	open		SRC-SECONDARY
+University of Southern California	FBS	Los Angeles Memorial Coliseum	Los Angeles	CA	77500	natural grass	open		SRC-SECONDARY
+University of Nevada, Reno	FBS	Mackay Stadium	Reno	NV	27000	artificial turf	open	1405	SRC-SECONDARY; elevation USGS
+University of Louisiana Monroe	FBS	FMOL Health/St. Francis Stadium	Monroe	LA	27617	artificial turf	open		SRC-SECONDARY
+Washington State University	FBS	Martin Stadium	Pullman	WA	32952	artificial turf	open	770	SRC-SECONDARY; elevation USGS
+The University of North Carolina at Charlotte	FBS	Jerry Richardson Stadium	Charlotte	NC	15314	artificial turf	open		SRC-SECONDARY
+Baylor University	FBS	McLane Stadium	Waco	TX	45140	artificial turf	open		SRC-SECONDARY
+Indiana University, Bloomington	FBS	Memorial Stadium	Bloomington	IN	53524	artificial turf	open		SRC-SECONDARY
+University of Nebraska-Lincoln	FBS	Memorial Stadium, Tom Osborne Field	Lincoln	NE	85458	artificial turf	open	351	SRC-SECONDARY
+University of Utah	FBS	Maverik Stadium	Logan	UT	25513	artificial turf	open	1428	SRC-SECONDARY; elevation USGS
+Michigan State University	FBS	Michigan Stadium	Ann Arbor	MI	107601	artificial turf	open		SRC-SECONDARY
+West Virginia University	FBS	Milan Puskar Stadium	Morgantown	WV	60000	artificial turf	open	293	SRC-SECONDARY
+U.S. Naval Academy	FBS	Navy–Marine Corps Memorial Stadium	Annapolis	MD	34000	artificial turf	open		SRC-SECONDARY
+University of Tennessee, Knoxville	FBS	Neyland Stadium	Knoxville	TN	101915	natural grass	open		SRC-SECONDARY
+University of Cincinnati	FBS	Nippert Stadium	Cincinnati	OH	38088	artificial turf	open	244	SRC-SECONDARY
+University of Notre Dame	FBS	Notre Dame Stadium	Notre Dame	IN	77622	artificial turf	open		SRC-SECONDARY
+Ohio University	FBS	Ohio Stadium	Columbus	OH	102780	artificial turf	open		SRC-SECONDARY
+Auburn University	FBS	Jordan–Hare Stadium	Auburn	AL	88043	natural grass	open		SRC-SECONDARY
+The Ohio State University	FBS	Peden Stadium	Athens	OH	24000	artificial turf	open		SRC-SECONDARY
+Florida International University	FBS	Pitbull Stadium	Miami	FL	20000	artificial turf	open		SRC-SECONDARY
+University of Connecticut	FBS	Pratt & Whitney Stadium at Rentschler Field	East Hartford	CT	38000	natural grass	open		SRC-SECONDARY
+University of Alabama at Birmingham	FBS	Protective Stadium	Birmingham	AL	47100	artificial turf	open		SRC-SECONDARY
+University of South Florida	FBS	Raymond James Stadium	Tampa	FL	65857	natural grass	open		SRC-SECONDARY
+University of Oregon	FBS	Reser Stadium	Corvallis	OR	35548	artificial turf	open	73	SRC-SECONDARY
+Rice University	FBS	First Community Stadium	Houston	TX	47000	artificial turf	open		SRC-SECONDARY
+Utah State University	FBS	Rice–Eccles Stadium	Salt Lake City	UT	51444	artificial turf	open	1411	SRC-SECONDARY; elevation USGS
+Missouri State University	FBS	Robert W. Plaster Stadium	Springfield	MO	17500	artificial turf	open		SRC-SECONDARY
+University of California, Los Angeles	FBS	Rose Bowl Stadium	Pasadena	CA	89702	natural grass	open	253	SRC-SECONDARY
+Purdue University	FBS	Ross–Ade Stadium	West Lafayette	IN	61441	natural grass	open		SRC-SECONDARY
+Northwestern University	FBS	Ryan Field	Evanston	IL	35000	artificial turf	open	177	SRC-SECONDARY
+Eastern Michigan University	FBS	Rynearson Stadium	Ypsilanti	MI	26188	artificial turf	open		SRC-SECONDARY
+University of Alabama	FBS	Bryant–Denny Stadium	Tuscaloosa	AL	100077	natural grass	open		SRC-SECONDARY
+University of Georgia	FBS	Sanford Stadium	Athens	GA	93033	natural grass	open		SRC-SECONDARY
+Ball State University	FBS	Scheumann Stadium	Muncie	IN	22500	artificial turf	open		SRC-SECONDARY
+University of Maryland, College Park	FBS	SECU Stadium	College Park	MD	46185	artificial turf	open		SRC-SECONDARY
+Rutgers, The State University of New Jersey, New Brunswick	FBS	SHI Stadium	Piscataway	NJ	52454	artificial turf	open		SRC-SECONDARY
+University of Memphis	FBS	Simmons Bank Liberty Stadium	Memphis	TN	50000	artificial turf	open		SRC-SECONDARY
+The University of Tulsa	FBS	Skelly Field at H. A. Chapman Stadium	Tulsa	OK	30000	artificial turf	open	235	SRC-SECONDARY
+San Diego State University	FBS	Snapdragon Stadium	San Diego	CA	35000	natural grass	open		SRC-SECONDARY
+Colorado State University	FBS	Canvas Stadium	Fort Collins	CO	41000	artificial turf	open	1528	SRC-SECONDARY; elevation USGS
+University of Michigan	FBS	Spartan Stadium	East Lansing	MI	74866	natural grass	open		SRC-SECONDARY
+Stanford University	FBS	Stanford Stadium	Stanford	CA	50424	natural grass	open	18	SRC-SECONDARY
+University of Florida	FBS	Ben Hill Griffin Stadium	Gainesville	FL	88548	natural grass	open		SRC-SECONDARY
+University of Texas at El Paso	FBS	Sun Bowl Stadium	El Paso	TX	51500	artificial turf	open	1183	SRC-SECONDARY; elevation USGS
+Louisiana State University	FBS	Tiger Stadium	Baton Rouge	LA	102321	natural grass	open		SRC-SECONDARY
+University at Buffalo, the State University of New York	FBS	Broadview Stadium	Buffalo	NY	25013	artificial turf	open		SRC-SECONDARY
+University of New Mexico	FBS	University Stadium	Albuquerque	NM	39224	artificial turf	open	1554	SRC-SECONDARY; elevation USGS
+California State University, Fresno	FBS	Valley Children's Stadium	Fresno	CA	40727	artificial turf	open		SRC-SECONDARY
+University of Mississippi	FBS	Vaught–Hemingway Stadium	University	MS	64038	natural grass	open		SRC-SECONDARY
+Troy University	FBS	Veterans Memorial Stadium	Troy	AL	30470	artificial turf	open	155	SRC-SECONDARY
+Western Michigan University	FBS	Waldo Stadium	Kalamazoo	MI	36361	artificial turf	open		SRC-SECONDARY
+University of Massachusetts, Amherst	FBS	Warren McGuirk Alumni Stadium	Hadley	MA	17000	artificial turf	open		SRC-SECONDARY
+North Carolina State University	FBS	Carter–Finley Stadium	Raleigh	NC	56919	natural grass	open		SRC-SECONDARY
+University of South Carolina, Columbia	FBS	Williams–Brice Stadium	Columbia	SC	77559	natural grass	open		SRC-SECONDARY
+Southern University, Baton Rouge	FCS	A. W. Mumford Stadium	Baton Rouge	Louisiana	28500	artificial turf	open		SRC-SECONDARY
+University of North Dakota	FCS	Alerus Center	Grand Forks	North Dakota	12283	unverified	dome	255	SRC-SECONDARY
+University of Maine	FCS	Alfond Stadium	Orono	Maine	10000	artificial turf	open		SRC-SECONDARY
+Virginia Military Institute	FCS	Alumni Memorial Field	Lexington	Virginia	10000	natural grass	open		SRC-SECONDARY
+Delaware State University	FCS	Alumni Stadium	Dover	Delaware	7000	artificial turf	open		SRC-SECONDARY
+Abilene Christian University	FCS	Anthony Field at Wildcat Stadium	Abilene	Texas	12000	artificial turf	open		SRC-SECONDARY
+Hampton University	FCS	Armstrong Stadium	Hampton	Virginia	12000	artificial turf	open		SRC-SECONDARY
+Duquesne University	FCS	Arthur J. Rooney Athletic Field	Pittsburgh	Pennsylvania	2200	artificial turf	open		SRC-SECONDARY
+Central Connecticut State University	FCS	Arute Field	New Britain	Connecticut	5500	artificial turf	open		SRC-SECONDARY
+Alabama State University	FCS	ASU Stadium	Montgomery	Alabama	26500	artificial turf	open		SRC-SECONDARY
+Presbyterian College	FCS	Bailey Memorial Stadium	Clinton	South Carolina	6500	natural grass	open		SRC-SECONDARY
+Campbell University	FCS	Barker–Lane Stadium	Buies Creek	North Carolina	5000	artificial turf	open		SRC-SECONDARY
+Bryant University	FCS	Beirne Stadium	Smithfield	Rhode Island	4400	artificial turf	open		SRC-SECONDARY
+Long Island University	FCS	Bethpage Federal Credit Union Stadium	Brookville	New York	6000	artificial turf	open		SRC-SECONDARY
+University at Albany	FCS	Bob Ford Field at Tom & Mary Casey Stadium	Albany	New York	8500	artificial turf	open		SRC-SECONDARY
+University of North Alabama	FCS	Bobby Wallace Field at Bank Independent Stadium	Florence	Alabama	10000	unverified	open		SRC-SECONDARY
+Montana State University-Bozeman	FCS	Bobcat Stadium	Bozeman	Montana	20767	artificial turf	open	1506	SRC-SECONDARY; elevation USGS
+Florida A&M University	FCS	Bragg Memorial Stadium	Tallahassee	Florida	19633	artificial turf	open		SRC-SECONDARY
+Valparaiso University	FCS	Brown Field	Valparaiso	Indiana	5000	artificial turf	open		SRC-SECONDARY
+Brown University	FCS	Brown Stadium	Providence	Rhode Island	20000	artificial turf	open		SRC-SECONDARY
+Charleston Southern University	FCS	Buccaneer Field	North Charleston	South Carolina	4000	artificial turf	open		SRC-SECONDARY
+Butler University	FCS	Bud and Jackie Sellick Bowl	Indianapolis	Indiana	5500	artificial turf	open		SRC-SECONDARY
+Sacred Heart University	FCS	Campus Field	Fairfield	Connecticut	4000	artificial turf	open		SRC-SECONDARY
+Alcorn State University	FCS	Casem-Spinks Stadium	Lorman	Mississippi	22500	natural grass	open		SRC-SECONDARY
+Bucknell University	FCS	Christy Mathewson–Memorial Stadium	Lewisburg	Pennsylvania	13100	artificial turf	open		SRC-SECONDARY
+Fordham University	FCS	Coffey Field	Bronx	New York	7000	artificial turf	open		SRC-SECONDARY
+Georgetown University	FCS	Cooper Field	Washington	District of Columbia	3750	artificial turf	open		SRC-SECONDARY
+Colgate University	FCS	Crown Field at Andy Kerr Stadium	Hamilton	New York	10221	artificial turf	open		SRC-SECONDARY
+University of South Dakota	FCS	DakotaDome	Vermillion	South Dakota	10000	unverified	dome	372	SRC-SECONDARY
+South Dakota State University	FCS	Dana J. Dykhouse Stadium	Brookings	South Dakota	19340	artificial turf	open	494	SRC-SECONDARY
+Bethune-Cookman University	FCS	Daytona Stadium	Daytona Beach	Florida	10000	artificial turf	open		SRC-SECONDARY
+Drake University	FCS	Drake Stadium	Des Moines	Iowa	14557	artificial turf	open		SRC-SECONDARY
+Merrimack College	FCS	Duane Stadium	North Andover	Massachusetts	3500	artificial turf	open		SRC-SECONDARY
+University of Richmond	FCS	E. Claiborne Robins Stadium	Richmond	Virginia	8400	artificial turf	open		SRC-SECONDARY
+Western Carolina University	FCS	E. J. Whitmire Stadium	Cullowhee	North Carolina	13742	artificial turf	open		SRC-SECONDARY
+Southern Utah University	FCS	Eccles Coliseum	Cedar City	Utah	8500	artificial turf	open	1764	SRC-SECONDARY; elevation USGS
+Grambling State University	FCS	Eddie G. Robinson Memorial Stadium	Grambling	Louisiana	19600	artificial turf	open		SRC-SECONDARY
+East Texas A&M University	FCS	Ernest Hawkins Field at Memorial Stadium	Commerce	Texas	11582	artificial turf	open		SRC-SECONDARY
+Gardner-Webb University	FCS	Ernest W. Spangler Stadium	Boiling Springs	North Carolina	8500	artificial turf	open		SRC-SECONDARY
+University of Central Arkansas	FCS	Estes Stadium	Conway	Arkansas	10000	artificial turf	open		SRC-SECONDARY
+University of Tennessee at Chattanooga	FCS	Finley Stadium	Chattanooga	Tennessee	20668	artificial turf	open		SRC-SECONDARY
+Lafayette College	FCS	Fisher Stadium	Easton	Pennsylvania	13132	artificial turf	open		SRC-SECONDARY
+College of the Holy Cross	FCS	Fitton Field	Worcester	Massachusetts	23500	natural grass	open		SRC-SECONDARY
+Austin Peay State University	FCS	Fortera Stadium	Clarksville	Tennessee	10000	artificial turf	open		SRC-SECONDARY
+University of Pennsylvania	FCS	Franklin Field	Philadelphia	Pennsylvania	52593	unverified	open		SRC-SECONDARY
+University of the Incarnate Word	FCS	Gayle and Tom Benson Stadium	San Antonio	Texas	6000	artificial turf	open		SRC-SECONDARY
+Wofford College	FCS	Gibbs Stadium	Spartanburg	South Carolina	13000	natural grass	open		SRC-SECONDARY
+Lehigh University	FCS	Goodman Stadium	Bethlehem	Pennsylvania	16000	natural grass	open		SRC-SECONDARY
+Utah Tech University	FCS	Greater Zion Stadium	St. George	Utah	10500	artificial turf	open	808	SRC-SECONDARY; elevation USGS
+Illinois State University	FCS	Hancock Stadium	Normal	Illinois	13391	artificial turf	open		SRC-SECONDARY
+Western Illinois University	FCS	Hanson Field	Macomb	Illinois	16368	artificial turf	open		SRC-SECONDARY
+University of Tennessee at Martin	FCS	Hardy M. Graham Stadium	Martin	Tennessee	7500	artificial turf	open		SRC-SECONDARY
+Lindenwood University	FCS	Harlen C. Hunter Stadium	St. Charles	Missouri	6000	artificial turf	open		SRC-SECONDARY
+Northwestern State University	FCS	Harry Turpin Stadium	Natchitoches	Louisiana	15971	artificial turf	open		SRC-SECONDARY
+Harvard University	FCS	Harvard Stadium	Boston	Massachusetts	25884	artificial turf	open		SRC-SECONDARY
+Portland State University	FCS	Hillsboro Stadium	Hillsboro	Oregon	7600	artificial turf	open	67	SRC-SECONDARY
+Stephen F. Austin State University	FCS	Homer Bryce Stadium	Nacogdoches	Texas	14575	artificial turf	open		SRC-SECONDARY
+Southeast Missouri State University	FCS	Houck Stadium	Cape Girardeau	Missouri	11015	artificial turf	open		SRC-SECONDARY
+Morgan State University	FCS	Hughes Stadium	Baltimore	Maryland	10000	artificial turf	open		SRC-SECONDARY
+Houston Christian University	FCS	Husky Stadium	Houston	Texas	5000	artificial turf	open		SRC-SECONDARY
+Idaho State University	FCS	ICCU Dome	Pocatello	Idaho	12000	unverified	dome	1392	SRC-SECONDARY; elevation USGS
+Robert Morris University	FCS	Joe Walton Stadium	Moon Township	Pennsylvania	3000	artificial turf	open		SRC-SECONDARY
+Towson University	FCS	Johnny Unitas Stadium	Towson	Maryland	11198	artificial turf	open		SRC-SECONDARY
+The Citadel	FCS	Johnson Hagood Stadium	Charleston	South Carolina	13800	artificial turf	open		SRC-SECONDARY
+Stony Brook University	FCS	Kenneth P. LaValle Stadium	Stony Brook	New York	12300	artificial turf	open		SRC-SECONDARY
+Monmouth University	FCS	Kessler Field	West Long Branch	New Jersey	4000	artificial turf	open		SRC-SECONDARY
+Alabama A&M University	FCS	Louis Crews Stadium	Normal	Alabama	21000	artificial turf	open		SRC-SECONDARY
+Nicholls State University	FCS	Manning Field at John L. Guidry Stadium	Thibodaux	Louisiana	10500	natural grass	open		SRC-SECONDARY
+University of Rhode Island	FCS	Meade Stadium	Kingston	Rhode Island	5180	artificial turf	open		SRC-SECONDARY
+Dartmouth College	FCS	Memorial Field	Hanover	New Hampshire	11000	artificial turf	open		SRC-SECONDARY
+Indiana State University	FCS	Memorial Stadium	Terre Haute	Indiana	12464	artificial turf	open		SRC-SECONDARY
+Tarleton State University	FCS	Memorial Stadium	Stephenville	Texas	24000	unverified	open		SRC-SECONDARY
+Jackson State University	FCS	Mississippi Veterans Memorial Stadium	Jackson	Mississippi	60492	natural grass	open		SRC-SECONDARY
+California Polytechnic State University	FCS	Mustang Memorial Field	San Luis Obispo	California	11075	artificial turf	open	91	SRC-SECONDARY
+Mercer University	FCS	Five Star Stadium at the Moye Complex	Macon	Georgia	10200	artificial turf	open		SRC-SECONDARY
+McNeese State University	FCS	Navarre Stadium	Lake Charles	Louisiana	17410	artificial turf	open		SRC-SECONDARY
+Tennessee State University	FCS	Nissan Stadium	Nashville	Tennessee	68798	unverified	open	137	SRC-SECONDARY
+University of Northern Colorado	FCS	Nottingham Field	Greeley	Colorado	8533	artificial turf	open	1456	SRC-SECONDARY; elevation USGS
+Eastern Illinois University	FCS	O’Brien Field	Charleston	Illinois	10000	artificial turf	open		SRC-SECONDARY
+North Carolina Central University	FCS	O'Kelly–Riddick Stadium	Durham	North Carolina	10000	artificial turf	open		SRC-SECONDARY
+South Carolina State University	FCS	Oliver C. Dawson Stadium	Orangeburg	South Carolina	22000	artificial turf	open		SRC-SECONDARY
+University of St. Thomas (Minnesota)	FCS	O'Shaughnessy Stadium	Saint Paul	Minnesota	5000	artificial turf	open		SRC-SECONDARY
+University of Idaho	FCS	P1FCU Kibbie Dome	Moscow	Idaho	16000	unverified	dome	803	SRC-SECONDARY; elevation USGS
+Furman University	FCS	Paladin Stadium	Greenville	South Carolina	16000	artificial turf	open		SRC-SECONDARY
+Prairie View A&M University	FCS	Panther Stadium	Prairie View	Texas	15000	artificial turf	open		SRC-SECONDARY
+University of West Florida	FCS	PenAir Field	Pensacola	Florida	4000	unverified	open		SRC-SECONDARY
+Samford University	FCS	Pete Hanna Stadium	Homewood	Alabama	6700	artificial turf	open		SRC-SECONDARY
+Morehead State University	FCS	Phil Simms Stadium	Morehead	Kentucky	10000	artificial turf	open		SRC-SECONDARY
+Princeton University	FCS	Powers Field at Princeton Stadium	Princeton	New Jersey	27800	unverified	open		SRC-SECONDARY
+Lamar University	FCS	Provost Umphrey Stadium	Beaumont	Texas	16000	artificial turf	open		SRC-SECONDARY
+University of New Haven	FCS	Ralph F. DellaCamera Stadium	West Haven	Connecticut	5000	artificial turf	open		SRC-SECONDARY
+Elon University	FCS	Rhodes Stadium	Elon	North Carolina	11250	natural grass	open		SRC-SECONDARY
+Mississippi Valley State University	FCS	Rice–Totten Stadium	Itta Bena	Mississippi	10000	artificial turf	open		SRC-SECONDARY
+Davidson College	FCS	Richardson Stadium	Davidson	North Carolina	6000	artificial turf	open		SRC-SECONDARY
+The University of Texas Rio Grande Valley	FCS	Robert and Janet Vackar Stadium	Edinburg	Texas	12000	artificial turf	open		SRC-SECONDARY
+Columbia University-Barnard College	FCS	Robert K. Kraft Field at Lawrence A. Wien Stadium	New York	New York	17000	artificial turf	open		SRC-SECONDARY
+Eastern Washington University	FCS	Roos Field	Cheney	Washington	8600	natural grass	open	752	SRC-SECONDARY; elevation USGS
+Eastern Kentucky University	FCS	Roy Kidd Stadium	Richmond	Kentucky	20000	artificial turf	open		SRC-SECONDARY
+Murray State University	FCS	Roy Stewart Stadium	Murray	Kentucky	16800	artificial turf	open		SRC-SECONDARY
+Southern Illinois University at Carbondale	FCS	Saluki Stadium	Carbondale	Illinois	15276	artificial turf	open		SRC-SECONDARY
+Mercyhurst University	FCS	Saxon Stadium	Erie	Pennsylvania	2300	artificial turf	open		SRC-SECONDARY
+Cornell University	FCS	Schoellkopf Field	Ithaca	New York	21500	artificial turf	open		SRC-SECONDARY
+Chicago State University	FCS	SeatGeek Stadium	Bridgeview	Illinois	20000	natural grass	open		SRC-SECONDARY
+Texas Southern University	FCS	Shell Energy Stadium	Houston	Texas	20656	natural grass	open		SRC-SECONDARY
+University of Arkansas, Pine Bluff	FCS	Simmons Bank Field	Pine Bluff	Arkansas	16000	artificial turf	open		SRC-SECONDARY
+Stetson University	FCS	Spec Martin Municipal Stadium	DeLand	Florida	6000	unverified	open		SRC-SECONDARY
+Youngstown State University	FCS	Stambaugh Stadium	Youngstown	Ohio	20650	artificial turf	open		SRC-SECONDARY
+Weber State University	FCS	Stewart Stadium	Ogden	Utah	17000	natural grass	open	1451	SRC-SECONDARY
+Southeastern Louisiana University	FCS	Strawberry Stadium	Hammond	Louisiana	7408	artificial turf	open		SRC-SECONDARY
+Marist University	FCS	Tenney Stadium at Leonidoff Field	Poughkeepsie	New York	5000	artificial turf	open		SRC-SECONDARY
+University of San Diego	FCS	Torero Stadium	San Diego	California	6000	natural grass	open		SRC-SECONDARY
+North Carolina A&T State University	FCS	Truist Stadium	Greensboro	North Carolina	21500	natural grass	open		SRC-SECONDARY
+Tennessee Technological University	FCS	Tucker Stadium	Cookeville	Tennessee	16500	artificial turf	open		SRC-SECONDARY
+University of California, Davis	FCS	UC Davis Health Stadium	Davis	California	10849	artificial turf	open	17	SRC-SECONDARY
+University of Northern Iowa	FCS	UNI-Dome	Cedar Falls	Iowa	16000	artificial turf	dome		SRC-SECONDARY
+University of West Georgia	FCS	University Stadium	Carrollton	Georgia	10000	natural grass	open		SRC-SECONDARY
+Villanova University	FCS	Villanova Stadium	Villanova	Pennsylvania	12500	artificial turf	open		SRC-SECONDARY
+Wagner College	FCS	Wagner College Stadium	Staten Island	New York	3300	artificial turf	open		SRC-SECONDARY
+Northern Arizona University	FCS	Walkup Skydome	Flagstaff	Arizona	15300	artificial turf	dome	2106	SRC-SECONDARY; elevation USGS
+Stonehill College	FCS	W.B. Mason Stadium	Easton	Massachusetts	2400	artificial turf	open		SRC-SECONDARY
+University of Montana	FCS	Washington–Grizzly Stadium	Missoula	Montana	25200	artificial turf	open	979	SRC-SECONDARY; elevation USGS
+University of Dayton	FCS	Welcome Stadium	Dayton	Ohio	11000	unverified	open		SRC-SECONDARY
+University of New Hampshire	FCS	Wildcat Stadium	Durham	New Hampshire	11015	artificial turf	open		SRC-SECONDARY
+Norfolk State University	FCS	William "Dick" Price Stadium	Norfolk	Virginia	30000	unverified	open		SRC-SECONDARY
+East Tennessee State University	FCS	William B. Greene Jr. Stadium	Johnson City	Tennessee	7694	artificial turf	open		SRC-SECONDARY
+Howard University	FCS	William H. Greene Stadium	Washington, D.C.	District of Columbia	10000	artificial turf	open		SRC-SECONDARY
+Yale University	FCS	Yale Bowl	New Haven	Connecticut	61446	artificial turf	open		SRC-SECONDARY
+William & Mary	FCS	Zable Stadium	Williamsburg	Virginia	12259	artificial turf	open		SRC-SECONDARY
