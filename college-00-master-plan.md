@@ -25,16 +25,16 @@ All in `C:\Users\joshk\OneDrive\dev\games\collegefootball`. Each is under 55,000
 - `college-06-dynasty-mode.md`: the Dynasty, as items DY-01 to DY-67, and how the Franchise becomes it.
 - `college-07-phases-and-sessions.md`: phases CP0 to CP12, every session with its model and effort, and the list of the review's items by session.
 - `college-08-open-questions-and-risks.md`: what is open, who answers it, and the risks.
-- `NEXT_PROMPT.txt`: where the last session stopped and the prompt for the next one (the standing rule of every project; it stays a .txt file).
+- `NEXT_PROMPT.md`: where we are and the prompt for the next step, rewritten whole after every completed prompt, phase and session (the owner's rule 0.44 of 2026-12-10; it was `NEXT_PROMPT.txt` until C0.2).
 - `PROJECT_STATE.md`, `SESSION_LOG.md`: the college game's state files. The NFL game's own state files are in `nfl-baseline\`, as a record only.
 - Working material, never committed: `work\rulebooks\ncaa_football_rules_2026.pdf` and `nfl_rules_2026.pdf`; the NFL game's kept scratch scripts in the rest of `work\`.
 
-A session reads `college.md`, this file and `NEXT_PROMPT.txt` always, and the other files its line in college-07 names.
+A session reads `college.md`, this file and `NEXT_PROMPT.md` always, and the other files its line in college-07 names.
 
 ## 3. The owner's rules, and how each is carried out
 
 - r1 Phases, and sessions in each phase: college-07 (CP0 to CP12, 66 sessions to version 1.0).
-- r2 A model and a thinking effort recommended after each session and phase: every session in college-07 has its starting recommendation; every session ends with a Next Session block in `NEXT_PROMPT.txt` that names the next session's model and effort with a reason (AGENTS.part02.md 3.3, 3.4).
+- r2 A model and a thinking effort recommended after each session and phase: every session in college-07 has its starting recommendation; every session ends with a Next Session block in `NEXT_PROMPT.md` (rewritten after every completed prompt too, rule 0.44) that names the next session's model and effort with a reason (AGENTS.part02.md 3.3, 3.4).
 - r3 As many features of EA Sports College Football 27 as possible: college-04 lists them with a verdict each; session C1.3a confirms them from EA's pages; C1.5 freezes the list; C8.1 checks every one has a test.
 - r4 Dynasty mode: college-06; five design sessions (C2.4a to C2.4e) and phase CP7.
 - r5 College rules in place of NFL rules: college-02; C1.1 reads the rulebook; phase CP3 builds; C3.9 audits against the book.
@@ -83,7 +83,7 @@ Each is a default the owner can overturn in a sentence. C0.1 copies them into th
 - CD-14 Models: Tier 3 for the 36 judgment sessions, Tier 2 or Tier 1 for the 30 routine ones, Tier 4 for none unless a Tier 3 session fails the same check twice. Why: the project's own observed results (MODEL_GUIDE.md) show that this is enough, and the top tier costs more of the owner's plan for no gain on this kind of work.
 - CD-15 The soak, calibration and fingerprint scripts the college game needs are kept in the repository this time (`game\tools\soaks\`), not in the gitignored work folder.
 - CD-16 A short rule is added to the master rule files in C0.1: the college football game exists, it is made from nfl4 at the owner's word, its rules are `college.md` and these plan files, and rule 0.13's ban on copying the NFL extras does not apply to it. AMENDED 2026-12-10: `AGENTS.part03.md` exists since 2026-11-15 (rules 0.41 and 0.42) and the entry file and the sync script already know it, so the college rule is simply the next number at its end (0.43 as things stand).
-- CD-17 `NEXT_PROMPT.txt` stays a .txt file. A model reads both kinds equally well, and the name is written into every rule file and every game's prompts.
+- CD-17 `NEXT_PROMPT.txt` stays a .txt file. A model reads both kinds equally well, and the name is written into every rule file and every game's prompts. AMENDED 2026-12-10 (D-1020): the owner's rule 0.44 makes it `NEXT_PROMPT.md`, rewritten after every completed prompt, phase and session; C0.2 renamed it.
 
 ## 6. The phases in short
 

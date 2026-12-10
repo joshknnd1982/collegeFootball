@@ -13,7 +13,7 @@ Written 2026-11-13 in the planning session. This is the order of the work. Each 
 
 ### What every session does, without being told again
 
-1. Starts only when `git status` is clean and no other session writes in the folder; reads `NEXT_PROMPT.txt`, then `PROJECT_STATE.md`, then the college files and spec files its line below names.
+1. Starts only when `git status` is clean and no other session writes in the folder; reads `NEXT_PROMPT.md` (it was `NEXT_PROMPT.txt` until C0.2), then `PROJECT_STATE.md`, then the college files and spec files its line below names.
 2. Uses the automation order of rule 0.8; asks the owner only what nobody else can answer, one question at a time, the recommended answer first.
 3. Tags every researched fact SRC-OFFICIAL, SRC-SECONDARY or UNVERIFIED with its address and date (rule 0.3, r13).
 4. Gives every change its test, its debug log line (0.15), its keys in the master key list (0.24), its descriptions (0.25), and a CHANGELOG.md item with "How to test" when a player can notice it (0.29, 0.39).
@@ -21,7 +21,7 @@ Written 2026-11-13 in the planning session. This is the order of the work. Each 
 6. Commits after each working step and pushes every commit to `https://github.com/joshknnd1982/collegeFootball` (r10, rule 0.35). Never to the NFL game's repository.
 7. Adds its lessons to the master `fixesforgames` in `C:\Users\joshk\OneDrive\dev` and runs `games\tools\sync_playbooks.py` (0.9).
 8. Sweeps every open question (3.2.1).
-9. Ends with `PROJECT_STATE.md`, `SESSION_LOG.md` (model, effort, result) and a whole new `NEXT_PROMPT.txt` that names the next session, its model and its effort with one sentence of reason each (r2).
+9. Ends with `PROJECT_STATE.md`, `SESSION_LOG.md` (model, effort, result) and a whole new `NEXT_PROMPT.md` that names the next session, its model and its effort with one sentence of reason each (r2); the file is also rewritten whole after every completed prompt within a session (rule 0.44, D-1020).
 
 ### Owner gates
 
