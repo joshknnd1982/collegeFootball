@@ -3,10 +3,10 @@ import os
 
 import pytest
 
-from nfl4.audio import soundsconfig
-from nfl4.audio.ids import SOUND_IDS, canonical_id, describe, file_stems, foot_number, is_known
-from nfl4.audio.soundsconfig import DEFAULT_TEXT, FILE_NAME, load_or_heal, parse
-from nfl4.data.healing import save_damaged_copy
+from cfb.audio import soundsconfig
+from cfb.audio.ids import SOUND_IDS, canonical_id, describe, file_stems, foot_number, is_known
+from cfb.audio.soundsconfig import DEFAULT_TEXT, FILE_NAME, load_or_heal, parse
+from cfb.data.healing import save_damaged_copy
 
 
 def read_back(path):
@@ -29,7 +29,7 @@ def test_the_27_ids_and_their_spellings():
 def test_default_text_parses_changes_nothing_and_names_every_sound():
     config = parse(DEFAULT_TEXT)
     assert config.entries == {} and config.problems == []
-    assert DEFAULT_TEXT.startswith("# NFL Football 4 sounds, format 1.")
+    assert DEFAULT_TEXT.startswith("# College Football sounds, format 1.")
     for number in range(26):
         assert f"#   foot{number}: " in DEFAULT_TEXT
     assert "foot7: kick" in DEFAULT_TEXT and "foot13: bleep" in DEFAULT_TEXT
@@ -55,7 +55,7 @@ def test_bad_lines_are_skipped_and_counted():
 
 
 def test_unusable_texts_raise_valueerror():
-    for bad in ("", "   \n\n", "# NFL Football 4 sounds, format 9\n", "random words\nmore words\n"):
+    for bad in ("", "   \n\n", "# College Football sounds, format 9\n", "random words\nmore words\n"):
         with pytest.raises(ValueError):
             parse(bad)
 
@@ -72,7 +72,7 @@ def test_missing_folder_and_file_are_recreated(tmp_path):
 
 
 @pytest.mark.parametrize("content", [b"", b"\n  \n", b"\x00\x01\x02garbage\xff" * 50,
-                                     b"# NFL Football 4 sounds, format 7\nsnd_foot5 = off\n",
+                                     b"# College Football sounds, format 7\nsnd_foot5 = off\n",
                                      b"just some random text\n"])
 def test_damaged_file_is_saved_aside_and_reset(tmp_path, content):
     path = tmp_path / FILE_NAME
@@ -86,7 +86,7 @@ def test_damaged_file_is_saved_aside_and_reset(tmp_path, content):
 
 
 def test_windows_code_page_file_is_accepted(tmp_path):
-    (tmp_path / FILE_NAME).write_bytes("# NFL Football 4 sounds, format 1\nfoot5 = file=caf\xe9.wav\n".encode("cp1252"))
+    (tmp_path / FILE_NAME).write_bytes("# College Football sounds, format 1\nfoot5 = file=caf\xe9.wav\n".encode("cp1252"))
     config, notices = load_or_heal(str(tmp_path))
     assert config.get("snd_foot5").file == "caf\xe9.wav" and notices == []
 
@@ -114,7 +114,7 @@ def test_unwritable_location_does_not_raise(tmp_path):
     blocker.write_text("a file where the folder should be")
     config, notices = load_or_heal(str(blocker))
     assert config.entries == {}
-    assert notices == [soundsconfig.UNWRITABLE_NOTICE] and "NFL Football 4" in notices[0]
+    assert notices == [soundsconfig.UNWRITABLE_NOTICE] and "College Football" in notices[0]
 
 
 def test_format_constants():

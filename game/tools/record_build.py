@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 GAME = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BUILDS = os.path.join(os.path.expanduser("~"), ".kitchensinc-builds", "nfl4")
+BUILDS = os.path.join(os.path.expanduser("~"), ".kitchensinc-builds", "cfb")
 RELEASE = os.path.join(GAME, "release")
 VENVS = os.path.join(os.path.expanduser("~"), ".kitchensinc-venvs")
 
@@ -24,7 +24,7 @@ def sha(path):
 
 
 def tool_versions(bits):
-    py = os.path.join(VENVS, f"nfl4-{bits}", "Scripts", "python.exe")
+    py = os.path.join(VENVS, f"cfb-{bits}", "Scripts", "python.exe")
     code = ("import sys,struct,PyInstaller,pygame,win32api,importlib.metadata as m;"
             "print(sys.version.split()[0], struct.calcsize('P')*8, PyInstaller.__version__, pygame.version.ver, m.version('audioop-lts'))")
     out = subprocess.run([py, "-I", "-c", code], capture_output=True, text=True, env=dict(os.environ, PYGAME_HIDE_SUPPORT_PROMPT="1")).stdout.split()
@@ -32,10 +32,10 @@ def tool_versions(bits):
 
 
 os.makedirs(RELEASE, exist_ok=True)
-lines = ["# Build info: NFL Football 4", "",
+lines = ["# Build info: College Football", "",
          "Made by game/tools/build.ps1 (PyInstaller, onedir, windowed); recorded by game/tools/record_build.py.", ""]
 for bits in (64, 32):
-    folder = os.path.join(BUILDS, str(bits), "dist", "nfl4")
+    folder = os.path.join(BUILDS, str(bits), "dist", "cfb")
     if not os.path.isdir(folder):
         print("no build for", bits, file=sys.stderr)
         continue
@@ -48,10 +48,10 @@ for bits in (64, 32):
     with open(os.path.join(RELEASE, f"build_manifest_{bits}.txt"), "w", encoding="utf-8") as handle:
         handle.writelines(f"{digest}  {size:>10}  {rel}\n" for rel, size, digest in files)
     versions = tool_versions(bits)
-    exe = next(f for f in files if f[0] == "nfl4.exe")
+    exe = next(f for f in files if f[0] == "cfb.exe")
     lines += [f"## {bits}-bit", "",
               "- Tools: " + ", ".join(f"{k} {v}" for k, v in versions.items()),
-              f"- nfl4.exe: {exe[1]} bytes, SHA-256 {exe[2]}",
+              f"- cfb.exe: {exe[1]} bytes, SHA-256 {exe[2]}",
               f"- Files: {len(files)}, {sum(f[1] for f in files) / 1e6:.1f} MB; full list with hashes in build_manifest_{bits}.txt", ""]
 with open(os.path.join(RELEASE, "BUILD_INFO.md"), "w", encoding="utf-8") as handle:
     handle.write("\n".join(lines))

@@ -16,15 +16,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras import broadcast as BC
-from nfl4.extras import nx_texts as X
-from nfl4.extras import radio_calls as RC
-from nfl4.extras import remarks as RM
-from nfl4.extras.classic_radio import ClassicRadioRules
-from nfl4.extras.nfl_rules import rules_from_settings
-from nfl4.game.rules import CLASSIC
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras import broadcast as BC
+from cfb.extras import nx_texts as X
+from cfb.extras import radio_calls as RC
+from cfb.extras import remarks as RM
+from cfb.extras.classic_radio import ClassicRadioRules
+from cfb.extras.nfl_rules import rules_from_settings
+from cfb.game.rules import CLASSIC
 from nflrig import QUARTERBACKS, RecordingRules, SimEngine
 from pagrig import make_rig, play
 from programrig import DOWN, ENTER, ESC, said

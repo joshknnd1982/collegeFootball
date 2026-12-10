@@ -6,14 +6,14 @@ other 89 were behind Right on a call (nothing said so), and More Plays held only
 choice" and never what that means. Now More Plays on defense holds every list of calls, the menus say once, in the first three program runs, where Right and M are
 and that Enter lets the playbook pick, and the settings list says that nothing is recommended. No draw is made: a strict scripted source fails the test on one.
 """
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras import nx_texts as X
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import descriptions as DS
-from nfl4.extras.plays import play_menus as PM
-from nfl4.game.rules import CLASSIC, ClassicRules
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras import nx_texts as X
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import descriptions as DS
+from cfb.extras.plays import play_menus as PM
+from cfb.game.rules import CLASSIC, ClassicRules
 from nflrig import nfl_engine_rig
 from pagrig import Draws, run_steps
 

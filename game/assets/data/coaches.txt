@@ -1,4 +1,4 @@
-# NFL Football 4 coaches, format 1.
+# College Football coaches, format 1.
 # These are the head coaches of the 32 teams. Each line is an ID, an equals sign and the name the voice speaks.
 # With the N. F. L. rules the game offers the real coach of the team you choose, so you never have to type a name.
 # The ID, T01 to T32, must stay as it is. A name has 1 to 30 characters, with no comma and no semicolon.

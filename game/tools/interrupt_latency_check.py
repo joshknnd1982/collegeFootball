@@ -54,13 +54,13 @@ def last_sound_after(t0, quiet=0.7, timeout=8.0):
     return None
 
 
-from nfl4.speech.sapi5 import SapiBackend, RENDER_RATE  # noqa: E402
-from nfl4.speech.waveout import WaveOut  # noqa: E402
+from cfb.speech.sapi5 import SapiBackend, RENDER_RATE  # noqa: E402
+from cfb.speech.waveout import WaveOut  # noqa: E402
 import pygame  # noqa: E402
 
 pygame.mixer.init(frequency=44100, size=-16, channels=2, buffer=256, allowedchanges=0)
 pygame.mixer.set_num_channels(11)
-from nfl4.speech.mixerplayer import MixerSpeechPlayer  # noqa: E402
+from cfb.speech.mixerplayer import MixerSpeechPlayer  # noqa: E402
 
 ITEM = "Select. no panning"
 LONG = "This is a long item that is still speaking when the next key arrives, so it has to be cut at once."

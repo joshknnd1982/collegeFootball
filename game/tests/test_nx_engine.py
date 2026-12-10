@@ -4,12 +4,12 @@ help (nfl4 only, rule 0.13; NFL_EXTRAS_DESIGN 5, 6.3, 10.4, PX SX.2). This is in
 
 Every draw is planned on a strict scripted source; the speech is the fake SAPI's list of (text, speaker, rate step).
 """
-from nfl4.extras import nx_texts as X
-from nfl4.extras.nfl_rules import TIMEOUT_ACTION, NflRules
-from nfl4.game import menus
-from nfl4.game import outcome as O
-from nfl4.game import phrases as P
-from nfl4.game.rules import NORMAL_KICKOFF
+from cfb.extras import nx_texts as X
+from cfb.extras.nfl_rules import TIMEOUT_ACTION, NflRules
+from cfb.game import menus
+from cfb.game import outcome as O
+from cfb.game import phrases as P
+from cfb.game.rules import NORMAL_KICKOFF
 from nflrig import feature_help, nfl_engine_rig
 from pagrig import Draws
 from randsources import ScriptedRandom
@@ -191,7 +191,7 @@ def test_in_bounds_says_nothing_more_and_an_incompletion_draws_no_out_of_bounds(
 
 
 def test_a_completion_goes_out_of_bounds_more_often_than_a_run(tmp_path):
-    from nfl4.extras import tuning as T
+    from cfb.extras import tuning as T
     assert T.OUT_OF_BOUNDS_PASS_COMPLETE > T.OUT_OF_BOUNDS_RUN
     rig = nfl_engine_rig(tmp_path, wisoff=1, defense=2, half=2, yard_line=35, extras=dict(left=600))
     run_ended(rig, kind=O.PASS_COMPLETE)
@@ -263,8 +263,8 @@ def test_the_statistics_add_the_timeouts_used(tmp_path):
 
 
 def test_f5_f6_f7_add_their_lines_after_the_original_text_during_an_nfl_game(tmp_path):
-    from nfl4.game import extra_texts as words
-    from nfl4.game import help_texts as H
+    from cfb.game import extra_texts as words
+    from cfb.game import help_texts as H
     rig = nfl_engine_rig(tmp_path)
     hot = rig.game.hotkeys
     for menu, original, ids in ((hot.speckeys, H.SPECIAL_KEYS, ("NXH-02", "NXH-01")),       # the clock, then the T key
@@ -283,8 +283,8 @@ def test_the_help_of_a_classic_program_has_no_feature_lines_only_the_keys(tmp_pa
     rig.game.play_engine = None                                      # no game: the program's rules, Classic
     start = len(rig.said)
     rig.game.hotkeys.speckeys()
-    from nfl4.game import extra_texts as words
-    from nfl4.game import help_texts as H
-    from nfl4.game.rules import CLASSIC
+    from cfb.game import extra_texts as words
+    from cfb.game import help_texts as H
+    from cfb.game.rules import CLASSIC
     assert texts(rig, start) == [H.SPECIAL_KEYS, words.KEYS_ADDED_F9] + CLASSIC.extra_help("116")     # SX.10b2: every key, no feature line
     assert not [t for t in texts(rig, start) if t.strip() in {X.text(i).strip() for i in ("NXH-01", "NXH-02", "NXH-09", "NXH-18")}]

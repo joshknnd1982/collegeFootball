@@ -11,15 +11,15 @@ import random
 import pytest
 
 import nflrig
-from nfl4.extras import nx_texts as X
-from nfl4.extras import offense_flow as OF
-from nfl4.extras import tuning as T
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.playbook_data import TEAM_STYLES
-from nfl4.extras.plays import calling as K
-from nfl4.extras.plays import catalog as C
-from nfl4.game import outcome as O
-from nfl4.game.rules import CLASSIC
+from cfb.extras import nx_texts as X
+from cfb.extras import offense_flow as OF
+from cfb.extras import tuning as T
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.playbook_data import TEAM_STYLES
+from cfb.extras.plays import calling as K
+from cfb.extras.plays import catalog as C
+from cfb.game import outcome as O
+from cfb.game.rules import CLASSIC
 
 
 class Recording(nflrig.RecordingRules):
@@ -156,7 +156,7 @@ def test_the_nfl_rules_ask_the_chart_only_in_a_game_that_plays_the_catalog(tmp_p
 
 
 def test_a_game_that_plays_the_catalog_uses_its_own_foul_scale_and_ruling_rates_and_a_classic_one_sx3_and_sx6s(tmp_path):
-    from nfl4.extras import review
+    from cfb.extras import review
     team = nflrig.nfl_engine_rig(tmp_path / "team", rules=NflRules(offense_book="team", defense_book="team", playbooks_on=True))
     plain = nflrig.nfl_engine_rig(tmp_path / "plain", rules=NflRules(offense_book="classic", defense_book="classic", playbooks_on=True))
     assert team.rules.penalty.rate_scale() == T.PENALTY_RATE_SCALE_CATALOG
@@ -175,8 +175,8 @@ def test_a_sneak_of_the_catalog_never_slides(tmp_path):
 def test_the_returners_rating_moves_a_2026_kick_off_return_and_nothing_outside_a_franchise():
     # SX.8o's door (FR_RETURN_STEP) for the 2026 kick-off (the Franchise's check WL2 found that no return moved)
     from types import SimpleNamespace
-    from nfl4.extras.kick_flow import KickFlow
-    from nfl4.extras.plays import model as M
+    from cfb.extras.kick_flow import KickFlow
+    from cfb.extras.plays import model as M
     state = SimpleNamespace(wisoff=1, returner=2)
     rated = KickFlow(SimpleNamespace(modifiers=SimpleNamespace(return_shortest=lambda side, returner: 15)))
     assert rated.returner_door(state, M.KickResult("returned", 30, 22)) == M.KickResult("returned", 33, 25)

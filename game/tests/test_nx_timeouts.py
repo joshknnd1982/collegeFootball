@@ -8,10 +8,10 @@ minutes save time in a drive, and quarters 1 and 3 have the rare "operational" t
 """
 import pytest
 
-from nfl4.extras import timeouts as TO
-from nfl4.extras import tuning as T
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game import outcome as O
+from cfb.extras import timeouts as TO
+from cfb.extras import tuning as T
+from cfb.extras.state import ExtrasRecord
+from cfb.game import outcome as O
 from nflrig import nfl_engine_rig
 from pagrig import Draws
 from randsources import ScriptedRandom
@@ -144,7 +144,7 @@ def after_run(rig, offense):
 
 
 def stats(**score):
-    from nfl4.game.gamestate import SideStats
+    from cfb.game.gamestate import SideStats
     return {1: SideStats(score=score.get("own", 0)), 2: SideStats(score=score.get("opponent", 0))}
 
 
@@ -251,7 +251,7 @@ def test_between_plays_draws_once_per_play_even_when_the_statistics_say_the_down
 
 
 def test_timeouts_off_means_no_computer_timeout_and_no_draw_for_one(tmp_path):
-    from nfl4.extras.nfl_rules import NflRules
+    from cfb.extras.nfl_rules import NflRules
     rig = nfl_engine_rig(tmp_path, rules=NflRules(timeouts_on=False), quarter=4, wisoff=2, defense=1, half=1,
                          yard_line=35, stats=stats(own=14, opponent=10), extras=dict(left=180, period=4, unit="H2"))
     after_run(rig, 2)

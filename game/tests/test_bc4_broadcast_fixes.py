@@ -20,13 +20,13 @@ import pytest
 from nflrig import QUARTERBACKS, RecordingRules, SimEngine
 from pagrig import make_rig, play
 from test_pag_games import lively_policy
-from nfl4.extras import broadcast as BC
-from nfl4.extras import nx_texts as X
-from nfl4.extras import remarks as RM
-from nfl4.extras.classic_radio import ClassicRadioRules
-from nfl4.extras.stadium import SEED_MIX as STADIUM_MIX
-from nfl4.game.rnd import GameRandom, side_seed
-from nfl4.game.rules import CLASSIC
+from cfb.extras import broadcast as BC
+from cfb.extras import nx_texts as X
+from cfb.extras import remarks as RM
+from cfb.extras.classic_radio import ClassicRadioRules
+from cfb.extras.stadium import SEED_MIX as STADIUM_MIX
+from cfb.game.rnd import GameRandom, side_seed
+from cfb.game.rules import CLASSIC
 
 SEED, PLAYER_SEED = 2034, 3034                  # the golden transcript's game
 RUN_SEED = 0x1234_ABCD_5678_9EF0                # a seed as the program's GameRandom makes one, once per run

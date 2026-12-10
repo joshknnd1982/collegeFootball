@@ -15,9 +15,9 @@ import time
 import pytest
 
 import filedamage
-import nfl4.app as app
-import nfl4.ui.window as window_module
-from nfl4.game import texts
+import cfb.app as app
+import cfb.ui.window as window_module
+from cfb.game import texts
 from test_app_startup import Made, a_season_in, closing_after, launch_log, write_settings
 from wavmaker import sine, write
 
@@ -61,7 +61,7 @@ def closing_when_spoken(made, after=0.4, limit=20.0):
 
 
 def start(folder, monkeypatch, seconds=None):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(folder))
+    monkeypatch.setenv("CFB_DATA_DIR", str(folder))
     made = Made()
     monkeypatch.setattr(app, "create_speech", made)
     monkeypatch.setattr(window_module, "GameWindow", closing_after(seconds) if seconds else closing_when_spoken(made))
@@ -151,7 +151,7 @@ def test_one_damaged_file_and_the_program_still_starts_speaks_and_closes(templat
     folder = tmp_path / "data"
     shutil.copytree(template, folder)
     if relative == "football.sav":                                    # a game saved in the middle: the program takes it at the start and plays it on
-        from nfl4.data.files.store import FileProgramStore
+        from cfb.data.files.store import FileProgramStore
         from test_files_store import a_game
         assert FileProgramStore(str(folder), str(folder / "customize")).save_game(a_game())
     context = damage(folder, relative, kind)
@@ -164,7 +164,7 @@ def test_one_damaged_file_and_the_program_still_starts_speaks_and_closes(templat
     spoken = made.sapi.spoken()
     assert texts.TITLE_SPOKEN in spoken[:3], spoken[:3]                  # a first start (settings.txt gone) begins with a blank, then the welcome
     log = launch_log(folder)
-    assert "NFL Football 4 closed" in log
+    assert "College Football closed" in log
     assert not [line for line in log.splitlines() if "Traceback" in line and PROGRAMMING_ERRORS.search(line)], "a programming error was logged"
     if os.path.isfile(folder / "settings.txt"):
         assert os.path.getsize(folder / "settings.txt") > 0

@@ -9,11 +9,11 @@ from pathlib import Path
 
 import pytest
 
-from nfl4.extras import fouls_2026 as F
-from nfl4.extras import nx_texts as X
-from nfl4.extras import rules_2026 as R
-from nfl4.extras import tuning as T
-from nfl4.game import outcome as O
+from cfb.extras import fouls_2026 as F
+from cfb.extras import nx_texts as X
+from cfb.extras import rules_2026 as R
+from cfb.extras import tuning as T
+from cfb.game import outcome as O
 from specfiles import read_spec
 
 DESIGN = Path(__file__).resolve().parents[2] / "spec" / "NFL_EXTRAS_DESIGN.md"

@@ -9,13 +9,13 @@ when a screen reader speaks. A settings file of the old default (sapi, never cho
 """
 import types
 
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings, SpeechSettings
-from nfl4.extras.broadcast import Broadcast
-from nfl4.game import extra_texts as words
-from nfl4.game import help_texts as H
-from nfl4.game import texts
-from nfl4.speech.voices import VoiceInfo
+from cfb.data import settingsfile
+from cfb.data.settings import Settings, SpeechSettings
+from cfb.extras.broadcast import Broadcast
+from cfb.game import extra_texts as words
+from cfb.game import help_texts as H
+from cfb.game import texts
+from cfb.speech.voices import VoiceInfo
 from programrig import DOWN, ENTER, ESC, preset_season, program_rig, said
 from test_program_start import EXIT_KEYS, WEEK_1, Catalog
 

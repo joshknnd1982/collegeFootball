@@ -1,8 +1,8 @@
 """Reset one sound or all to the original (playbook 7.7, 7.10): files moved aside, never deleted.
 This is inspired by Jim Kitchen."""
-from nfl4.audio.library import SoundLibrary, shipped_sounds_dir
-from nfl4.audio.restore import REMOVED_FOLDER, restore_all_sounds, restore_sound
-from nfl4.audio.soundsconfig import DEFAULT_TEXT, FILE_NAME
+from cfb.audio.library import SoundLibrary, shipped_sounds_dir
+from cfb.audio.restore import REMOVED_FOLDER, restore_all_sounds, restore_sound
+from cfb.audio.soundsconfig import DEFAULT_TEXT, FILE_NAME
 from wavmaker import sine, write
 
 

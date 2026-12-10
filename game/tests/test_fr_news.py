@@ -10,14 +10,14 @@ import random
 import pytest
 
 from drrig import SURNAMES
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import aging, news
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import history
-from nfl4.extras.franchise.league import LeagueError, new_league
-from nfl4.extras.franchise.news_pools import DEFAULT_POOLS
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import aging, news
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import history
+from cfb.extras.franchise.league import LeagueError, new_league
+from cfb.extras.franchise.news_pools import DEFAULT_POOLS
+from cfb.game.rnd import GameRandom
 from randsources import ScriptedRandom, value_for
 
 TEAM = 5                                   # the player's team: the first of the third pair
@@ -335,7 +335,7 @@ def test_render_changes_nothing_in_the_league_and_keep_puts_the_lines_in():
 
 
 def test_a_pool_with_every_line_off_makes_no_line_and_draws_nothing():
-    from nfl4.extras.franchise.news_pools import NewsPools
+    from cfb.extras.franchise.news_pools import NewsPools
     league = a_league()
     pools = NewsPools({pool: () if pool == "NWB" else DEFAULT_POOLS.lines(pool) for pool in D.NEWS_POOLS})
     rnd = strict()

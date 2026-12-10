@@ -9,18 +9,18 @@ file differs from what its generator writes. The plays guide (game/PLAYS_GUIDE.m
 import ast
 from pathlib import Path
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import descriptions as DS
-from nfl4.extras.plays import guide
-from nfl4.game import extra_texts as words
-from nfl4.game import help_texts as H
-from nfl4.game import key_list as K
-from nfl4.game.rules import CLASSIC
+from cfb.extras import nx_texts as X
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import descriptions as DS
+from cfb.extras.plays import guide
+from cfb.game import extra_texts as words
+from cfb.game import help_texts as H
+from cfb.game import key_list as K
+from cfb.game.rules import CLASSIC
 
 CODE = Path(__file__).resolve().parent.parent
-SRC = CODE / "src" / "nfl4"
+SRC = CODE / "src" / "cfb"
 LETTERS_CALLS = ("menu_item", "item", "MenuItem")
 
 

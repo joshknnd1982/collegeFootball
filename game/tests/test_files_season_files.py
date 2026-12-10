@@ -9,11 +9,11 @@ import struct
 
 import pytest
 
-from nfl4.data.files import byesfile, coachteam, pairingsfile, recordsfile, schedulefile, variant, weekfile
-from nfl4.game.playoffs import TeamRef
-from nfl4.game.rnd import GameRandom
-from nfl4.game.schedule import ScheduleEntry, make_schedule
-from nfl4.game.standings import Records
+from cfb.data.files import byesfile, coachteam, pairingsfile, recordsfile, schedulefile, variant, weekfile
+from cfb.game.playoffs import TeamRef
+from cfb.game.rnd import GameRandom
+from cfb.game.schedule import ScheduleEntry, make_schedule
+from cfb.game.standings import Records
 from seasonrig import BASE_BYES, BASE_PAIRINGS
 
 Damaged = variant.FileDamaged

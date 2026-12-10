@@ -7,22 +7,22 @@ from types import SimpleNamespace
 
 import pytest
 
-from nfl4.extras import depth_chart as DC
-from nfl4.extras import lineup as L
-from nfl4.extras import nfl_surnames
-from nfl4.extras import nx_texts as X
-from nfl4.extras import quarterbacks as Q
-from nfl4.extras import real_names as R
-from nfl4.extras import roster_file as RF
-from nfl4.extras import roster_model as RM
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import history
-from nfl4.extras.franchise import injury_flow
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import roster_flow
-from nfl4.extras.franchise.league import new_league
-from nfl4.game.keys import KEY_DOWN, KEY_END, KEY_ENTER, KEY_ESCAPE, KEY_F1, KEY_HOME, KEY_LEFT, KEY_RIGHT, KEY_UP
-from nfl4.game.rnd import GameRandom
+from cfb.extras import depth_chart as DC
+from cfb.extras import lineup as L
+from cfb.extras import nfl_surnames
+from cfb.extras import nx_texts as X
+from cfb.extras import quarterbacks as Q
+from cfb.extras import real_names as R
+from cfb.extras import roster_file as RF
+from cfb.extras import roster_model as RM
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import history
+from cfb.extras.franchise import injury_flow
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import roster_flow
+from cfb.extras.franchise.league import new_league
+from cfb.game.keys import KEY_DOWN, KEY_END, KEY_ENTER, KEY_ESCAPE, KEY_F1, KEY_HOME, KEY_LEFT, KEY_RIGHT, KEY_UP
+from cfb.game.rnd import GameRandom
 
 BEARS, BENGALS = 17, 1
 ENTER, ESC, DOWN, UP, LEFT, RIGHT, HOME, END, F1 = KEY_ENTER, KEY_ESCAPE, KEY_DOWN, KEY_UP, KEY_LEFT, KEY_RIGHT, KEY_HOME, KEY_END, KEY_F1
@@ -251,7 +251,7 @@ def test_a_lineman_is_never_a_returner_in_a_quick_game_or_a_franchise():
     fgame, store = franchise(league)
     fb = L.FranchiseBackend(fgame, store)
     assert not [m for m in fb.candidates("PR") if m.position in RM.RETURN_NEVER]
-    from nfl4.extras.franchise.league import LeagueError
+    from cfb.extras.franchise.league import LeagueError
     with pytest.raises(LeagueError):
         RR.choose_starter(league, "KR", fb.men_at("C")[0].key)
 
@@ -440,7 +440,7 @@ def test_the_game_day_returners_are_the_roles_men_even_when_they_start_elsewhere
 
 
 def test_a_returner_who_is_hurt_for_the_week_is_replaced_by_the_next_man_of_the_roles():
-    from nfl4.extras.franchise import injuries
+    from cfb.extras.franchise import injuries
     league = real_league()
     chart = league.chart[league.team - 1]
     found = injury_flow.game_returners(league, league.team, 1, True)
@@ -487,5 +487,5 @@ def test_two_men_of_one_name_on_one_team_are_told_apart_by_their_numbers_in_the_
 # ----- the trade menus (D-164 (5)) -----
 
 def test_a_trade_asks_for_the_position_of_the_man_you_give_and_the_last_line_goes_to_another_position():
-    from nfl4.extras.franchise import trade_flow
+    from cfb.extras.franchise import trade_flow
     assert X.text("NXM-L84") == "a player of another position" and X.text("NXM-L85").strip().startswith("which position")

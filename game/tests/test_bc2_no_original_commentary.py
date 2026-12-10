@@ -21,13 +21,13 @@ from pathlib import Path
 
 import pytest
 
-from nfl4.extras import commentators, nx_texts
-from nfl4.game import resume
+from cfb.extras import commentators, nx_texts
+from cfb.game import resume
 from nflrig import QUARTERBACKS, RecordingRules, SimEngine
 from pagrig import Draws, engine_rig, make_rig, play, run_steps, texts
 from test_pag_games import lively_policy
 
-SRC = Path(__file__).resolve().parent.parent / "src" / "nfl4"
+SRC = Path(__file__).resolve().parent.parent / "src" / "cfb"
 
 # Words and phrases that only the original's 142 banter lines have (each line has at least one of them or names Ghip; a test of S3.5 checked
 # the lines against the exe, spec/STRINGS.md keeps them). Lower case.
@@ -80,7 +80,7 @@ def test_no_text_of_the_game_says_an_original_banter_line_ghip_or_a_retired_name
             if commentators.is_retired(run):
                 found.append((where, "a retired name", text[:80]))
     assert found == []
-    for module in ("nfl4.game.banter", "nfl4.game.banter_lines", "nfl4.game.banter_pool"):
+    for module in ("cfb.game.banter", "cfb.game.banter_lines", "cfb.game.banter_pool"):
         assert importlib.util.find_spec(module) is None, module
     assert len(commentators.RETIRED_DIGESTS) == 29 and commentators.DEFAULT == "Gus Delgado"
 
@@ -137,10 +137,10 @@ def test_the_per_play_draw_is_kept_and_says_nothing(tmp_path, comments):
 
 
 def test_an_old_banter_txt_is_left_untouched_and_not_read(tmp_path):
-    from nfl4.data.customize import Customization
+    from cfb.data.customize import Customization
     folder = tmp_path / "customize"
     folder.mkdir()
-    old = b"# NFL Football 4 banter, format 1.\nB001 = My own line\nB143 = [sound mine.wav]\n"
+    old = b"# College Football banter, format 1.\nB001 = My own line\nB143 = [sound mine.wav]\n"
     (folder / "banter.txt").write_bytes(old)
     custom = Customization(str(folder))
     assert (folder / "banter.txt").read_bytes() == old
@@ -165,9 +165,9 @@ def test_an_old_resume_with_banter_fields_is_used_whole(tmp_path):
 
 @pytest.mark.parametrize("stored", ["Ghip", "ghip", "  GHIP ", "Pat McAfee", "pat  mcafee", "Rich Eisen"])
 def test_a_retired_commentator_name_reads_as_the_default(stored):
-    from nfl4.data import settingsfile
+    from cfb.data import settingsfile
     assert commentators.name_of_text(stored) == "Gus Delgado"
-    from nfl4.extras import crew
+    from cfb.extras import crew
     settings, _problems = settingsfile.parse("nx_commentator = %s\n" % stored)       # a settings file of 0.16.7 or older (BC.3 reads it once)
     assert settings.game.nx_analyst == "Gus Delgado" and settings.game.nx_analyst_own == "" and commentators.name_of(settings.game) == "Gus Delgado"
     assert all(not commentators.is_retired(name) for _kind, name in crew.choices(settings.game, crew.ANALYST))

@@ -5,12 +5,12 @@ first empty one. nfl4 only (rule 0.13). This is inspired by Jim Kitchen.
 """
 from frrig import COACH_AND_TEAM, WANT_FRANCHISE, enter_until, franchise_rig, quit_policy, run_until
 
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.extras.franchise.store import FranchiseStore
-from nfl4.game import save_texts as S
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.extras.franchise.store import FranchiseStore
+from cfb.game import save_texts as S
 from programrig import DOWN, ENTER, said
 
 

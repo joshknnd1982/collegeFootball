@@ -1,11 +1,11 @@
 """Silence between the end of the spoken prompt and the first sound, as heard at the speakers. Inspired by Jim Kitchen.
 
-Starts the game (a built nfl4.exe, or python.exe to run from source), chooses 3 sounds and the first panning mode, and
+Starts the game (a built cfb.exe, or python.exe to run from source), chooses 3 sounds and the first panning mode, and
 records the speakers (WASAPI loopback, package soundcard) while the prompt " Press the space bar to stop." is spoken
 AUDIBLY (speech volume 100) and the sounds are silent (sound volume 0, but still started: the debug log line
 "play slot" gives their start time). Gap = first "play slot" log time minus the moment the prompt's sound ended at
 the speakers. Any gap over about 150 ms is a bug (playbook 7.4.3). Speech output: sapi, nvda or jaws.
-Usage: <python with soundcard, numpy, pywin32> prompt_gap_check.py <nfl4.exe or python.exe> <scratch folder> [runs] [output] [extra settings]
+Usage: <python with soundcard, numpy, pywin32> prompt_gap_check.py <cfb.exe or python.exe> <scratch folder> [runs] [output] [extra settings]
 Needs a quiet PC. The prompt is spoken aloud.
 """
 import datetime
@@ -64,8 +64,8 @@ for run in range(RUNS):
     os.makedirs(data, exist_ok=True)
     open(os.path.join(data, "settings.txt"), "w").write(
         f"# Brain settings, format 1\nspeech_volume = 100\nsound_volume = 0\nspeech_output = {OUTPUT}\n" + EXTRA)
-    log = os.path.join(data, "logs", "nfl4.log")
-    env = dict(os.environ, NFL4_DATA_DIR=data, NFL4_DEBUG="1", PYTHONPATH=SRC)
+    log = os.path.join(data, "logs", "cfb.log")
+    env = dict(os.environ, CFB_DATA_DIR=data, CFB_DEBUG="1", PYTHONPATH=SRC)
     command = [exe, "-m", "brain"] if exe.lower().endswith("python.exe") else [exe]
     proc = subprocess.Popen(command, env=env, cwd=data)
 

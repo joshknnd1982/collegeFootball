@@ -9,16 +9,16 @@ import json
 
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import review as RV
-from nfl4.extras import tuning as T
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.state import ExtrasRecord
-from nfl4.extras.timeouts import Situation, challenge_possible, challenges_left
-from nfl4.game import outcome as O
-from nfl4.game import phrases as P
-from nfl4.game.gamestate import GameState, SideStats
-from nfl4.game.playtables import PASSES, RUNS
+from cfb.extras import nx_texts as X
+from cfb.extras import review as RV
+from cfb.extras import tuning as T
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.state import ExtrasRecord
+from cfb.extras.timeouts import Situation, challenge_possible, challenges_left
+from cfb.game import outcome as O
+from cfb.game import phrases as P
+from cfb.game.gamestate import GameState, SideStats
+from cfb.game.playtables import PASSES, RUNS
 from nflrig import nfl_engine_rig
 from pagrig import Draws
 from randsources import ScriptedRandom

@@ -8,8 +8,8 @@ import random
 
 import pytest
 
-from nfl4.game.names import POOL_SIZE, NamePool, load_surnames, shipped_surnames_path
-from nfl4.game.rnd import GameRandom
+from cfb.game.names import POOL_SIZE, NamePool, load_surnames, shipped_surnames_path
+from cfb.game.rnd import GameRandom
 from randsources import ScriptedRandom, StuckRandom, draws
 from specfiles import surnames_table
 
@@ -98,7 +98,7 @@ def test_the_redraw_is_bounded_when_the_source_is_stuck_on_a_blank_slot(caplog):
     pool = NamePool(GameRandom(stuck))
     names = load_surnames()
     assert pool.take() == names[0]
-    with caplog.at_level(logging.WARNING, logger="nfl4.game"):
+    with caplog.at_level(logging.WARNING, logger="cfb.game"):
         assert pool.take() == names[1]          # slot 1 is blank for ever: the first free slot after 10,000 tries
     assert stuck.drawn == 1 + 10_000
     assert pool.rnd.fallbacks == 1
@@ -107,7 +107,7 @@ def test_the_redraw_is_bounded_when_the_source_is_stuck_on_a_blank_slot(caplog):
 def test_a_pool_that_is_used_up_is_filled_again_with_a_warning(caplog):
     pool = NamePool(GameRandom(StuckRandom(0.0)))
     pool.slots = [""] * POOL_SIZE
-    with caplog.at_level(logging.WARNING, logger="nfl4.game"):
+    with caplog.at_level(logging.WARNING, logger="cfb.game"):
         assert pool.take() == load_surnames()[0]
     assert any("filled again" in record.message for record in caplog.records)
     assert pool.available() == 1707

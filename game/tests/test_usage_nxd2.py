@@ -7,10 +7,10 @@ import random
 
 import pytest
 
-from nfl4.extras import tuning as T
-from nfl4.extras import usage
-from nfl4.game.rnd import GameRandom
-from nfl4.game.rules import ClassicRules
+from cfb.extras import tuning as T
+from cfb.extras import usage
+from cfb.game.rnd import GameRandom
+from cfb.game.rules import ClassicRules
 
 N = 20000
 

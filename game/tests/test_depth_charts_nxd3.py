@@ -9,22 +9,22 @@ from types import SimpleNamespace
 import pytest
 from drrig import SURNAMES
 from programrig import DOWN, ENTER, ESC, UP, said
-from nfl4.game.keys import KEY_END as END
+from cfb.game.keys import KEY_END as END
 from test_functions import rig_for
 
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras import depth_chart as DC
-from nfl4.extras import nx_texts as X
-from nfl4.extras import quarterbacks as Q
-from nfl4.extras import real_names as R
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import aging
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import depth as FD
-from nfl4.extras.franchise.league import LeagueError, new_league
-from nfl4.game.rnd import GameRandom
-from nfl4.game.setup import Roster
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras import depth_chart as DC
+from cfb.extras import nx_texts as X
+from cfb.extras import quarterbacks as Q
+from cfb.extras import real_names as R
+from cfb.extras import tuning as T
+from cfb.extras.franchise import aging
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import depth as FD
+from cfb.extras.franchise.league import LeagueError, new_league
+from cfb.game.rnd import GameRandom
+from cfb.game.setup import Roster
 
 FRANCHISE = [DOWN] * 4 + [ENTER]                         # F9's fifth item with the N. F. L. rules (issue 10, D-223: the depth chart left F9, Rules)
 DEPTH = [END, UP, ENTER]                                 # outside a franchise: Depth charts, before Quarterbacks (Q-088, D-239), the last item
@@ -105,7 +105,7 @@ def test_the_player_named_for_a_key_situation_gets_his_share():
                            options=SimpleNamespace(settings=SimpleNamespace(game=SimpleNamespace(nx_key_players="T01 down receiver=Rec4"))))
     real_spoken = game.real_names.spoken
     game.real_names = SimpleNamespace(spoken=lambda n: real_spoken(n))
-    from nfl4.extras.usage import PASS, RUN
+    from cfb.extras.usage import PASS, RUN
     assert DC.key_place_for(game, state(down=3), PASS) == 4
     assert DC.key_place_for(game, state(down=1), PASS) is None                  # not a key situation
     assert DC.key_place_for(game, state(down=3), RUN) is None                   # no back named
@@ -165,7 +165,7 @@ def league():
 
 def test_a_new_franchise_gives_each_groups_best_rating_to_its_real_starter():
     # SR.5 (D-164): the order is the chart's, by POSITION (a group of places such as DL mixes edges and tackles, each in its own chart's order)
-    from nfl4.extras.roster_model import MADDEN
+    from cfb.extras.roster_model import MADDEN
     record = league()
     for team in (1, 5, 17):
         for position in MADDEN:
@@ -216,6 +216,6 @@ def test_in_a_franchise_the_menu_orders_the_players_own_team_and_saves_it(tmp_pa
     first = FD.group_of(record, "RB")[0]
     assert record.depth["order"][first.position][0] == first.id              # SR.5 (D-164): the order is kept by position (HB)
     assert X.text("NXM-L68", player=first.name, position="halfback") in spoken(rig)         # SR.6: NXM-L68 names the position
-    from nfl4.extras.franchise.league import LeagueRecord
+    from cfb.extras.franchise.league import LeagueRecord
     saved = LeagueRecord.from_json(rig.files.data["league.sav"].decode("utf-8"))
     assert saved.depth == record.depth

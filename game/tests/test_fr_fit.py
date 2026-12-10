@@ -9,14 +9,14 @@ import pytest
 from drrig import SURNAMES
 from frrig import COACH_AND_TEAM, ENTER, franchise_rig, quit_policy, run_until, spoken
 
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import honors as H
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import staff as S
-from nfl4.extras.franchise import workload as W
-from nfl4.extras.franchise.league import new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import honors as H
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import staff as S
+from cfb.extras.franchise import workload as W
+from cfb.extras.franchise.league import new_league
+from cfb.game.rnd import GameRandom
 
 TEAM = 5
 
@@ -138,8 +138,8 @@ def test_a_classic_season_draws_and_says_what_it_did(tmp_path, monkeypatch, nfl)
 
 def test_the_game_plan_recommends_the_style_the_players_lineup_fits():
     from types import SimpleNamespace
-    from nfl4.extras.franchise import weekly
-    from nfl4.extras.franchise.league import team_ref
+    from cfb.extras.franchise import weekly
+    from cfb.extras.franchise.league import team_ref
     league = leaning_league()
     league.stage, league.gtp = "season", 3
     league.staff["coordinators"][TEAM - 1][0]["rating"] = T.FR_COORD_ADAPT - 1      # a coordinator who keeps his own style

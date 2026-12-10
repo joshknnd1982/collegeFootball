@@ -1,4 +1,4 @@
-NFL Football 4 by Josh Kennedy, inspired by Jim Kitchen
+College Football by Josh Kennedy, inspired by Jim Kitchen
 Notice about the sound files and the license
 
 The MIT License in the file LICENSE covers the new program code, tests and documents written for this game. That code was written from a description of how Jim Kitchen's original program behaves and contains none of his program code.

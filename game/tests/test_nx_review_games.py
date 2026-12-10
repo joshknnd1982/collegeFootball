@@ -11,8 +11,8 @@ import random
 
 import pytest
 
-from nfl4.extras import review as RV
-from nfl4.game import outcome as O
+from cfb.extras import review as RV
+from cfb.game import outcome as O
 from nflrig import RecordingRules, sim_game
 from pagrig import make_rig, play
 

@@ -6,13 +6,13 @@ import random
 
 from drrig import SURNAMES, at_stage, default_until, draft_league, offseason_rig, saved_league
 from frrig import DOWN, ENTER, ESC, F9, spoken
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import draft as DR
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise.league import LeagueRecord
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import draft as DR
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise.league import LeagueRecord
+from cfb.game.rnd import GameRandom
 
 TEAM = 5
 
@@ -231,7 +231,7 @@ def test_f9_at_the_cut_question_tells_the_waiting_rookies_by_their_ranges_as_the
     # SR.6: F9, your roster is one list by positions (roster_flow.PositionList): the rookies who wait for the cut are its last section (End, then Up to the
     # first), told by their ranges (the group word, as the draft told them), not by their ratings
     from frrig import UP
-    from nfl4.game.keys import KEY_END
+    from cfb.game.keys import KEY_END
     league = cut_league()
     start = LeagueRecord.from_json(league.to_json())
     waiting = DR.waiting_by_team(start)[TEAM]

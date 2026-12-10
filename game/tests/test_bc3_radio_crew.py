@@ -25,18 +25,18 @@ from gamerig import Rig
 from nflrig import RecordingRules, nfl_engine_rig, sim_game
 from pagrig import make_rig, play
 from test_pag_games import lively_policy
-from nfl4.data import customlists as cl
-from nfl4.data.customize import Customization
-from nfl4.data.settings import Settings
-from nfl4.extras import broadcast as BC
-from nfl4.extras import crew
-from nfl4.extras import nx_texts as X
-from nfl4.extras import remarks as RM
-from nfl4.extras.classic_radio import ClassicRadioRules, classic_rules
-from nfl4.extras.nfl_rules import NflRules, rules_from_settings
-from nfl4.game import key_list
-from nfl4.game.rules import CLASSIC
-from nfl4.speech.roles import ALL_ROLES, ANNOUNCER, COLOR, REFEREE, SIDELINE
+from cfb.data import customlists as cl
+from cfb.data.customize import Customization
+from cfb.data.settings import Settings
+from cfb.extras import broadcast as BC
+from cfb.extras import crew
+from cfb.extras import nx_texts as X
+from cfb.extras import remarks as RM
+from cfb.extras.classic_radio import ClassicRadioRules, classic_rules
+from cfb.extras.nfl_rules import NflRules, rules_from_settings
+from cfb.game import key_list
+from cfb.game.rules import CLASSIC
+from cfb.speech.roles import ALL_ROLES, ANNOUNCER, COLOR, REFEREE, SIDELINE
 
 SEED, PLAYER_SEED = 2034, 3034          # the golden transcript's game (tests/test_pag_golden.py)
 FORMAT_POOLS = ("SGN", "CRW", "SON", "UPD", "QUP", "STA", "ASN", "SIN", "SHT", "SGO", "NID", "LID", "DRV", "CLK")
@@ -297,7 +297,7 @@ F11, ENTER = 122, 13
 
 
 def f11_roles(tmp_path, rules, broadcast_on=True, comments_off=False):
-    from nfl4.game.options import Options
+    from cfb.game.options import Options
     rig = Rig([F11] + [ENTER] * 12, sounds_dir=tmp_path)
     settings = Settings.defaults()
     settings.audio = rig.sounds.settings

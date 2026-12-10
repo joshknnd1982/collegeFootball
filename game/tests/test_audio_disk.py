@@ -13,9 +13,9 @@ from collections import Counter
 
 import pytest
 
-from nfl4.audio.output import OutputError, PygameOutput, split_value
-from nfl4.audio.render import level_gain, pan_gains, render_stereo
-from nfl4.audio.wavdata import Sampled
+from cfb.audio.output import OutputError, PygameOutput, split_value
+from cfb.audio.render import level_gain, pan_gains, render_stereo
+from cfb.audio.wavdata import Sampled
 
 pytestmark = pytest.mark.mixer
 

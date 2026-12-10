@@ -1,6 +1,6 @@
 # Keys
 
-Every key the game handles, where it works and what it does. This list is made from the game's master list of keys (`game/src/nfl4/game/key_list.py`); the same keys are spoken by F5 (the special keys) and F6 (the game instructions). Keys marked "N. F. L. rules" work only with the N. F. L. rules; Classic is the original game exactly.
+Every key the game handles, where it works and what it does. This list is made from the game's master list of keys (`game/src/cfb/game/key_list.py`); the same keys are spoken by F5 (the special keys) and F6 (the game instructions). Keys marked "N. F. L. rules" work only with the N. F. L. rules; Classic is the original game exactly.
 
 - **F1**: Anywhere. Repeats the current prompt, then says where the help is. (original game)
 - **F2**: Anywhere, and in questions and lists. Plays the instant replay of what was just said. (original game)

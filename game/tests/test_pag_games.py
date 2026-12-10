@@ -12,9 +12,9 @@ import re
 
 import pytest
 
-from nfl4.game import pag as pag_module
-from nfl4.game.outcome import FIELD_GOAL_GOOD
-from nfl4.game.rules import ClassicRules
+from cfb.game import pag as pag_module
+from cfb.game.outcome import FIELD_GOAL_GOOD
+from cfb.game.rules import ClassicRules
 from pagrig import Draws, engine_rig, make_rig, play, run_steps
 from specfiles import GAME_ROOT
 

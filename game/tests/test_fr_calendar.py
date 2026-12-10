@@ -10,11 +10,11 @@ from drrig import legacy_data
 from frrig import COACH_AND_TEAM, ENTER, WANT_FRANCHISE, enter_until, franchise_rig, run_until, spoken
 from seasonrig import Draws, ENTER as KEY_ENTER, season_rig, texts
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import fixtures
-from nfl4.extras.franchise.fixtures import CalendarError
-from nfl4.game.schedule import BYE, Calendar, ScheduleEntry, team_number, team_pair
-from nfl4.game.season import SeasonState
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import fixtures
+from cfb.extras.franchise.fixtures import CalendarError
+from cfb.game.schedule import BYE, Calendar, ScheduleEntry, team_number, team_pair
+from cfb.game.season import SeasonState
 
 COMMANDERS, PATRIOTS, SEAHAWKS, MIAMI, CINCINNATI = 24, 8, 28, 6, 1
 
@@ -87,11 +87,11 @@ def test_a_calendar_that_breaks_a_rule_is_refused_with_the_reason(shipped):
     with pytest.raises(CalendarError, match="plays itself"):
         fixtures.check(tweak(shipped, 5, [(31, 31)] + list(shipped.weeks[4])))
     with pytest.raises(CalendarError):
-        fixtures.parse("# NFL Football 4 schedule, format 1.\nVERSION = x\nW01G01 = T01 T02 2026-09-13\n")
+        fixtures.parse("# College Football schedule, format 1.\nVERSION = x\nW01G01 = T01 T02 2026-09-13\n")
 
 
 def test_a_file_that_is_not_a_schedule_is_refused():
-    for text in ("", "nothing", "# NFL Football 4 rosters, format 1.\n", "# NFL Football 4 schedule, format 2.\n"):
+    for text in ("", "nothing", "# College Football rosters, format 1.\n", "# College Football schedule, format 2.\n"):
         with pytest.raises(CalendarError):
             fixtures.parse(text)
 
@@ -258,7 +258,7 @@ def test_a_franchise_without_the_real_calendar_plays_the_originals_16_weeks(tmp_
 
 
 def test_the_league_file_keeps_the_calendar(tmp_path):
-    from nfl4.extras.franchise.league import LeagueRecord
+    from cfb.extras.franchise.league import LeagueRecord
     rig = play_until(tmp_path, 5)
     league = rig.fstore.league
     again = LeagueRecord.from_json(league.to_json())
@@ -268,7 +268,7 @@ def test_the_league_file_keeps_the_calendar(tmp_path):
 
 def test_a_league_file_of_format_11_is_the_originals_16_weeks_and_its_offseason_news_moves_to_the_new_week(tmp_path):
     import json
-    from nfl4.extras.franchise.league import LeagueRecord
+    from cfb.extras.franchise.league import LeagueRecord
     rig = franchise_rig(tmp_path, WANT_FRANCHISE + COACH_AND_TEAM, policy=enter_until(lambda: rig.game.season.gtp == 4))
     run_until(rig)
     league = rig.fstore.league
@@ -285,7 +285,7 @@ def test_a_league_file_of_format_11_is_the_originals_16_weeks_and_its_offseason_
 
 def test_see_schedule_tells_18_weeks_with_one_bye_week_and_does_not_ask_whether_the_player_likes_it(tmp_path):
     from frrig import DOWN, quit_policy
-    from nfl4.game import prompt_texts as PT
+    from cfb.game import prompt_texts as PT
     rig = franchise_rig(tmp_path, WANT_FRANCHISE + COACH_AND_TEAM + [DOWN, ENTER], real_calendar=True, policy=quit_policy)
     run_until(rig)
     text = spoken(rig)
@@ -297,10 +297,10 @@ def test_see_schedule_tells_18_weeks_with_one_bye_week_and_does_not_ask_whether_
 
 
 def test_the_summaries_and_the_standings_know_the_length_of_the_season(shipped):
-    from nfl4.game import save_summary as SS
-    from nfl4.game import save_texts as S
-    from nfl4.game.league import League
-    from nfl4.game.standings import Records, standings_speech
+    from cfb.game import save_summary as SS
+    from cfb.game import save_texts as S
+    from cfb.game.league import League
+    from cfb.game.standings import Records, standings_speech
     assert SS.week_words(17, 18) == S.THE_WEEK % 17 and SS.week_words(18, 18) == S.THE_WEEK % 18
     assert SS.week_words(19, 18) == S.THE_PLAYOFF_WEEK % "Wild card play off week" and SS.week_words(22, 18) == S.THE_PLAYOFF_WEEK % "super bowl week"
     assert SS.week_words(17) == S.THE_PLAYOFF_WEEK % "Wild card play off week"                      # the original's 16 weeks
@@ -315,10 +315,10 @@ def test_the_summaries_and_the_standings_know_the_length_of_the_season(shipped):
 def test_a_team_on_its_bye_plays_no_game_gets_no_game_injury_and_is_not_asked_about_a_hurt_player(shipped):
     import random
     from drrig import SURNAMES, legacy_data
-    from nfl4.extras import tuning as T
-    from nfl4.extras.franchise import injuries, workload
-    from nfl4.extras.franchise.league import SEASON, new_league
-    from nfl4.game.rnd import GameRandom
+    from cfb.extras import tuning as T
+    from cfb.extras.franchise import injuries, workload
+    from cfb.extras.franchise.league import SEASON, new_league
+    from cfb.game.rnd import GameRandom
 
     def league_with(calendar):
         league = new_league(GameRandom(random.Random(3)), SURNAMES, "Kim", COMMANDERS, "20260101-000000")

@@ -15,8 +15,8 @@ import numpy as np
 import soundcard as sc
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
-from nfl4.game import texts  # noqa: E402
-from nfl4.speech.jaws import JawsBackend, estimated_seconds  # noqa: E402
+from cfb.game import texts  # noqa: E402
+from cfb.speech.jaws import JawsBackend, estimated_seconds  # noqa: E402
 
 RATE = 48000
 CHUNK = 480

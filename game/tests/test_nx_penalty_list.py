@@ -11,13 +11,13 @@ import random
 import pytest
 
 from filedamage import BYTE_DAMAGES, apply, holding
-from nfl4.data import customlists as cl
-from nfl4.data.customize import Customization
-from nfl4.extras import fouls_2026 as F
-from nfl4.extras import nx_texts as X
-from nfl4.extras import penalty_list as PL
+from cfb.data import customlists as cl
+from cfb.data.customize import Customization
+from cfb.extras import fouls_2026 as F
+from cfb.extras import nx_texts as X
+from cfb.extras import penalty_list as PL
 
-GAME = "NFL Football 4"
+GAME = "College Football"
 
 
 def write(folder, body):
@@ -36,7 +36,7 @@ def test_the_defaults_are_the_foul_names_of_strings_nx_and_the_file_lists_them()
     assert PL.default_entries() == [(i, X.text(F.name_id(i))) for i in F.IDS]
     assert PL.DEFAULT_TABLE.name("P03") == "off sides" and PL.DEFAULT_TABLE.percent("P08") == 100
     text = Customization.__new__(Customization).default_text("penalties")
-    assert text.startswith("# NFL Football 4 penalties, format 1.\n")
+    assert text.startswith("# College Football penalties, format 1.\n")
     parsed = cl.parse_list(text, GAME, "penalties")
     assert [(e.id, e.value) for e in parsed.entries] == PL.default_entries() and parsed.bad_lines == []
 

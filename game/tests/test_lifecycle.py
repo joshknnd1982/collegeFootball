@@ -6,8 +6,8 @@ import os
 import threading
 import time
 
-import nfl4.data.lifecycle as lifecycle
-from nfl4.data.lifecycle import arm_exit_deadline, finish, leave_program_folder
+import cfb.data.lifecycle as lifecycle
+from cfb.data.lifecycle import arm_exit_deadline, finish, leave_program_folder
 
 
 def test_a_process_inside_the_program_folder_is_moved_out_of_it(tmp_path, monkeypatch):

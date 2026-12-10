@@ -6,10 +6,10 @@ A play on which a penalty took over (accepted, offset, enforced on the try) is n
 scripted source and every number worked out from the rule next to it (B-X38): the horse collar tackle is 15 yards from the dead ball
 spot with an automatic first down (fouls_2026 P20, 12-2-8), the run of 4 from the 30 ends on the 34, the corrected run of 5 on the 35.
 """
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.game import outcome as O
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.nfl_rules import NflRules
+from cfb.game import outcome as O
 from nflrig import RecordingRules, nfl_engine_rig, sim_game
 from pagrig import Draws, run_steps
 from test_nx_penalties import rows, value_of

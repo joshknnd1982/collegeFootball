@@ -13,17 +13,17 @@ import re
 
 import pytest
 
-from nfl4.data.files import savedgame
-from nfl4.extras import fouls_2026 as F
-from nfl4.extras import nx_texts as X
-from nfl4.extras import penalties as PEN
-from nfl4.extras import penalty_flow as PF
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.saved import rules_for_saved_game
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game.gamestate import GameState
-from nfl4.extras.classic_radio import ClassicRadioRules
-from nfl4.game.rules import CLASSIC, NEXT_DOWN
+from cfb.data.files import savedgame
+from cfb.extras import fouls_2026 as F
+from cfb.extras import nx_texts as X
+from cfb.extras import penalties as PEN
+from cfb.extras import penalty_flow as PF
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.saved import rules_for_saved_game
+from cfb.extras.state import ExtrasRecord
+from cfb.game.gamestate import GameState
+from cfb.extras.classic_radio import ClassicRadioRules
+from cfb.game.rules import CLASSIC, NEXT_DOWN
 from nflrig import RecordingRules, nfl_engine_rig
 from pagrig import make_rig, play
 from randsources import ScriptedRandom
@@ -305,7 +305,7 @@ def one_game(path, seed, plan, saved=None, sink=None):
 @pytest.mark.parametrize("seed", range(4))
 @pytest.mark.parametrize("answer", ["accept", "decline"])
 def test_a_whole_game_saved_at_a_prompt_and_loaded_gives_the_board_the_answer_gives_without_the_save(tmp_path, seed, answer):
-    from nfl4.data.files.store import FileProgramStore
+    from cfb.data.files.store import FileProgramStore
     store = FileProgramStore(str(tmp_path / "data"), str(tmp_path / "data" / "customize"))
     plan = {"seed": 40 + seed, "at": 1, "key": "s", "done": False}
     rig, rules, result = one_game(tmp_path / "a", 900 + seed, plan, sink=store.save_game)
@@ -329,7 +329,7 @@ def test_a_whole_game_saved_at_a_prompt_and_loaded_gives_the_board_the_answer_gi
 
 def kicked(tmp_path, answers):
     """A kick-off return to the 28 with a foul by the kicking team (P24): the receivers (the player) choose."""
-    from nfl4.game import outcome as O
+    from cfb.game import outcome as O
     rig = game(tmp_path, answers=answers, wisoff=1, defense=2, half=2, yard_line=28)
     s = rig.engine.s
     flow = rig.rules.penalty
@@ -360,11 +360,11 @@ def test_a_kick_off_choice_is_kept_read_back_and_gives_the_board_of_the_answer(t
 
 def test_a_franchise_game_saved_at_the_prompt_keeps_its_mark_and_its_choice(tmp_path):
     import random as _random
-    from nfl4.extras.franchise.files import MemoryFiles
-    from nfl4.extras.franchise.league import new_league
-    from nfl4.extras.franchise.store import FranchiseStore
-    from nfl4.game.names import load_surnames
-    from nfl4.game.rnd import GameRandom
+    from cfb.extras.franchise.files import MemoryFiles
+    from cfb.extras.franchise.league import new_league
+    from cfb.extras.franchise.store import FranchiseStore
+    from cfb.game.names import load_surnames
+    from cfb.game.rnd import GameRandom
     rig, step = saved_at_the_prompt(tmp_path)
     kept = []
     rig.engine.save_sink = kept.append
@@ -418,7 +418,7 @@ def every_switch_game(path, seed, plan, saved=None, sink=None):
 @pytest.mark.parametrize("answer", ["accept", "decline"])
 def test_every_switch_on_and_a_later_prompt_the_whole_record_after_the_answer_is_the_same_with_and_without_the_save(tmp_path, seed,
                                                                                                                    first, answer):
-    from nfl4.data.files.store import FileProgramStore
+    from cfb.data.files.store import FileProgramStore
     store = FileProgramStore(str(tmp_path / "data"), str(tmp_path / "data" / "customize"))
     plan = {"seed": 140 + seed, "at": first, "key": "s", "done": False}
     rig, rules, result = every_switch_game(tmp_path / "a", 1900 + seed, plan, sink=store.save_game)

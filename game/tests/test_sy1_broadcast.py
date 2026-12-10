@@ -12,16 +12,16 @@ import re
 import pytest
 
 from gamerig import Rig
-from nfl4.data import customlists as cl
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras import broadcast as BC
-from nfl4.extras import nx_texts as X
-from nfl4.extras import remarks as RM
-from nfl4.extras.classic_radio import ClassicRadioRules
-from nfl4.extras.nfl_rules import NflRules, rules_from_settings
-from nfl4.game.rules import CLASSIC, ClassicRules
-from nfl4.speech.roles import ALL_ROLES, ANNOUNCER, COLOR, ROLES, SIDELINE
+from cfb.data import customlists as cl
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras import broadcast as BC
+from cfb.extras import nx_texts as X
+from cfb.extras import remarks as RM
+from cfb.extras.classic_radio import ClassicRadioRules
+from cfb.extras.nfl_rules import NflRules, rules_from_settings
+from cfb.game.rules import CLASSIC, ClassicRules
+from cfb.speech.roles import ALL_ROLES, ANNOUNCER, COLOR, ROLES, SIDELINE
 from nflrig import RecordingRules, sim_game
 
 COLOR_POOLS = RM.COLOR_POOLS
@@ -85,7 +85,7 @@ def test_neither_rules_has_the_hook_of_the_originals_banter_lines():
 def whole_game(tmp_path, seed, on):
     said = []
     rules = RecordingRules(penalties_on=True, onside_on=True, qb_on=True, challenges_on=True, playbooks_on=True, broadcast_on=on)
-    from nfl4.game import flow
+    from cfb.game import flow
     real = flow.Game.say_role
     flow.Game.say_role = lambda self, text, role: said.append((role, text)) or real(self, text, role)
     try:
@@ -138,7 +138,7 @@ def test_the_analyst_leaves_two_plays_between_his_ordinary_lines_and_is_in_every
 def test_f8_switches_the_analyst_off(tmp_path):
     said = []
     rules = RecordingRules(penalties_on=True, qb_on=True, playbooks_on=True, broadcast_on=True)
-    from nfl4.game import flow
+    from cfb.game import flow
     real = flow.Game.say_role
     flow.Game.say_role = lambda self, text, role: said.append(text)
     try:
@@ -193,7 +193,7 @@ def test_the_settings_file_keeps_the_analysts_voice_volume_and_the_broadcast_swi
     again, problems = settingsfile.parse(text)
     assert problems == [] and again.speech.voices[COLOR] == "voice-id-7" and again.speech.volumes[COLOR] == 60
     assert again.game.nx_broadcast is False
-    old, problems = settingsfile.parse("# NFL Football 4 settings, format 1\nrules = nfl\n")
+    old, problems = settingsfile.parse("# College Football settings, format 1\nrules = nfl\n")
     assert problems == [] and old.game.nx_broadcast is True               # a file from before SY.1: the broadcast is on
 
 
@@ -229,8 +229,8 @@ class Catalog:
 
 
 def test_the_analyst_gets_a_voice_of_his_own_when_the_player_has_not_chosen_one(tmp_path):
-    from nfl4.game.options import Options
-    from nfl4.speech.voices import VoiceInfo
+    from cfb.game.options import Options
+    from cfb.speech.voices import VoiceInfo
     rig = Rig([], sounds_dir=tmp_path)
     voices = [VoiceInfo(0, "id0", "Alpha", "EngA"), VoiceInfo(1, "id1", "Beta", "EngB"), VoiceInfo(2, "id2", "Gamma", "EngA"),
               VoiceInfo(3, "id3", "Delta", "EngA")]
@@ -254,7 +254,7 @@ def test_the_analyst_gets_a_voice_of_his_own_when_the_player_has_not_chosen_one(
 
 
 def test_a_voice_list_that_is_not_read_yet_leaves_the_analyst_with_the_announcers_voice_for_now(tmp_path):
-    from nfl4.game.options import Options
+    from cfb.game.options import Options
     rig = Rig([], sounds_dir=tmp_path)
     started = []
 
@@ -277,7 +277,7 @@ F11, F12, ENTER = 122, 123, 13
 
 
 def f11_roles(tmp_path, rules, broadcast_on):
-    from nfl4.game.options import Options
+    from cfb.game.options import Options
     rig = Rig([F11] + [ENTER] * 10, sounds_dir=tmp_path)
     settings = Settings.defaults()
     settings.audio = rig.sounds.settings
@@ -298,7 +298,7 @@ def test_f11_asks_for_the_analyst_after_the_five_speakers_only_with_the_nfl_rule
 
 
 def test_the_analysts_role_name_and_the_originals_names_stay_apart():
-    from nfl4.speech.roles import EXTRA_NAMES, F11_NAMES, F12_NAMES, spoken_name
+    from cfb.speech.roles import EXTRA_NAMES, F11_NAMES, F12_NAMES, spoken_name
     assert set(F11_NAMES) == set(F12_NAMES) == set(ROLES)
     assert EXTRA_NAMES == {COLOR: "the color commentator", "referee": "the referee", SIDELINE: "the sideline reporter"}
     assert spoken_name(COLOR) == "the color commentator" and spoken_name(ANNOUNCER) == F11_NAMES[ANNOUNCER]       # SZ.1: the name is a setting

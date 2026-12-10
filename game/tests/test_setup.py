@@ -8,9 +8,9 @@ import random
 import pytest
 
 from gamerig import Rig
-from nfl4.game.names import NamePool, load_surnames
-from nfl4.game.rnd import GameRandom
-from nfl4.game.setup import (COUNTS, DEFENSE_ITEMS, HEADINGS, OFFENSE_ITEMS, PERIODS, QUARTERBACK_HEADING, RUN_DIRECTIONS,
+from cfb.game.names import NamePool, load_surnames
+from cfb.game.rnd import GameRandom
+from cfb.game.setup import (COUNTS, DEFENSE_ITEMS, HEADINGS, OFFENSE_ITEMS, PERIODS, QUARTERBACK_HEADING, RUN_DIRECTIONS,
                              SNAP_WORDS, GameSetup, Roster, adopt_roster, draw_roster, new_game_setup)
 from randsources import ScriptedRandom, draws
 from specfiles import original_strings, strings_of_class

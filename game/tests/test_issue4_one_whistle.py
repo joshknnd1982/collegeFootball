@@ -4,8 +4,8 @@ This is inspired by Jim Kitchen.
 Whole N. F. L. rules games, with the stadium sounds on and off: every whistle (PlayTackle(8)) plays the one made whistle.wav and nothing
 else, so a later code path that plays the original's foot11 or another kind of whistle in the owner's mode fails here. The unit tests of
 test_tester_20261106.py check play_tackle alone; this one checks every whistle a game really blows."""
-from nfl4.audio.output import SLOT_TACKLE
-from nfl4.game import sounds as S
+from cfb.audio.output import SLOT_TACKLE
+from cfb.game import sounds as S
 
 import test_sy3_referee as T
 

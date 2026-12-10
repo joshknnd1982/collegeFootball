@@ -10,12 +10,12 @@ import time
 
 import pytest
 
-from nfl4.audio.engine import Audio
-from nfl4.audio.library import SoundLibrary, shipped_sounds_dir
-from nfl4.audio.output import SLOT_CROWD2, SLOT_NOISE, SLOT_ONESHOT, SLOT_TACKLE, OutputError, PygameOutput
-from nfl4.data.settings import AudioSettings
-from nfl4.game.keys import KEY_ENTER, KeyInput
-from nfl4.game.sounds import GameSounds
+from cfb.audio.engine import Audio
+from cfb.audio.library import SoundLibrary, shipped_sounds_dir
+from cfb.audio.output import SLOT_CROWD2, SLOT_NOISE, SLOT_ONESHOT, SLOT_TACKLE, OutputError, PygameOutput
+from cfb.data.settings import AudioSettings
+from cfb.game.keys import KEY_ENTER, KeyInput
+from cfb.game.sounds import GameSounds
 
 pytestmark = pytest.mark.realaudio
 

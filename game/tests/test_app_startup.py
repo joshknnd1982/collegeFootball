@@ -2,7 +2,7 @@
 for the five speakers' voices. This is inspired by Jim Kitchen.
 
 The real Win32 window and the real game thread run; speech is a fake so nothing is heard. The window shows for about a
-second each time. The player's folders are not touched (NFL4_DATA_DIR in tmp_path). Rule 0.5.1, CLAUDE.md 0.10,
+second each time. The player's folders are not touched (CFB_DATA_DIR in tmp_path). Rule 0.5.1, CLAUDE.md 0.10,
 GAP_REGISTER G-F1, G-F8, G-F9, playbook 7.2.1 and 7.4.5.
 """
 import os
@@ -11,20 +11,20 @@ import time
 
 import pytest
 
-import nfl4.app as app
-from nfl4.game import extra_texts
-import nfl4.audio.engine as audio_engine
-import nfl4.ui.window as window_module
-from nfl4.audio.engine import NO_SOUND_NOTICE
-from nfl4.audio.library import SOUND_FILE_NOTICE
-from nfl4.audio.output import OutputError
-from nfl4.data import debuglog
-from nfl4.data.voiceguard import CRASHED_FILE, TRIAL_FILE
-from nfl4.game import program_texts, texts
-from nfl4.speech.fake import FakeBackend
-from nfl4.speech.manager import SpeechManager
-from nfl4.speech.roles import ANNOUNCER, OPPONENT_PUNTER, OWN_QUARTERBACK
-from nfl4.speech.sapi5 import SapiStart
+import cfb.app as app
+from cfb.game import extra_texts
+import cfb.audio.engine as audio_engine
+import cfb.ui.window as window_module
+from cfb.audio.engine import NO_SOUND_NOTICE
+from cfb.audio.library import SOUND_FILE_NOTICE
+from cfb.audio.output import OutputError
+from cfb.data import debuglog
+from cfb.data.voiceguard import CRASHED_FILE, TRIAL_FILE
+from cfb.game import program_texts, texts
+from cfb.speech.fake import FakeBackend
+from cfb.speech.manager import SpeechManager
+from cfb.speech.roles import ANNOUNCER, OPPONENT_PUNTER, OWN_QUARTERBACK
+from cfb.speech.sapi5 import SapiStart
 from wavmaker import sine, write
 
 SMOOTH = r"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\TokenEnums\SmoothTalker\SmoothTalker"
@@ -94,19 +94,19 @@ def closing_after(seconds):
 def launch_log(folder) -> str:
     """The text of the newest launch log in the logs folder (playbook 7.11: one file per launch; both halves)."""
     debuglog.flush(debuglog.REPORT_WAIT_SECONDS + 10)          # the writer holds the first lines for the startup report: wait past the hold (B-X97)
-    logs = sorted(p for p in (folder / "logs").glob("nfl4-2*.log"))
+    logs = sorted(p for p in (folder / "logs").glob("cfb-2*.log"))
     assert logs, "no launch log was written"
     return "\n".join(p.read_text(encoding="utf-8") for p in logs[-2:])
 
 
 def write_settings(folder, lines):
-    (folder / "settings.txt").write_text("# NFL Football 4 settings, format 1\n" + "".join(l + "\n" for l in lines),
+    (folder / "settings.txt").write_text("# College Football settings, format 1\n" + "".join(l + "\n" for l in lines),
                                          encoding="utf-8")
 
 
 @pytest.mark.window
 def test_a_normal_start_says_the_title_and_closes_cleanly(tmp_path, monkeypatch):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     made = Made()
     monkeypatch.setattr(app, "create_speech", made)
     window = closing_after(1.0)
@@ -118,21 +118,21 @@ def test_a_normal_start_says_the_title_and_closes_cleanly(tmp_path, monkeypatch)
     assert window.closed and time.monotonic() - window.closed[0] < 2.5 + debuglog.REPORT_CLOSE_SECONDS
     assert (tmp_path / "settings.txt").is_file() and not (tmp_path / TRIAL_FILE).exists()
     log_text = launch_log(tmp_path)
-    assert "NFL Football 4 closed" in log_text
+    assert "College Football closed" in log_text
     assert os.path.normcase(os.getcwd()) == os.path.normcase(str(tmp_path))  # left the program folder (7.2.1)
 
 
 def test_the_welcome_sentence_is_exactly_the_owners_and_the_caption_is_unchanged():
     """Rule 0.16, playbook 7.12: both parts, the letters of NFL spaced for the voices, no second welcome; rule 0.5.1 keeps the caption."""
-    assert texts.TITLE_SPOKEN == "Welcome to Josh Kennedy's N. F. L. football, loosely inspired by Jim Kitchen's original games."
-    assert texts.GAME_SPOKEN == "N. F. L. football" and texts.INSPIRATION == "Jim Kitchen's original games"
+    assert texts.TITLE_SPOKEN == "Welcome to Josh Kennedy's college football, loosely inspired by Jim Kitchen's original games."
+    assert texts.GAME_SPOKEN == "college football" and texts.INSPIRATION == "Jim Kitchen's original games"
     assert texts.TITLE_SPOKEN.lower().count("welcome") == 1 and "NFL" not in texts.TITLE_SPOKEN
-    assert texts.CAPTION == "NFL Football 4 by Josh Kennedy, inspired by Jim Kitchen"
+    assert texts.CAPTION == "College Football by Josh Kennedy, inspired by Jim Kitchen"
 
 
 @pytest.mark.window
 def test_the_welcome_is_spoken_once_per_launch_where_the_title_was_and_the_log_says_so(tmp_path, monkeypatch):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     made = Made()
     monkeypatch.setattr(app, "create_speech", made)
     monkeypatch.setattr(window_module, "GameWindow", closing_after(1.0))
@@ -144,14 +144,14 @@ def test_the_welcome_is_spoken_once_per_launch_where_the_title_was_and_the_log_s
 
 @pytest.mark.window
 def test_a_real_start_writes_a_complete_startup_report_and_the_events_after_it(tmp_path, monkeypatch):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     monkeypatch.setattr(app, "create_speech", Made())
     monkeypatch.setattr(window_module, "GameWindow", closing_after(1.0))
     assert app.main() == 0
     lines = launch_log(tmp_path).splitlines()
     assert lines[0].startswith("==== startup report") and "==== end of startup report ====" in lines
     held = {l.split(" = ", 1)[0]: l.split(" = ", 1)[1] for l in lines[:lines.index("==== end of startup report ====")] if " = " in l}
-    from nfl4.data.sysreport import REQUIRED_KEYS
+    from cfb.data.sysreport import REQUIRED_KEYS
     assert [k for k in REQUIRED_KEYS if not held.get(k, "").strip()] == []
     assert all(v.startswith("n/a (") for v in held.values() if v.startswith("n/a"))
     after = lines[lines.index("==== end of startup report ====") + 1:]
@@ -161,7 +161,7 @@ def test_a_real_start_writes_a_complete_startup_report_and_the_events_after_it(t
 @pytest.mark.window
 def test_the_start_that_makes_settings_txt_is_the_first_start_with_the_welcome(tmp_path, monkeypatch):
     """The original's missing footbal0.dat (GAME_SPEC 3 step 6): the welcome sentence (rule 0.16), the key list and where F9 is."""
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     (tmp_path / "settings.txt").unlink()
     made = Made()
     monkeypatch.setattr(app, "create_speech", made)
@@ -175,7 +175,7 @@ def test_the_start_that_makes_settings_txt_is_the_first_start_with_the_welcome(t
 @pytest.mark.window
 def test_a_sound_file_that_cannot_be_used_is_reported_once_at_start(tmp_path, monkeypatch):
     """G-A6: every sound is resolved at start, so the notice comes with the start-up notices, once."""
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     (tmp_path / "sounds").mkdir(exist_ok=True)
     (tmp_path / "sounds" / "foot7.wav").write_bytes(b"RIFF this is not a sound")
     (tmp_path / "sounds" / "foot12.wav").write_bytes(b"")
@@ -193,7 +193,7 @@ def test_a_sound_file_that_cannot_be_used_is_reported_once_at_start(tmp_path, mo
 @pytest.mark.window
 def test_no_sound_device_is_said_once_and_the_program_runs_on(tmp_path, monkeypatch):
     """G-A4: the game goes on without sound and says so once."""
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
 
     def no_device(*args, **kwargs):
         raise OutputError("no sound device")
@@ -207,7 +207,7 @@ def test_no_sound_device_is_said_once_and_the_program_runs_on(tmp_path, monkeypa
 
 @pytest.mark.window
 def test_no_sapi_voice_shows_the_box_tells_nvda_and_exits_cleanly(tmp_path, monkeypatch):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     nvda = FakeBackend(name="NVDA")
     made = Made(ok=False, nvda=nvda)
     monkeypatch.setattr(app, "create_speech", made)
@@ -222,7 +222,7 @@ def test_no_sapi_voice_shows_the_box_tells_nvda_and_exits_cleanly(tmp_path, monk
 
 @pytest.mark.window
 def test_closing_the_window_while_the_game_talks_ends_the_program_within_two_seconds(tmp_path, monkeypatch):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     made = Made(per_char=0.2)                                                 # the title alone would take 11 seconds
     monkeypatch.setattr(app, "create_speech", made)
     window = closing_after(1.0)
@@ -234,7 +234,7 @@ def test_closing_the_window_while_the_game_talks_ends_the_program_within_two_sec
 
 @pytest.mark.window
 def test_after_a_crash_the_speakers_with_that_voice_use_the_first_voice_and_the_game_says_so(tmp_path, monkeypatch):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     write_settings(tmp_path, [f"voice_own_quarterback = {SMOOTH}", f"voice_opponent_punter = {SMOOTH}",
                               "voice_announcer = token-7"])
     (tmp_path / TRIAL_FILE).write_text(SMOOTH + "\n")              # the last run died while this voice was in trial
@@ -246,7 +246,7 @@ def test_after_a_crash_the_speakers_with_that_voice_use_the_first_voice_and_the_
     voices, skip, arm, clear = made.calls[0]
     assert skip == frozenset({SMOOTH.lower()})                     # not opened for either speaker
     spoken = made.sapi.spoken()
-    crashed = [t for t in spoken if "The voice SmoothTalker crashed NFL Football 4 last time" in t]
+    crashed = [t for t in spoken if "The voice SmoothTalker crashed College Football last time" in t]
     assert len(crashed) == 1 and "F12" in crashed[0]               # one notice for the voice, not one per speaker
     assert spoken.index(crashed[0]) > spoken.index(texts.TITLE_SPOKEN)
     text = (tmp_path / "settings.txt").read_text(encoding="utf-8")
@@ -257,7 +257,7 @@ def test_after_a_crash_the_speakers_with_that_voice_use_the_first_voice_and_the_
 
 @pytest.mark.window
 def test_the_guard_hooks_arm_a_new_voice_and_clear_only_that_voice(tmp_path, monkeypatch):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     made = Made()
     monkeypatch.setattr(app, "create_speech", made)
     trial_seen = []
@@ -287,13 +287,13 @@ def test_the_guard_hooks_arm_a_new_voice_and_clear_only_that_voice(tmp_path, mon
 
 @pytest.mark.window
 def test_a_saved_voice_that_is_not_installed_is_told_once(tmp_path, monkeypatch):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     write_settings(tmp_path, ["voice_own_quarterback = token-gone", "voice_opponent_punter = token-also-gone"])
     made = Made()
     monkeypatch.setattr(app, "create_speech", made)
 
     def resolve_to_first(role, timeout=3.0):
-        from nfl4.speech.sapi5 import VoiceDetails
+        from cfb.speech.sapi5 import VoiceDetails
         return VoiceDetails("first", "First voice", "")
 
     made.sapi.role_details = resolve_to_first
@@ -309,10 +309,10 @@ def a_season_in(folder, gtp=5):
     """What the program writes by week `gtp`: the files of the first game of week 1 and a records file after it."""
     import random
 
-    from nfl4.data.files.store import FileProgramStore
-    from nfl4.game.rnd import GameRandom
-    from nfl4.game.schedule import make_schedule
-    from nfl4.game.standings import Records
+    from cfb.data.files.store import FileProgramStore
+    from cfb.game.rnd import GameRandom
+    from cfb.game.schedule import make_schedule
+    from cfb.game.standings import Records
     store = FileProgramStore(str(folder), str(folder / "customize"))
     store.write_coach_and_team(3, 2, "Kim Lee")
     store.write_schedule(make_schedule(GameRandom(random.Random(5)), 3, 2))
@@ -322,8 +322,8 @@ def a_season_in(folder, gtp=5):
 
 @pytest.mark.window
 def test_a_season_on_disk_is_announced_by_the_start_up_question_and_nothing_is_started_without_a_key(tmp_path, monkeypatch):
-    from nfl4.game import save_texts
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    from cfb.game import save_texts
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     a_season_in(tmp_path, gtp=5)
     (tmp_path / "footballlog.txt").write_bytes(b"an earlier week\r\n")
     made = Made()
@@ -340,8 +340,8 @@ def test_a_season_on_disk_is_announced_by_the_start_up_question_and_nothing_is_s
 
 @pytest.mark.window
 def test_a_damaged_season_is_said_after_the_title_and_a_copy_is_kept(tmp_path, monkeypatch):
-    from nfl4.data.files.store import SEASON_DAMAGED
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    from cfb.data.files.store import SEASON_DAMAGED
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     a_season_in(tmp_path, gtp=5)
     (tmp_path / "footbal2.dat").write_bytes(b"cut short")
     made = Made()
@@ -357,8 +357,8 @@ def test_a_damaged_season_is_said_after_the_title_and_a_copy_is_kept(tmp_path, m
 @pytest.mark.window
 def test_a_start_with_no_files_asks_for_the_coach_and_writes_no_season_file_before_the_answers(tmp_path, monkeypatch):
     """With rules = classic the original's start: the coach's name first (SX.9: a new player's default is the N. F. L. rules, below)."""
-    from nfl4.game import prompt_texts
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    from cfb.game import prompt_texts
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     write_settings(tmp_path, ["rules = classic"])
     made = Made()
     monkeypatch.setattr(app, "create_speech", made)
@@ -373,8 +373,8 @@ def test_a_start_with_no_files_asks_for_the_coach_and_writes_no_season_file_befo
 def test_a_new_player_starts_with_the_nfl_rules_and_is_asked_the_kind_of_season_first(tmp_path, monkeypatch):
     """SX.9 (NQ2, D-079): no settings file: the N. F. L. rules; the new season's question (classic season first) comes before the coach's name,
     and nothing of a season or a franchise is written before the answers."""
-    from nfl4.extras import nx_texts as X
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    from cfb.extras import nx_texts as X
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     made = Made()
     monkeypatch.setattr(app, "create_speech", made)
     monkeypatch.setattr(window_module, "GameWindow", closing_after(1.0))
@@ -390,7 +390,7 @@ def test_a_new_player_starts_with_the_nfl_rules_and_is_asked_the_kind_of_season_
 
 @pytest.mark.window
 def test_a_start_makes_the_customization_files_and_says_nothing_about_them(tmp_path, monkeypatch):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     write_settings(tmp_path, ["rules = classic"])
     made = Made()
     monkeypatch.setattr(app, "create_speech", made)
@@ -406,7 +406,7 @@ def test_a_start_makes_the_customization_files_and_says_nothing_about_them(tmp_p
 @pytest.mark.window
 def test_a_start_with_the_nfl_rules_also_makes_remarks_txt_and_says_nothing_about_it(tmp_path, monkeypatch):
     """nfl4 only (rule 0.13, PX SX.2): settings.txt says rules = nfl, so the extras' file is read (made) at the start."""
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     write_settings(tmp_path, ["rules = nfl"])
     made = Made()
     monkeypatch.setattr(app, "create_speech", made)
@@ -420,7 +420,7 @@ def test_a_start_with_the_nfl_rules_also_makes_remarks_txt_and_says_nothing_abou
 
 @pytest.mark.window
 def test_a_damaged_customization_file_is_said_after_the_title_and_a_copy_is_kept(tmp_path, monkeypatch):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     (tmp_path / "customize").mkdir()
     junk = b"\x00\x01 not a list"
     (tmp_path / "customize" / "divisions.txt").write_bytes(junk)
@@ -437,10 +437,10 @@ def test_a_damaged_customization_file_is_said_after_the_title_and_a_copy_is_kept
 
 @pytest.mark.window
 def test_a_renamed_team_is_spoken_in_the_week_and_a_season_on_disk_still_finds_it_by_its_number(tmp_path, monkeypatch):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path))
     a_season_in(tmp_path, gtp=5)                                          # the player's team is division 3, place 2: T10
     (tmp_path / "customize").mkdir()
-    (tmp_path / "customize" / "teams.txt").write_bytes(b"# NFL Football 4 teams, format 1.\r\nT10 = Mustangs\r\n")
+    (tmp_path / "customize" / "teams.txt").write_bytes(b"# College Football teams, format 1.\r\nT10 = Mustangs\r\n")
     made = Made()
     monkeypatch.setattr(app, "create_speech", made)
     monkeypatch.setattr(window_module, "GameWindow", closing_after(1.5))

@@ -10,20 +10,20 @@ import random
 
 import pytest
 
-from nfl4.data import customize as CU
-from nfl4.extras import clock as CK
-from nfl4.extras import offense_flow as OF
-from nfl4.extras import playbook_data as PD
-from nfl4.extras import playbook_list as PL
-from nfl4.extras import playbooks as PB
-from nfl4.extras import tuning as T
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import favourites as FV
-from nfl4.extras.plays import model as M
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game import key_list as K
-from nfl4.game.rules import CLASSIC
+from cfb.data import customize as CU
+from cfb.extras import clock as CK
+from cfb.extras import offense_flow as OF
+from cfb.extras import playbook_data as PD
+from cfb.extras import playbook_list as PL
+from cfb.extras import playbooks as PB
+from cfb.extras import tuning as T
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import favourites as FV
+from cfb.extras.plays import model as M
+from cfb.extras.state import ExtrasRecord
+from cfb.game import key_list as K
+from cfb.game.rules import CLASSIC
 import nflrig
 from nflrig import nfl_engine_rig
 
@@ -225,7 +225,7 @@ def test_the_players_tempo_is_the_clocks_tempo_between_his_plays(tmp_path, setti
 
 
 def test_the_kneel_and_the_spike_take_their_own_live_time():
-    from nfl4.game.outcome import PlayOutcome
+    from cfb.game.outcome import PlayOutcome
 
     class Low:
         @staticmethod

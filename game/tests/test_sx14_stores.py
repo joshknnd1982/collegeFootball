@@ -6,12 +6,12 @@ backup on the player's word and come back, and a failed move loses nothing.
 """
 import json
 
-from nfl4.data.files import shelf
-from nfl4.data.files.store import FileProgramStore
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.extras.franchise.store import FranchiseStore
-from nfl4.game.season import SeasonState
+from cfb.data.files import shelf
+from cfb.data.files.store import FileProgramStore
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.extras.franchise.store import FranchiseStore
+from cfb.game.season import SeasonState
 from savesrig import a_saved
 from test_files_savedgame import a_game
 from test_files_store import a_season_on_disk, data, make
@@ -121,8 +121,8 @@ def test_a_season_that_cannot_be_moved_is_put_back_whole(tmp_path, monkeypatch):
 # ----- the franchise store -----
 
 def a_franchise(files=None):
-    from nfl4.extras.franchise.league import new_league
-    from nfl4.game.rnd import GameRandom
+    from cfb.extras.franchise.league import new_league
+    from cfb.game.rnd import GameRandom
     import random
     files = files or MemoryFiles()
     store = FranchiseStore(files)

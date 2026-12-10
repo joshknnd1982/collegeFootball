@@ -13,22 +13,22 @@ from types import SimpleNamespace
 
 import pytest
 
-from nfl4.extras import nfl_surnames
-from nfl4.extras import nx_texts as X
-from nfl4.extras import real_names as R
-from nfl4.extras import roster_model as RM
-from nfl4.extras import stadium as ST
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import history
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import positions as PS
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import reserve as RV
-from nfl4.extras.franchise import reserve_flow as RVF
-from nfl4.extras.franchise import trades as TR
-from nfl4.extras.franchise.league import LeagueError, LeagueRecord, new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nfl_surnames
+from cfb.extras import nx_texts as X
+from cfb.extras import real_names as R
+from cfb.extras import roster_model as RM
+from cfb.extras import stadium as ST
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import history
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import positions as PS
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import reserve as RV
+from cfb.extras.franchise import reserve_flow as RVF
+from cfb.extras.franchise import trades as TR
+from cfb.extras.franchise.league import LeagueError, LeagueRecord, new_league
+from cfb.game.rnd import GameRandom
 
 TEAM = 6
 WORDS = history.Words(lambda team: "Team%d" % team)
@@ -218,7 +218,7 @@ def test_a_trade_proposal_may_give_a_man_of_another_family():
 
 def test_the_owners_mode_plays_the_made_whistle_with_the_stadium_off_and_classic_keeps_the_original(tmp_path):
     from gamerig import Rig
-    from nfl4.audio.output import SLOT_TACKLE
+    from cfb.audio.output import SLOT_TACKLE
     rig = Rig([], sounds_dir=tmp_path)
     sounds = rig.game.sounds
     sounds.whistle_hook = None
@@ -239,13 +239,13 @@ def test_the_players_whistle_replaces_the_made_one_everywhere(tmp_path, monkeypa
     (mine / "whistle.wav").write_bytes(b"x")
     monkeypatch.setattr(ST, "player_folder", lambda: str(mine))
     sounds = SimpleNamespace(audio=SimpleNamespace(library=None))
-    from nfl4.game.sounds import GameSounds
+    from cfb.game.sounds import GameSounds
     assert GameSounds.own_whistle(sounds_with(sounds)) == str(mine / "whistle.wav")
     assert os.path.exists(os.path.join(ST.shipped_folder(), "whistle.wav"))
 
 
 def sounds_with(ns):
-    from nfl4.game.sounds import GameSounds
+    from cfb.game.sounds import GameSounds
     ns.slot_files = lambda name: GameSounds.slot_files(ns, name)
     return ns
 

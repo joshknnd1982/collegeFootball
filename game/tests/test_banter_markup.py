@@ -9,7 +9,7 @@ remarks.txt, news.txt and injuries.txt.
 """
 import pytest
 
-from nfl4.game.banter_markup import (Bleep, NameRef, OneOf, OppQbRef, Pause, Sound, Speak, Text, choice_sizes, parse_markup,
+from cfb.game.banter_markup import (Bleep, NameRef, OneOf, OppQbRef, Pause, Sound, Speak, Text, choice_sizes, parse_markup,
                                      speak_text, to_markup)
 
 

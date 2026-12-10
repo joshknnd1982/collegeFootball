@@ -14,13 +14,13 @@ import types
 import pytest
 
 from gamerig import Rig
-from nfl4.audio.output import SLOT_TACKLE
-from nfl4.extras import nx_texts as X
-from nfl4.extras import stadium as ST
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.speech import pa_effect
-from nfl4.speech.roles import ALL_ROLES, EXTRA_ROLES, REFEREE, ROLES
-from nfl4.speech.sapi5 import RoleVoice
+from cfb.audio.output import SLOT_TACKLE
+from cfb.extras import nx_texts as X
+from cfb.extras import stadium as ST
+from cfb.extras.nfl_rules import NflRules
+from cfb.speech import pa_effect
+from cfb.speech.roles import ALL_ROLES, EXTRA_ROLES, REFEREE, ROLES
+from cfb.speech.sapi5 import RoleVoice
 from nflrig import RecordingRules, sim_game
 
 RATE = 44100
@@ -121,7 +121,7 @@ class Sounds:
 def stadium_with(on=True, seed=3, rules=True):
     import random
 
-    from nfl4.game.rnd import GameRandom
+    from cfb.game.rnd import GameRandom
     st = ST.Stadium(NflRules(), on=on)
     game = types.SimpleNamespace(sounds=Sounds(), rnd=GameRandom(random.Random(seed)),
                                  play_engine=types.SimpleNamespace(rules=st.rules if rules else object()))      # no engine of its own: another game
@@ -198,7 +198,7 @@ def whole_game(tmp_path, seed, on):
     said = []
     rules = RecordingRules(penalties_on=True, onside_on=True, qb_on=True, challenges_on=True, playbooks_on=True, broadcast_on=on,
                            stadium_on=on)
-    from nfl4.game import flow
+    from cfb.game import flow
     real = flow.Game.say_referee
     flow.Game.say_referee = lambda self, text: said.append(text) or real(self, text)
     try:

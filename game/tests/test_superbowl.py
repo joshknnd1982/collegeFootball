@@ -7,7 +7,7 @@ play it all again with new draws. gtp is 42 at the end (pag then sets 0).
 """
 import random
 
-from nfl4.audio.output import SLOT_ONESHOT
+from cfb.audio.output import SLOT_ONESHOT
 from pagrig import Draws, enter_policy, make_rig, play, sounds_played
 from seasonrig import ENTER, F1, F2, run, season_rig, texts
 

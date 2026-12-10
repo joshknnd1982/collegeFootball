@@ -9,12 +9,12 @@ import random
 import pytest
 
 from gamerig import Rig
-from nfl4.audio.output import SLOT_ONESHOT
-from nfl4.data.settingsfile import parse, render
-from nfl4.data.settings import Settings
-from nfl4.game import extra_texts as words
-from nfl4.game.commercials import BREAKS, NOTE_NAME, Commercials
-from nfl4.game.keys import KEY_ENTER
+from cfb.audio.output import SLOT_ONESHOT
+from cfb.data.settingsfile import parse, render
+from cfb.data.settings import Settings
+from cfb.game import extra_texts as words
+from cfb.game.commercials import BREAKS, NOTE_NAME, Commercials
+from cfb.game.keys import KEY_ENTER
 from pagrig import Draws, engine_rig, run_steps
 from test_game_sounds import ScriptedRnd, plays
 from test_pag_breaks import ENTER, F1, F2, break_rig

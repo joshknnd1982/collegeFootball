@@ -11,15 +11,15 @@ says where and how long it would be.
 """
 from pathlib import Path
 
-from nfl4.data import debuglog
-from nfl4.extras import fouls_2026 as F
-from nfl4.extras import kick_flow as KF
-from nfl4.extras import nx_texts as X
-from nfl4.extras import penalties as PEN
-from nfl4.extras import rules_2026 as R
-from nfl4.extras.penalty_flow import Flag
-from nfl4.extras.plays import model as M
-from nfl4.game import phrases as P
+from cfb.data import debuglog
+from cfb.extras import fouls_2026 as F
+from cfb.extras import kick_flow as KF
+from cfb.extras import nx_texts as X
+from cfb.extras import penalties as PEN
+from cfb.extras import rules_2026 as R
+from cfb.extras.penalty_flow import Flag
+from cfb.extras.plays import model as M
+from cfb.game import phrases as P
 from pagrig import Draws
 from test_nx_penalties import game, script as pen_script, check as pen_check, value_of
 from test_nx_penalty_review import DEAD

@@ -10,10 +10,10 @@ import re
 import pytest
 
 from gamerig import Rig
-from nfl4.audio import ids
-from nfl4.audio.output import SLOT_HIKE, SLOT_NOISE, SLOT_TACKLE
-from nfl4.game import phrases
-from nfl4.speech.roles import ANNOUNCER, OWN_QUARTERBACK
+from cfb.audio import ids
+from cfb.audio.output import SLOT_HIKE, SLOT_NOISE, SLOT_TACKLE
+from cfb.game import phrases
+from cfb.speech.roles import ANNOUNCER, OWN_QUARTERBACK
 from pagrig import engine_rig
 from specfiles import GAME_ROOT, need
 from test_pag_games import spy_game
@@ -134,7 +134,7 @@ def test_the_fake_sentences_are_never_spoken_in_a_whole_game_q35(tmp_path):
 
 
 def test_nothing_but_the_phrases_module_knows_the_unspoken_fakes():
-    source = (GAME_ROOT / "game" / "src" / "nfl4").rglob("*.py")
+    source = (GAME_ROOT / "game" / "src" / "cfb").rglob("*.py")
     users = [p.name for p in source if p.name != "phrases.py" and "UNSPOKEN_FAKES" in p.read_text(encoding="utf-8")]
     assert users == []
 

@@ -15,13 +15,13 @@ import re
 
 import pytest
 
-from nfl4.data.web import WebError
-from nfl4.extras import nx_texts as X
-from nfl4.extras import real_names as R
-from nfl4.extras import roster_file as RF
-from nfl4.extras import roster_live as L
-from nfl4.extras import roster_nfl as N
-from nfl4.extras.franchise import rosters_flow as F
+from cfb.data.web import WebError
+from cfb.extras import nx_texts as X
+from cfb.extras import real_names as R
+from cfb.extras import roster_file as RF
+from cfb.extras import roster_live as L
+from cfb.extras import roster_nfl as N
+from cfb.extras.franchise import rosters_flow as F
 
 SECTION = {"": "Active", "PS": "Practice Squad", "IR": "Reserve/Injured", "IRD": "Reserve/Injured; Designated for Return",
            "PUP": "Reserve/Physically Unable to Perform", "NFI": "Reserve/Non-Football Injury", "SUS": "Reserve/Suspended by Commissioner",

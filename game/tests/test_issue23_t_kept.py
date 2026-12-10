@@ -16,9 +16,9 @@ import pytest
 from nflrig import nfl_engine_rig
 from randsources import ScriptedRandom
 
-from nfl4.data import debuglog
-from nfl4.extras import nx_texts as X
-from nfl4.game.rules import TIMEOUT_GRANTED, TIMEOUT_KEPT
+from cfb.data import debuglog
+from cfb.extras import nx_texts as X
+from cfb.game.rules import TIMEOUT_GRANTED, TIMEOUT_KEPT
 
 ENTER, T_KEY = 13, 84
 START = dict(wisoff=1, defense=2, half=2, yard_line=30, down=1, to_go=10, quarter=1)
@@ -135,13 +135,13 @@ def test_the_log_line_says_kept_and_then_granted(tmp_path):
 
 
 def test_the_late_rule_is_gone_from_the_code():
-    from nfl4.extras.nfl_rules import NflRules
-    from nfl4.game import rules
+    from cfb.extras.nfl_rules import NflRules
+    from cfb.game import rules
     assert not hasattr(rules, "TIMEOUT_LATE") and not hasattr(NflRules, "late_in_half") and not hasattr(NflRules, "late_timeout_told")
 
 
 def test_the_sentence_and_the_key_help():
-    from nfl4.game import key_list
+    from cfb.game import key_list
     assert X.text("NXT-18").strip() == "the ball is live. you will have the time out when the play ends."
     row = [r for r in key_list.ROWS if r.id == "timeout"][0]
     assert "is called as soon as that play ends" in row.what and "so no seconds run off before the next snap" in row.what

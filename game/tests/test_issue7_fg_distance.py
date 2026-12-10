@@ -10,12 +10,12 @@ import random
 import re
 from types import SimpleNamespace
 
-from nfl4.data.settings import Settings
-from nfl4.extras import kick_flow as KF
-from nfl4.extras import radio_calls as RC
-from nfl4.speech.lift import GAIN, ROUTINE
+from cfb.data.settings import Settings
+from cfb.extras import kick_flow as KF
+from cfb.extras import radio_calls as RC
+from cfb.speech.lift import GAIN, ROUTINE
 from test_rc_radio_calls import classic_game, nfl_game
-from nfl4.extras.classic_radio import ClassicRadioRules
+from cfb.extras.classic_radio import ClassicRadioRules
 
 YARDS = re.compile(r"\b(\d+)(?:-yard| yards)")
 SET_UP = re.compile(r"field goal (try|attempt)|-yard try|-yarder|-yard attempt|try it from|fair catch kick|it's from \d+ yards", re.IGNORECASE)

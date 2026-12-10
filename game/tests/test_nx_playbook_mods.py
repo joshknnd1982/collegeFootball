@@ -6,10 +6,10 @@ source in the order of design 15.
 """
 import pytest
 
-from nfl4.extras import playbook_data as D
-from nfl4.extras import playbooks as PB
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.game.playtables import NEUTRAL, PASSES, RUNS, PassEntry, QBRunEntry, RunEntry
+from cfb.extras import playbook_data as D
+from cfb.extras import playbooks as PB
+from cfb.extras.nfl_rules import NflRules
+from cfb.game.playtables import NEUTRAL, PASSES, RUNS, PassEntry, QBRunEntry, RunEntry
 from nflrig import nfl_engine_rig
 from pagrig import Draws, run_steps
 from test_nx_qb_plays import after_play
@@ -165,8 +165,8 @@ def test_the_fumble_chance_of_a_called_play_is_its_own_denominator(tmp_path, mon
 
 
 def test_the_ruling_reads_the_row_the_play_used_not_the_originals(tmp_path):
-    from nfl4.extras.qb_runs import make_entry
-    from nfl4.game import outcome as O
+    from cfb.extras.qb_runs import make_entry
+    from cfb.game import outcome as O
     rig = book_rig(tmp_path, "classic", "classic")
     review, modifiers = rig.rules.review, rig.rules.modifiers
     run = O.PlayOutcome(O.RUN, 1, 1, 3)

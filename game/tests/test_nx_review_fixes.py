@@ -15,10 +15,10 @@ Every number is worked out from the rule next to it (B-X38).
 """
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import review as RV
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game.rules import REVIEWED_FIELD, REVIEWED_FUMBLE
+from cfb.extras import nx_texts as X
+from cfb.extras import review as RV
+from cfb.extras.state import ExtrasRecord
+from cfb.game.rules import REVIEWED_FIELD, REVIEWED_FUMBLE
 from pagrig import Draws, run_steps
 from test_nx_review_computer import computer_scene
 from test_nx_review_flows import (CLOSE, ENTER, ESCAPE, FUMBLE, LINE_SHORT, NO, RUN, SELECT, WRONG, YES, at_the_menu, first_pass,

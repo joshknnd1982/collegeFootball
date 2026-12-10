@@ -8,11 +8,11 @@ import shutil
 
 import pytest
 
-from nfl4.audio.ids import SOUND_IDS
-from nfl4.audio.library import (KIT_SKIPPED_TEXT, ORIGINAL_CORRUPT_TEXT, SOUND_FILE_NOTICE, SoundLibrary,
+from cfb.audio.ids import SOUND_IDS
+from cfb.audio.library import (KIT_SKIPPED_TEXT, ORIGINAL_CORRUPT_TEXT, SOUND_FILE_NOTICE, SoundLibrary,
                                 shipped_sounds_dir)
-from nfl4.audio.soundsconfig import DEFAULT_TEXT, FILE_NAME
-from nfl4.data import paths
+from cfb.audio.soundsconfig import DEFAULT_TEXT, FILE_NAME
+from cfb.data import paths
 from wavmaker import sine, write
 
 DATA = os.path.join(os.path.dirname(__file__), "data")

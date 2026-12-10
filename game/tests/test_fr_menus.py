@@ -9,10 +9,10 @@ import pytest
 
 from frrig import (COACH_AND_TEAM, DOWN, ENTER, ESC, F9, WANT_FRANCHISE, enter_until, franchise_rig, quit_policy, run_until,
                    spoken)
-from nfl4.data import settingsfile
-from nfl4.extras import nx_texts as X
-from nfl4.game.keys import KEY_LEFT as LEFT
-from nfl4.game.keys import KEY_RIGHT as RIGHT
+from cfb.data import settingsfile
+from cfb.extras import nx_texts as X
+from cfb.game.keys import KEY_LEFT as LEFT
+from cfb.game.keys import KEY_RIGHT as RIGHT
 from programrig import preset_season
 
 GAME = [ENTER, ENTER, ENTER]
@@ -37,7 +37,7 @@ def a_season_played(tmp_path):
 
 def menus_seen(monkeypatch):
     """(title, labels) of every SpokenMenu that opens."""
-    from nfl4.game import spoken_menu
+    from cfb.game import spoken_menu
     seen = []
     real = spoken_menu.SpokenMenu.__init__
 
@@ -54,14 +54,14 @@ def test_while_the_franchise_is_in_use_its_menu_has_the_to_do_list_the_news_the_
     assert ("Franchise", ["to do list", "news", "your roster", "your depth chart", "Quarterbacks", "league history", "team ratings", "salary cap",
                           "free agents", "trades", "injury report", "injured reserve", "practice squad", "your job and staff", "franchise settings", "play classic seasons",
                           "get the latest calendar", "get the latest rosters"]) in seen      # SR.6: the latest rosters, after the calendar. D-128: the latest calendar, the last item       # injury report since SX.8k, your job and staff since SX.8l
-    assert [labels for title, labels in seen if title == "Added functions"][0][3:] == ["Rules.", "Franchise", "About NFL Football 4."]
+    assert [labels for title, labels in seen if title == "Added functions"][0][3:] == ["Rules.", "Franchise", "About College Football."]
 
 
 def test_the_roster_has_the_positions_with_their_counts(tmp_path):
     # SR.6 (design 21.8): the roster is one list by the 22 positions (roster_flow.PositionList): its first speech counts the men and names the first
     # heading with its count; the headings' counts add up to the title's (the drawn league of frrig has no OL and no LS).
-    from nfl4.extras import roster_model as RM
-    from nfl4.extras.franchise import roster_flow
+    from cfb.extras import roster_model as RM
+    from cfb.extras.franchise import roster_flow
     rig = in_a_franchise(tmp_path, INTO_FRANCHISE + TWO + [ENTER])
     sections = roster_flow.sections_of(rig.game, rig.fstore)
     chart = league(rig).chart[league(rig).team - 1]

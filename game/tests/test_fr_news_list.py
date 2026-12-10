@@ -14,18 +14,18 @@ import pytest
 from drrig import SURNAMES
 from filedamage import BYTE_DAMAGES, apply, holding
 from frrig import COACH_AND_TEAM, ENTER, WANT_FRANCHISE, franchise_rig, quit_policy, run_until, spoken
-from nfl4.data import customlists as cl
-from nfl4.data.customize import Customization
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import history, news
-from nfl4.extras.franchise import news_pools as NP
-from nfl4.extras.franchise.league import new_league
-from nfl4.game.banter_markup import Bleep, Pause, Speak, Text
-from nfl4.game.rnd import GameRandom
+from cfb.data import customlists as cl
+from cfb.data.customize import Customization
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import history, news
+from cfb.extras.franchise import news_pools as NP
+from cfb.extras.franchise.league import new_league
+from cfb.game.banter_markup import Bleep, Pause, Speak, Text
+from cfb.game.rnd import GameRandom
 from randsources import ScriptedRandom, value_for
 
-GAME = "NFL Football 4"
+GAME = "College Football"
 WORDS = history.Words(lambda team: "Team%d" % team)
 
 
@@ -53,7 +53,7 @@ def test_the_file_of_the_defaults_lists_every_default_line(tmp_path):
     entries = NP.default_entries()
     assert entries == [(r.id, r.markup) for pool in NP.POOLS for r in NP.DEFAULT_POOLS.lines(pool)]
     text = Customization(str(tmp_path / "customize")).default_text("news")
-    assert text.startswith("# NFL Football 4 news, format 1.\n")
+    assert text.startswith("# College Football news, format 1.\n")
     parsed = cl.parse_list(text, GAME, "news")
     assert [(e.id, e.value) for e in parsed.entries] == entries and parsed.bad_lines == []
 
@@ -276,19 +276,19 @@ def test_a_name_with_brackets_cannot_make_a_word_of_the_markup():
     pools = one_line_pool("NWB", "the <team> beat the <other>.")
     made = news.make_entries(league, [news.Event("NWB", team=1, other=2, n=7, score=(27, 20))], pools, names, strict((1, 1)), 3)
     assert made[0]["markup"] == "the Sea (hawks beat the Bears (pause)."
-    from nfl4.game.banter_markup import parse_markup
+    from cfb.game.banter_markup import parse_markup
     assert parse_markup(made[0]["markup"]).pieces == (Speak((Text("the Sea (hawks beat the Bears (pause)."),)),)
 
 
 def test_a_line_that_the_names_make_too_long_is_replaced_by_the_first_default_line_and_the_record_still_passes_its_check():
-    from nfl4.game.banter_markup import parse_markup
+    from cfb.game.banter_markup import parse_markup
     league = a_league()
     league.coach = "c" * 30
     pools = one_line_pool("NWY", "<coach>" * 71)                              # 497 characters: no problem for news.txt
     made = news.make_entries(league, [news.Event("NWY", team=5, n=3)], pools, WORDS, strict((1, 1)), 3)
     assert made[0]["markup"] == X.TEXTS["NWY01"].strip().replace("<coach>", "c" * 30).replace("<n>", "3")
     assert parse_markup(made[0]["markup"]).pieces is not None and league.news_recent["NWY"] == ["NWY05"]
-    from nfl4.extras.franchise.league import LeagueRecord
+    from cfb.extras.franchise.league import LeagueRecord
     LeagueRecord.from_json(league.to_json())                                 # it writes and reads back
 
 

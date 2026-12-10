@@ -14,9 +14,9 @@ import pytest
 import filedamage
 from frrig import COACH_AND_TEAM, WANT_FRANCHISE, enter_until, franchise_rig, run_until, spoken
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import fixtures
-from nfl4.extras.franchise.league import LeagueRecord
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import fixtures
+from cfb.extras.franchise.league import LeagueRecord
 
 SHIPPED = fixtures.shipped_path(2026)
 
@@ -106,7 +106,7 @@ KINDS = list(filedamage.BYTE_DAMAGES) + list(CONTENT_DAMAGES) + ["deleted", "a_f
 @pytest.mark.parametrize("kind", KINDS)
 def test_a_damaged_calendar_never_raises_and_is_used_only_when_whole(calendar_file, kind, caplog):
     context = damage(calendar_file, kind)
-    with caplog.at_level(logging.WARNING, logger="nfl4.extras"):
+    with caplog.at_level(logging.WARNING, logger="cfb.extras"):
         if context is None:
             seasons = [fixtures.for_season(s) for s in (1, 2, 5)]
         else:
@@ -138,7 +138,7 @@ def test_the_shipped_calendar_is_whole_and_read_the_same_with_unix_line_ends_and
 
 def events(monkeypatch):
     """The debug log's events while the test runs (the log itself is not started in the tests)."""
-    from nfl4.data import debuglog
+    from cfb.data import debuglog
     seen, real = [], debuglog.event
     monkeypatch.setattr(debuglog, "event", lambda area, name, *args, **fields: (seen.append((name, fields)), real(area, name, *args, **fields))[1])
     return seen

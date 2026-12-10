@@ -9,8 +9,8 @@ from nflrig import nfl_engine_rig
 from pagrig import Draws, run_steps
 from test_sz7_likely_key import DEFENSE, ESCAPE, MENU_UNTIL, OFFENSE, W_SENTENCE, first_w, menu, rig_for, texts
 
-from nfl4.extras import playbooks as PB
-from nfl4.extras.nfl_rules import NflRules
+from cfb.extras import playbooks as PB
+from cfb.extras.nfl_rules import NflRules
 
 
 def all_items(rig, defense):

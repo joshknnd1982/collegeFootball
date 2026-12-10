@@ -9,12 +9,12 @@ import re
 
 import pytest
 
-from nfl4.game.league import DIVISIONS, League
-from nfl4.game.playoffs import (AFC_DIVISIONS, NFC_DIVISIONS, SCORE_TABLE, PlayoffState, Qualifier, TeamRef,
+from cfb.game.league import DIVISIONS, League
+from cfb.game.playoffs import (AFC_DIVISIONS, NFC_DIVISIONS, SCORE_TABLE, PlayoffState, Qualifier, TeamRef,
                                 computer_game, division_winners, end_of_regular_season, original_sort, score_of, seeds,
                                 wild_cards)
-from nfl4.game.rnd import GameRandom
-from nfl4.game.standings import standings_order
+from cfb.game.rnd import GameRandom
+from cfb.game.standings import standings_order
 from randsources import ScriptedRandom, StuckRandom, value_for
 from seasonrig import BASE, division_wins, records_of, refs
 from specfiles import LIFT, need

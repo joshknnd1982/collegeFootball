@@ -11,11 +11,11 @@ from pathlib import Path
 
 import pytest
 
-from nfl4.data import debuglog
-from nfl4.extras import nx_texts as X
-from nfl4.game import phrases as P
-from nfl4.game.pag import PlayWithdrawn
-from nfl4.game.rules import TRY_AGAIN
+from cfb.data import debuglog
+from cfb.extras import nx_texts as X
+from cfb.game import phrases as P
+from cfb.game.pag import PlayWithdrawn
+from cfb.game.rules import TRY_AGAIN
 from pagrig import Draws
 from test_nx_penalties import game, script as pen_script, check as pen_check, value_of
 from test_nx_penalty_review import DEAD

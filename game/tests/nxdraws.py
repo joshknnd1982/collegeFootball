@@ -2,7 +2,7 @@
 the usage shares (extras/tuning.py USAGE_RUN, USAGE_PASS, USAGE_TACKLE), where the original drew rnd(6) and rnd(17). A test that was written for the
 old draws names the old rnd(6) value; it is read through D-135's depth slots (1, 1, 2, 2, 3, 4) to the place the test expected, and the draw is scripted
 at the first value of that place's band."""
-from nfl4.extras import tuning as T
+from cfb.extras import tuning as T
 
 OLD_SLOTS = (1, 1, 2, 2, 3, 4)          # D-135's place for each value of the old rnd(6) (the N. F. L. rules outside a franchise)
 

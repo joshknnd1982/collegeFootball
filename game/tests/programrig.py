@@ -12,8 +12,8 @@ import random
 from dataclasses import dataclass
 
 from gamerig import Rig
-from nfl4.game.pag import GameResult
-from nfl4.game.program_store import MemoryProgramStore, SeasonPeek
+from cfb.game.pag import GameResult
+from cfb.game.program_store import MemoryProgramStore, SeasonPeek
 from pagrig import PolicyKeys, enter_policy
 
 ENTER, ESC, UP, DOWN, F1, F5, F9 = 13, 27, 38, 40, 112, 116, 120
@@ -86,7 +86,7 @@ def saved_game() -> Outcome:
 def preset_season(coach="Kim", team=(1, 1), gtp=1, seed=5, records=None):
     """A season loaded from the files: the schedule is the one `makes` draws with a seeded source."""
     def apply(season):
-        from nfl4.game.rnd import GameRandom
+        from cfb.game.rnd import GameRandom
         season.coach = coach
         season.choose_team(*team)
         season.make_schedule(GameRandom(random.Random(seed)))

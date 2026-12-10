@@ -8,12 +8,12 @@ import random
 import pytest
 from drrig import SURNAMES, legacy_data
 
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import aging, resign
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise.league import OFFSEASON, LeagueError, LeagueRecord, NewerFormat, new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import tuning as T
+from cfb.extras.franchise import aging, resign
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise.league import OFFSEASON, LeagueError, LeagueRecord, NewerFormat, new_league
+from cfb.game.rnd import GameRandom
 
 TEAM = 5
 
@@ -238,7 +238,7 @@ def test_the_tag_with_fewer_than_five_salaries_at_the_position_uses_the_ones_the
 
 
 def Player_of(league, position):
-    from nfl4.extras.franchise.league import Player
+    from cfb.extras.franchise.league import Player
     player = Player(league.next_id, "Solo", position, 70, "average", 27, 5, 70, None, 0, "active", 0, 1, -1, 40, 0)
     league.players[player.id] = player
     league.next_id += 1

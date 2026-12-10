@@ -5,8 +5,8 @@ Strict draws written by hand from the lifted pag: 0x43cc68 (the next-play step),
 """
 import pytest
 
-from nfl4.audio.output import SLOT_CROWD1, SLOT_CROWD2
-from nfl4.game import phrases as P
+from cfb.audio.output import SLOT_CROWD1, SLOT_CROWD2
+from cfb.game import phrases as P
 from pagrig import Draws, engine_rig, run_steps, sounds_played, texts
 
 ENTER, F1, F2, F3, F4 = 13, 112, 113, 114, 115

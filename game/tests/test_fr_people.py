@@ -8,16 +8,16 @@ import random
 import pytest
 from drrig import SURNAMES, draft_league
 
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import injuries as INJ
-from nfl4.extras.franchise import people as P
-from nfl4.extras.franchise import resign
-from nfl4.extras.franchise import trades as TR
-from nfl4.extras.franchise.league import LeagueError, new_league
-from nfl4.extras.franchise.strength import LeaguePlace
-from nfl4.game.rnd import GameRandom
+from cfb.extras import tuning as T
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import injuries as INJ
+from cfb.extras.franchise import people as P
+from cfb.extras.franchise import resign
+from cfb.extras.franchise import trades as TR
+from cfb.extras.franchise.league import LeagueError, new_league
+from cfb.extras.franchise.strength import LeaguePlace
+from cfb.game.rnd import GameRandom
 
 TEAM = 5
 
@@ -565,7 +565,7 @@ def test_the_whole_file_check_refuses_damage(break_it):
 
 def test_the_programs_computer_games_read_the_morale():
     from types import SimpleNamespace
-    from nfl4.extras.franchise.mode import FranchiseHooks
+    from cfb.extras.franchise.mode import FranchiseHooks
     league = week_league()
     league.gtp = 3
     hooks = FranchiseHooks(SimpleNamespace(league=league))

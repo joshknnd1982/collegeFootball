@@ -10,21 +10,21 @@ from types import SimpleNamespace
 
 import pytest
 
-from nfl4.extras import nfl_surnames
-from nfl4.extras import nx_texts as X
-from nfl4.extras import real_names as R
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import history
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import reserve as RV
-from nfl4.extras.franchise import reserve_flow as RVF
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.extras.franchise.league import SEASON, new_league, team_ref
-from nfl4.extras.franchise.store import FranchiseStore
-from nfl4.game.keys import KEY_DOWN, KEY_ENTER, KEY_ESCAPE
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nfl_surnames
+from cfb.extras import nx_texts as X
+from cfb.extras import real_names as R
+from cfb.extras import tuning as T
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import history
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import reserve as RV
+from cfb.extras.franchise import reserve_flow as RVF
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.extras.franchise.league import SEASON, new_league, team_ref
+from cfb.extras.franchise.store import FranchiseStore
+from cfb.game.keys import KEY_DOWN, KEY_ENTER, KEY_ESCAPE
+from cfb.game.rnd import GameRandom
 
 WEEK = 1                       # the whole-file check of week 1 needs no played games; the waits are set to 0 below
 
@@ -190,7 +190,7 @@ def test_no_contract_sentence_for_a_man_who_has_his_own():
 
 def events(monkeypatch):
     """The debug log's events of the test (rule 0.15), as (name, fields)."""
-    from nfl4.data import debuglog
+    from cfb.data import debuglog
     seen = []
     monkeypatch.setattr(debuglog, "event", lambda component, name, level=logging.DEBUG, /, **fields: seen.append((name, level, fields)))
     return seen

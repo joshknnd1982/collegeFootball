@@ -3,7 +3,7 @@ import time
 
 import pytest
 
-from nfl4.speech.sapi5 import SVSF_ASYNC, SVSF_IS_XML, SVSF_PURGE_BEFORE_SPEAK, SapiBackend, apply_pitch
+from cfb.speech.sapi5 import SVSF_ASYNC, SVSF_IS_XML, SVSF_PURGE_BEFORE_SPEAK, SapiBackend, apply_pitch
 
 
 class FakeToken:
@@ -207,7 +207,7 @@ class StuckVoice(FakeVoice):
 
 
 def test_stalled_speech_is_stopped_by_the_watchdog(monkeypatch):
-    import nfl4.speech.sapi5 as sapi5
+    import cfb.speech.sapi5 as sapi5
     monkeypatch.setattr(sapi5, "STALL_SECONDS", 0.3)
     voice = StuckVoice(TOKENS)
     b, _ = backend(voice)
@@ -222,7 +222,7 @@ def test_stalled_speech_is_stopped_by_the_watchdog(monkeypatch):
 
 
 def test_slow_but_moving_speech_is_not_cut(monkeypatch):
-    import nfl4.speech.sapi5 as sapi5
+    import cfb.speech.sapi5 as sapi5
     monkeypatch.setattr(sapi5, "STALL_SECONDS", 0.3)
 
     class Moving:

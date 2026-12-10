@@ -13,23 +13,23 @@ from types import SimpleNamespace
 
 import pytest
 
-from nfl4.extras import nfl_surnames
-from nfl4.extras import nx_texts as X
-from nfl4.extras import real_names as R
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import history
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import practice as P
-from nfl4.extras.franchise import practice_flow as PF
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import signings as S
-from nfl4.extras.franchise import squad_moves as M
-from nfl4.extras.franchise import squad_moves_flow as MF
-from nfl4.extras.franchise.league import SEASON, LeagueError, LeagueRecord, new_league, team_ref
-from nfl4.game.keys import KEY_DOWN, KEY_ENTER, KEY_ESCAPE
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nfl_surnames
+from cfb.extras import nx_texts as X
+from cfb.extras import real_names as R
+from cfb.extras import tuning as T
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import history
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import practice as P
+from cfb.extras.franchise import practice_flow as PF
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import signings as S
+from cfb.extras.franchise import squad_moves as M
+from cfb.extras.franchise import squad_moves_flow as MF
+from cfb.extras.franchise.league import SEASON, LeagueError, LeagueRecord, new_league, team_ref
+from cfb.game.keys import KEY_DOWN, KEY_ENTER, KEY_ESCAPE
+from cfb.game.rnd import GameRandom
 
 BEARS = 17
 WEEK = 2                     # the week whose preparation makes the signings (the first that has one)

@@ -14,13 +14,13 @@ import time
 import pytest
 
 from gamerig import Rig
-from nfl4.game.voice_choice import choose_role_voice
-from nfl4.speech.fake import FakeBackend
-from nfl4.speech.jaws import JawsBackend
-from nfl4.speech.manager import SpeechManager
-from nfl4.speech.nvda import NvdaBackend
-from nfl4.speech.roles import ANNOUNCER, OWN_PUNTER, OWN_QUARTERBACK
-from nfl4.speech.voices import VoiceInfo
+from cfb.game.voice_choice import choose_role_voice
+from cfb.speech.fake import FakeBackend
+from cfb.speech.jaws import JawsBackend
+from cfb.speech.manager import SpeechManager
+from cfb.speech.nvda import NvdaBackend
+from cfb.speech.roles import ANNOUNCER, OWN_PUNTER, OWN_QUARTERBACK
+from cfb.speech.voices import VoiceInfo
 from pagrig import make_rig, play
 from test_jaws import FakeJawsCom
 from test_nvda_backend import FakeDll
@@ -363,7 +363,7 @@ def test_one_voice_and_no_voice_at_all_do_not_break_the_picker():
 # ----- the pieces handed to a voice (B-S28: SAM died on a lone full stop, Votrax on a 4,000 letter word) -----
 
 def test_split_chunks_removes_a_token_of_only_stops_and_keeps_the_numbers_and_initials():
-    from nfl4.speech.sapi5 import split_chunks
+    from cfb.speech.sapi5 import split_chunks
     assert split_chunks(" the other teams' quarterback, the best first. . 31 items. Press F1 for help.  Clay of the Ravens, rating 80, age 24, 20.9 million for 3 years.") == [
         " the other teams' quarterback, the best first.", " 31 items. Press F1 for help.", "Clay of the Ravens, rating 80, age 24, 20.9 million for 3 years."]
     assert split_chunks(". 31 items.") == [" 31 items."]
@@ -373,7 +373,7 @@ def test_split_chunks_removes_a_token_of_only_stops_and_keeps_the_numbers_and_in
 
 
 def test_split_chunks_never_hands_a_voice_a_lone_stop_a_word_over_100_letters_or_a_piece_over_300():
-    from nfl4.speech.sapi5 import split_chunks
+    from cfb.speech.sapi5 import split_chunks
     rng = random.Random(9)
     vocabulary = ["the", "Ravens", "31", "items.", ".", ",", ";", "..", ":", "N.", "F.", "L.", "3.5", "x" * 400, "y" * 99, "end!", "a?", "\n"]
     for _ in range(4000):

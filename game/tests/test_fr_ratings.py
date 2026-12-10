@@ -12,14 +12,14 @@ from frratings import rated_roster, state_with, use_design_values
 from nflrig import nfl_engine_rig
 from pagrig import Draws, run_steps
 
-from nfl4.extras import playbook_data as PD
-from nfl4.extras import playbooks as PB
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import ratings as R
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.playbooks import PlaybookModifiers
-from nfl4.extras.qb_runs import make_entry
-from nfl4.game.playtables import NEUTRAL, PASSES, RUNS, PassEntry, QBRunEntry, RunEntry
+from cfb.extras import playbook_data as PD
+from cfb.extras import playbooks as PB
+from cfb.extras import tuning as T
+from cfb.extras.franchise import ratings as R
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.playbooks import PlaybookModifiers
+from cfb.extras.qb_runs import make_entry
+from cfb.game.playtables import NEUTRAL, PASSES, RUNS, PassEntry, QBRunEntry, RunEntry
 from test_nx_qb_plays import after_play
 from test_pag_scrimmage import first_handoff, quiet_snap_count
 from nxdraws import nfl_snap_draws as snap_draws, tackle_value      # NX-D2: the N. F. L. rules draw by the usage shares
@@ -371,7 +371,7 @@ def test_a_better_carrier_against_two_weak_tacklers_reads_a_moved_row_and_a_larg
     rig = rated_engine(tmp_path, own, opponent, offense_play=1, defense_play=3)
     d = quiet_snap_count(Draws())
     # SX.8o: the carrier is drawn by the backs' carry weights (the back rated 90 weighs more), so back 3 is the roll just past the first two weights
-    from nfl4.extras.franchise import workload
+    from cfb.extras.franchise import workload
     weights = [s * w for s, w in zip(T.USAGE_RUN, workload.weights([70, 70, 90, 70, 70, 70]))]     # NX-D2: the shares times the weights
     d.below(sum(weights), weights[0] + weights[1]).below(100, tackle_value(5)).below(100, tackle_value(9)).rnd(13, 1).rady()
     first_handoff(d, group=1, phrase=1)

@@ -6,9 +6,9 @@ place of footbal0.dat and football.vol), G-S8 (voices as ids).
 import logging
 
 from gamerig import Rig
-from nfl4.data.settings import Settings
-from nfl4.game.options import Options
-from nfl4.speech.roles import ANNOUNCER, OWN_PUNTER
+from cfb.data.settings import Settings
+from cfb.game.options import Options
+from cfb.speech.roles import ANNOUNCER, OWN_PUNTER
 
 
 class Guard:

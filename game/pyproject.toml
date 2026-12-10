@@ -1,8 +1,8 @@
-# NFL Football 4. This is inspired by Jim Kitchen.
+# College Football. This is inspired by Jim Kitchen.
 [project]
-name = "nfl4-game"
+name = "cfb-game"
 version = "0.1.0"
-description = "NFL Football 4, an audio football game for blind players. This is inspired by Jim Kitchen."
+description = "College Football, an audio football game for blind players. This is inspired by Jim Kitchen."
 requires-python = ">=3.14"
 
 [tool.pytest.ini_options]

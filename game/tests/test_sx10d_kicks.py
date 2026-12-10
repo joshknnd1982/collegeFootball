@@ -11,20 +11,20 @@ import random
 
 import pytest
 
-from nfl4.extras import fouls_2026 as F
-from nfl4.extras import kick_flow as KF
-from nfl4.extras import nx_texts as X
-from nfl4.extras import penalties as PEN
-from nfl4.extras import penalty_list as PL
-from nfl4.extras import tuning as T
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import descriptions as DS
-from nfl4.extras.plays import model as M
-from nfl4.extras.plays import play_menus as PM
-from nfl4.game import outcome as O
-from nfl4.game import phrases as P
-from nfl4.game.rules import CLASSIC, FAIR_CATCH_KICK, KICKOFF_2026, NORMAL_KICKOFF, ONSIDE_KICKOFF
+from cfb.extras import fouls_2026 as F
+from cfb.extras import kick_flow as KF
+from cfb.extras import nx_texts as X
+from cfb.extras import penalties as PEN
+from cfb.extras import penalty_list as PL
+from cfb.extras import tuning as T
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import descriptions as DS
+from cfb.extras.plays import model as M
+from cfb.extras.plays import play_menus as PM
+from cfb.game import outcome as O
+from cfb.game import phrases as P
+from cfb.game.rules import CLASSIC, FAIR_CATCH_KICK, KICKOFF_2026, NORMAL_KICKOFF, ONSIDE_KICKOFF
 from nflrig import nfl_engine_rig
 from randsources import ScriptedRandom, below_value
 
@@ -121,7 +121,7 @@ def test_the_computer_draws_its_kick_from_its_mix_and_a_kick_made_again_keeps_it
 
 
 def test_the_computer_kicks_onside_by_its_rule_late_and_behind(tmp_path):
-    from nfl4.extras.onside import computer_rule
+    from cfb.extras.onside import computer_rule
     low, high, over, up_to, _a, _b = T.ONSIDE_COMPUTER_RULES[0]              # the first rule of SX.4: a deficit and a time left
     rig = rig_for(tmp_path, wisoff=1, defense=2, quarter=4)
     rig.engine.s.extras.left = up_to

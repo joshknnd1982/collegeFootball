@@ -8,8 +8,8 @@ import time
 import pytest
 
 from gamerig import Clock, ScriptedKeys
-from nfl4.game.keys import GameQuit, KeyInput, key_char
-from nfl4.speech.fake import FakeBackend
+from cfb.game.keys import GameQuit, KeyInput, key_char
+from cfb.speech.fake import FakeBackend
 
 
 def test_a_key_and_the_character_it_typed_are_pumped_together_and_g2_stays_the_originals():

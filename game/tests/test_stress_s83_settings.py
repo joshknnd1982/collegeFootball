@@ -14,11 +14,11 @@ from programrig import ENTER
 from test_program_start import EXIT_KEYS
 from test_sz4_screen_reader import started
 
-from nfl4.data import customize as CU
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras import commentators as CO
-from nfl4.game import extra_texts as words
+from cfb.data import customize as CU
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras import commentators as CO
+from cfb.game import extra_texts as words
 
 # ----- the commentator's name -----
 
@@ -40,7 +40,7 @@ HOSTILE_NAMES = {
 @pytest.mark.parametrize("kind", sorted(HOSTILE_NAMES))
 def test_a_hostile_commentator_name_in_the_settings_file_is_cleaned_or_refused_and_the_file_stays_whole(kind, role):
     # BC.3: every name of the radio crew (and the name the player typed for it) is cleaned the same way
-    from nfl4.extras import crew
+    from cfb.extras import crew
     hostile = HOSTILE_NAMES[kind].replace("\n", " ")
     text = settingsfile.render(Settings.defaults())
     text = text.replace("nx_%s = %s\n" % (role, crew.DEFAULTS[role]), "nx_%s = %s\n" % (role, hostile))
@@ -64,7 +64,7 @@ def test_an_accented_commentator_name_keeps_its_letters_without_the_accents():
 
 
 def test_the_commentators_name_fills_every_line_that_names_him_and_markup_in_it_never_reaches_the_voice():
-    from nfl4.extras import nx_texts as X
+    from cfb.extras import nx_texts as X
     name = CO.clean("<team> Pat")
     lines = [text for text in X.TEXTS.values() if "<commentator>" in text]
     assert lines
@@ -95,7 +95,7 @@ def test_a_settings_file_of_an_earlier_version_is_read_without_a_problem_and_get
     settings, problems = settingsfile.parse(older_settings(version))
     assert problems == []
     assert settings.speech.mode == "auto" and settings.speech.mode_chosen is False      # the old default sapi, never chosen: automatic, once
-    from nfl4.extras import crew
+    from cfb.extras import crew
     assert crew.names(settings.game) == crew.DEFAULTS
     again, _ = settingsfile.parse(settingsfile.render(settings))
     assert "speech_output_chosen = no" in settingsfile.render(settings) and again.speech.mode == "auto"

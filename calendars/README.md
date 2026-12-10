@@ -1,9 +1,9 @@
-# The NFL calendars of NFL Football 4
+# The NFL calendars of College Football
 
 This folder holds the real NFL regular-season schedules a franchise of the game plays, one file a year: `schedule_<year>.txt`.
 
 - The game asks this folder for the newest file only when a player chooses F9, Franchise, "get the latest calendar". It tries the years from next year down to the newest one it already has, takes the first that is here, checks that it is a whole calendar and saves it in the player's customize folder.
-- A player can also download a file from here and put it in `%APPDATA%\Kitchensinc Revival\NFL Football 4\customize`, keeping its name.
+- A player can also download a file from here and put it in `%APPDATA%\Kitchensinc Revival\College Football\customize`, keeping its name.
 
 ## For the maintainer: publishing a new season
 

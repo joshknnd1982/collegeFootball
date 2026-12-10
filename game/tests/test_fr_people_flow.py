@@ -7,15 +7,15 @@ import pytest
 from drrig import at_stage, draft_league, offseason_rig, saved_league
 from frrig import DOWN, ENTER, spoken
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import people as P
-from nfl4.extras.franchise import people_flow as PF
-from nfl4.extras.franchise import trades as TR
-from nfl4.extras.franchise.history import Words
-from nfl4.extras.franchise.league import SEASON
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import people as P
+from cfb.extras.franchise import people_flow as PF
+from cfb.extras.franchise import trades as TR
+from cfb.extras.franchise.history import Words
+from cfb.extras.franchise.league import SEASON
 
 TEAM = 5
 
@@ -192,7 +192,7 @@ def test_the_morale_moves_after_a_week_through_the_program_and_reaches_the_games
     rig = offseason_rig(tmp_path, league, until=at_week(2))
     final = rig.fstore.league
     assert final.people["morale"], "a week moves the morale"
-    from nfl4.extras.franchise.injury_flow import lineup_roster
+    from cfb.extras.franchise.injury_flow import lineup_roster
     roster = lineup_roster(final, TEAM, final.gtp, False)
     for index, (heading, number, _pos) in enumerate(D.PLACES):
         player = final.player_at(TEAM, index)
@@ -221,7 +221,7 @@ def test_the_roster_says_the_tag_the_morale_and_the_word():
         want = (X.text("NXU-T05", tag=X.text(P.TAG_TEXT[tag]), morale=X.text("NXU-M02"), trait=trait) if tag
                 else X.text("NXU-T06", morale=X.text("NXU-M02"), trait=trait))
         assert line == want
-    from nfl4.extras.franchise.menus import roster_line
+    from cfb.extras.franchise.menus import roster_line
     star = league.player_at(TEAM, 0)
     P.set_morale(league, star.id, T.FR_MORALE_MAX)
     assert roster_line(words, league, star) == words.player_with_contract(star) + PF.roster_words(words, league, star)
@@ -241,7 +241,7 @@ def test_enter_makes_the_demand_trade_when_the_staff_recommends_it(tmp_path, mon
 
 def test_a_chosen_offer_that_can_no_longer_be_made_is_told_so():
     from types import SimpleNamespace
-    from nfl4.extras.franchise import todo, weekly
+    from cfb.extras.franchise import todo, weekly
     league, star = season_league()
     offers = P.offers_for(league, [star.id, TEAM, 1, P.OPEN], list(league.records), 1)
     item = PF.demand_item(league, 1, [star.id, TEAM, 1, P.OPEN], offers)
@@ -282,7 +282,7 @@ def test_the_answer_is_written_before_it_is_told(tmp_path):
     text = spoken(rig)
     told = text.index(X.text("NXU-H20", player=own.name, contract=rig.fstore.words.contract(rig.fstore.league.players[own.id])))
     asked = text.index(prompt_of(league, own, rig.fstore.words))
-    from nfl4.extras.franchise.league import LeagueRecord
+    from cfb.extras.franchise.league import LeagueRecord
     between = [s for s in rig.saves if asked < s[4] <= told and s[3] is not None]
     assert between and P.row_of(LeagueRecord.from_json(between[-1][3].decode("utf-8")), own.id)[3] == P.PAID
 

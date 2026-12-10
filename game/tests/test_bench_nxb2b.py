@@ -9,17 +9,17 @@ import random
 import pytest
 
 from drrig import SURNAMES
-from nfl4.extras import nfl_surnames
-from nfl4.extras import real_names as R
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import depth as FD
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import resign
-from nfl4.extras.franchise.league import new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nfl_surnames
+from cfb.extras import real_names as R
+from cfb.extras import tuning as T
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import depth as FD
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import resign
+from cfb.extras.franchise.league import new_league
+from cfb.game.rnd import GameRandom
 
 
 @pytest.fixture(autouse=True)
@@ -106,7 +106,7 @@ def test_a_backup_quarterback_and_the_starter_swap_with_no_release():
 
 
 def test_a_name_pool_all_in_use_costs_one_draw_not_ten_thousand():
-    from nfl4.extras.franchise.league import draw_name
+    from cfb.extras.franchise.league import draw_name
     rnd = GameRandom(random.Random(1))
     before = rnd.draws
     assert draw_name(rnd, ["Able", "Baker"], {"Able", "Baker"}) in ("Able", "Baker") and rnd.draws == before + 1
@@ -116,9 +116,9 @@ def test_a_name_pool_all_in_use_costs_one_draw_not_ten_thousand():
 
 def test_a_man_without_a_place_is_said_with_his_own_position_and_no_bench_words():
     """SR.6 (design 21.8): "on the bench" is gone; every man is said by his own position word (Words.position_for)."""
-    from nfl4.extras import nx_texts as X
-    from nfl4.extras import roster_file as RF
-    from nfl4.extras.franchise.history import Words
+    from cfb.extras import nx_texts as X
+    from cfb.extras import roster_file as RF
+    from cfb.extras.franchise.history import Words
     league, _ = real_league()
     words = Words(lambda team: "Team %d" % team)
     man = league.bench(1, "QB")[0] if league.bench(1, "QB") else league.bench(1)[0]

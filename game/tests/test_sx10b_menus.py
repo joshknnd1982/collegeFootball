@@ -9,10 +9,10 @@ import copy
 
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import play_menus as P
-from nfl4.game.setup import DEFENSE_ITEMS, OFFENSE_ITEMS
+from cfb.extras import nx_texts as X
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import play_menus as P
+from cfb.game.setup import DEFENSE_ITEMS, OFFENSE_ITEMS
 
 UP, DOWN, ENTER, RIGHT, LEFT = "up", "down", "enter", "right", "left"
 

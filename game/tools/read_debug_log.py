@@ -93,7 +93,7 @@ class Log:
 def load(path: str) -> Log:
     """A launch log (both halves are found beside it), a problem-report zip (its newest log) or a logs folder (its newest launch)."""
     if os.path.isdir(path):
-        names = sorted(n for n in os.listdir(path) if re.match(r"^nfl4-\d{8}-\d{6}", n) and n.endswith(".log"))
+        names = sorted(n for n in os.listdir(path) if re.match(r"^cfb-\d{8}-\d{6}", n) and n.endswith(".log"))
         if not names:
             raise SystemExit("no launch log in " + path)
         path = os.path.join(path, [n for n in names if not n.endswith("-b.log")][-1])
@@ -112,7 +112,7 @@ def load(path: str) -> Log:
     halves = [p for p in (base + ".log", base + "-b.log") if os.path.exists(p)]
     texts = [open(p, encoding="utf-8", errors="replace").read() for p in halves]
     texts.sort(key=_sequence)
-    crash_path = os.path.join(os.path.dirname(path), "nfl4-crash.log")
+    crash_path = os.path.join(os.path.dirname(path), "cfb-crash.log")
     crash = open(crash_path, encoding="utf-8", errors="replace").read() if os.path.exists(crash_path) else ""
     return Log(texts, crash, path)
 
@@ -226,7 +226,7 @@ def replay(log: Log, number: int = 1, tmp: str | None = None) -> dict:
     else:
         raise SystemExit("this game has neither a seed nor recorded draws: it cannot be replayed")
     heard = [e.fields["text"] for e in window if e.component.endswith("speech") and e.name == "request" and "text" in e.fields]
-    folder = tmp or tempfile.mkdtemp(prefix="nfl4-replay-")
+    folder = tmp or tempfile.mkdtemp(prefix="cfb-replay-")
     from pathlib import Path
     rig = make_rig(Path(folder), rng=source, answers=keys, policy=None, vtrnt=int(start.fields.get("vtrnt", 2)))
     season = rig.game.season
@@ -269,7 +269,7 @@ class _Recorded:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Read an NFL Football 4 debug log or problem report.")
+    parser = argparse.ArgumentParser(description="Read an College Football debug log or problem report.")
     parser.add_argument("path")
     parser.add_argument("--lines", type=int, default=40)
     parser.add_argument("--all", action="store_true")

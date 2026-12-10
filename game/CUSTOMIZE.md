@@ -1,4 +1,4 @@
-# Changing the names and the commentary in NFL Football 4
+# Changing the names and the commentary in College Football
 
 This is inspired by Jim Kitchen. The game is loosely inspired by his N. F. L. football version 4. You can change the team names, the division names, the players' surnames and the lines of the radio broadcast, and you can add lines and sounds of your own. With the files left alone, Classic plays as the original does, and with the comments on both rule sets have the game's own radio broadcast (version 0.16.8 took the original's jokes out of every mode).
 
@@ -6,7 +6,7 @@ This is inspired by Jim Kitchen. The game is loosely inspired by his N. F. L. fo
 
 Press F9, choose Customize, then "Open the folder with the customization files". The folder is also here:
 
-    %APPDATA%\Kitchensinc Revival\NFL Football 4\customize
+    %APPDATA%\Kitchensinc Revival\College Football\customize
 
 It holds these plain text files. Any text editor will do, and a screen reader reads them line by line:
 
@@ -26,7 +26,7 @@ After you save a file, choose Reload in the Customize menu, or start the game ag
 
 ## How a file looks
 
-The first line says what the file is and its format, for example `# NFL Football 4 teams, format 1.` Leave it as it is. Lines that begin with `#` are notes. Every other line is an ID, an equals sign and the text:
+The first line says what the file is and its format, for example `# College Football teams, format 1.` Leave it as it is. Lines that begin with `#` are notes. Every other line is an ID, an equals sign and the text:
 
     T09 = Mustangs
 
@@ -147,7 +147,7 @@ F9, Rules, Broadcast crew (the fifteenth item, before Quarterbacks and Reset; bo
 
 With the N. F. L. rules the game plays 18 short sounds of its own beside the original's: the crowd (crowd_cheer, crowd_roar, crowd_groan, crowd_boo, crowd_gasp, crowd_applause, crowd_oh, crowd_big_play for a big play of your team, crowd_flag_cheer for a flag on the other team), the hits (hit_helmet, hit_pads, ball_catch), flag_throw, first_down_chain, goal_post_hit, the clicks of the referee's microphone (mic_on, mic_off) and the officials' whistle (whistle: one whistle for every whistle of the game, since 0.16.18). They are generated sounds, in the folder assets\sounds_nx of the program folder. The crowd plays 7 to 11 decibels under the sound volume of F11, on a channel of its own, so it is heard over the crowd noise of the game; the other sounds are quieter (15 to 26 decibels under it). Nothing waits for them. F9, Rules, Stadium sounds switches them off.
 
-To use your own sound, put a file with the same name in the sounds folder of your NFL Football 4 folder (the folder that holds your own foot7.wav files; F9, Sounds, Open the sounds folder opens it): it replaces the sound. The file may be a wav, ogg, flac or mp3. To add a second sound to a family, give it a number: crowd_cheer2.wav, crowd_cheer3.wav; the game draws one of them each time. Delete your file to get the original back.
+To use your own sound, put a file with the same name in the sounds folder of your College Football folder (the folder that holds your own foot7.wav files; F9, Sounds, Open the sounds folder opens it): it replaces the sound. The file may be a wav, ogg, flac or mp3. To add a second sound to a family, give it a number: crowd_cheer2.wav, crowd_cheer3.wav; the game draws one of them each time. Delete your file to get the original back.
 
 F9, Sounds has two items at its end for this. "Stadium and referee sounds" lists the eighteen sounds in plain words with the file name each one takes and says whether it is the original, your sound, or several (Enter plays it at the level it has in the game, and again plays the next sound of its family; F1 explains how to use your own file). The game has one whistle, the one it made (whistle.wav in assets\sounds_nx), at every whistle: time outs, the ends of plays and quarters, flags, the two minute warning, reviews and the final whistle, with the stadium sounds on or off. To use your own whistle, put a file named whistle.wav (or .ogg, .flac, .mp3) in the sounds folder: it replaces every whistle of the game (whistle2.wav, whistle3.wav and so on join it, and the game draws among your files). Files named whistle_short, whistle_long, whistle_double or whistle_triple from older versions are not used any more. The original game's three tackle sounds (foot4, foot5 and foot6) end in a whistle of their own: with the N. F. L. rules the game plays them only up to that whistle and then blows the one whistle (since 0.16.20), so a foot4, foot5 or foot6 of your own should hold only the hit; it is played whole and the whistle follows it. The Classic rules keep the original game's whistle and its tackle sounds whole. "Put the stadium sounds back" moves all your files with these names to the "removed sounds" folder after one Enter, so the originals play again; nothing is deleted. A file that cannot be read is skipped and the original plays instead; the Sounds menu's Check files counts it, and the log says which file it was.
 
@@ -245,7 +245,7 @@ The game draws one sound at random for two things: the quiet ambient sounds that
 
 The sounds folder is here, and the Sounds menu (F9, Sounds, "Open the sounds folder") opens it:
 
-    %APPDATA%\Kitchensinc Revival\NFL Football 4\sounds
+    %APPDATA%\Kitchensinc Revival\College Football\sounds
 
 Name an added file with the name of the pool and a number:
 
@@ -273,7 +273,7 @@ With no file the game plays nothing there; the game's random numbers are the sam
 
 The game has no commercials of its own and ships none. If you want some, put your own sound files in the commercials folder, which the game makes next to the sounds folder:
 
-    %APPDATA%\Kitchensinc Revival\NFL Football 4\commercials
+    %APPDATA%\Kitchensinc Revival\College Football\commercials
 
 Any name, and wav, ogg, flac or mp3. A file in that folder can play at any break; a file in one of the folders inside it plays only at that break: `quarter` (the end of the first and the third quarter), `two-minute-warning`, `halftime` and `final` (after the final score). Then turn them on: F9, Sounds, Commercials. Left and Right (or Enter) change it between off, at every break, at every second break and at every third break. It is off until you turn it on, even when files are there.
 

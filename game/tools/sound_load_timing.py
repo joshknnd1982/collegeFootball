@@ -11,13 +11,13 @@ CODE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(CODE, "src"))
 os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 shipped = sys.argv[1] if len(sys.argv) > 1 else os.path.join(CODE, "assets", "sounds")
-player = tempfile.mkdtemp(prefix="nfl4_timing_")
+player = tempfile.mkdtemp(prefix="cfb_timing_")
 
 try:
     t = time.perf_counter()
-    from nfl4.audio.ids import SOUND_IDS  # noqa: E402
-    from nfl4.audio.library import SoundLibrary  # noqa: E402
-    from nfl4.audio.render import render_stereo  # noqa: E402
+    from cfb.audio.ids import SOUND_IDS  # noqa: E402
+    from cfb.audio.library import SoundLibrary  # noqa: E402
+    from cfb.audio.render import render_stereo  # noqa: E402
     print(f"import audio library: {(time.perf_counter() - t) * 1000:.0f} ms")
 
     t = time.perf_counter()

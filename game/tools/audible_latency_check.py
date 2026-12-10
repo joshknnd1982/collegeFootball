@@ -92,8 +92,8 @@ time.sleep(1.0)
 TEXTS = ["Speech rate, forty percent.", "Speech volume, ninety.", "Restore the speech settings.", "Voice, Fred.",
          "Speech pitch, zero.", "Open the settings folder.", "Select. no panning", "Help."]
 
-from nfl4.speech.sapi5 import SapiBackend  # noqa: E402
-from nfl4.speech.nvda import NvdaBackend  # noqa: E402
+from cfb.speech.sapi5 import SapiBackend  # noqa: E402
+from cfb.speech.nvda import NvdaBackend  # noqa: E402
 
 for render in (True, False):
     b = SapiBackend(voice_id=VOICE, volume=50, render=render)

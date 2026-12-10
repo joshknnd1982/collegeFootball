@@ -6,8 +6,8 @@ quarterback should not be playing wide receiver." The positions in rosters.txt c
 """
 import pytest
 
-from nfl4.extras import real_names as R
-from nfl4.extras.franchise import data as D
+from cfb.extras import real_names as R
+from cfb.extras.franchise import data as D
 
 SECTIONS = (("running_backs", {"RB", "FB"}), ("receivers", {"WR", "TE"}), ("kickers", None))
 DEFENSE = ["DL"] * 6 + ["LB"] * 5 + ["CB"] * 4 + ["S"] * 2

@@ -1,7 +1,7 @@
 """SR.2 (NX-L1, NX-L2, NX-L8; D-152 to D-156): rosters.txt layout 2, its checks, and the game's loader of it. This is inspired by Jim Kitchen."""
-from nfl4.data import customlists as cl
-from nfl4.extras import real_names as R
-from nfl4.extras import roster_file as RF
+from cfb.data import customlists as cl
+from cfb.extras import real_names as R
+from cfb.extras import roster_file as RF
 
 
 def shipped():
@@ -112,14 +112,14 @@ def test_the_parser_refuses_lines_that_are_not_format_2():
 
 
 def test_a_players_format_2_lines_replace_the_team_and_old_words_still_read():
-    text = "# NFL Football 4 rosters, format 1.\nT02P01 = QB 7 My Quarterback\nT02P02 = HB 22 My Back\nT02P03 = LT 70 My Tackle\nT02P04 = IR WR 11 My Hurt Receiver\nT02KR1 = My Back\n"
+    text = "# College Football rosters, format 1.\nT02P01 = QB 7 My Quarterback\nT02P02 = HB 22 My Back\nT02P03 = LT 70 My Tackle\nT02P04 = IR WR 11 My Hurt Receiver\nT02KR1 = My Back\n"
     problems = {k: cl.Problems(R.FILE_NAMES[k]) for k in R.FILE_NAMES}
     real = R.apply_kind(R.defaults(), R.ROSTERS, R.parse_entries(text, R.ROSTERS).entries, problems[R.ROSTERS])
     assert problems[R.ROSTERS].count == 0
     assert [(p.pos, p.madden, p.name) for p in real.active(2)] == [("QB", "QB", "My Quarterback"), ("RB", "HB", "My Back"),
                                                                    ("OL", "LT", "My Tackle"), ("RET", "", "My Back")]
     assert [p.name for p in real.reserve(2)] == ["My Hurt Receiver"]
-    old = "# NFL Football 4 rosters, format 1.\nT03P01 = QB 1 Old Style\nT03P02 = RB 2 Old Back\nT03P03 = RET 2 Old Back\n"
+    old = "# College Football rosters, format 1.\nT03P01 = QB 1 Old Style\nT03P02 = RB 2 Old Back\nT03P03 = RET 2 Old Back\n"
     real = R.apply_kind(R.defaults(), R.ROSTERS, R.parse_entries(old, R.ROSTERS).entries, problems[R.ROSTERS])
     assert [(p.pos, p.name) for p in real.active(3)] == [("QB", "Old Style"), ("RB", "Old Back"), ("RET", "Old Back")]
     assert real.reserve(3) == [] and problems[R.ROSTERS].count == 0

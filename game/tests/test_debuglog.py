@@ -17,9 +17,9 @@ import zipfile
 
 import pytest
 
-from nfl4.data import debuglog, lifecycle, paths, problem_report, sysreport
-from nfl4.speech.fake import FakeBackend
-from nfl4.speech.manager import SpeechManager
+from cfb.data import debuglog, lifecycle, paths, problem_report, sysreport
+from cfb.speech.fake import FakeBackend
+from cfb.speech.manager import SpeechManager
 
 USER = getpass.getuser()
 ACCENTED = "Zoë Müller-Žák"
@@ -73,7 +73,7 @@ def test_the_default_level_is_detailed_normal_drops_debug_and_off_makes_no_file(
     assert debuglog.DEFAULT_LEVEL == "detailed"
     path = begin(tmp_path / "a", "normal")
     debuglog.event("speech", "request", text="debug line")
-    logging.getLogger("nfl4.test").warning("a warning")
+    logging.getLogger("cfb.test").warning("a warning")
     text = written(path)
     assert "debug line" not in text and "a warning" in text
     assert debuglog.start("off", str(tmp_path / "b")) is None and not (tmp_path / "b").exists()
@@ -82,7 +82,7 @@ def test_the_default_level_is_detailed_normal_drops_debug_and_off_makes_no_file(
 
 
 def test_trace_adds_the_random_draws_and_detailed_does_not(tmp_path):
-    from nfl4.game.rnd import GameRandom
+    from cfb.game.rnd import GameRandom
     begin(tmp_path / "t", "trace")
     rnd = GameRandom()
     rnd(6)
@@ -93,14 +93,14 @@ def test_trace_adds_the_random_draws_and_detailed_does_not(tmp_path):
 
 
 def test_the_level_comes_from_the_command_line_then_the_environment_then_settings_txt(tmp_path, monkeypatch):
-    (tmp_path / "settings.txt").write_text("# NFL Football 4 settings, format 1\ndebug_log = normal\n", encoding="utf-8")
+    (tmp_path / "settings.txt").write_text("# College Football settings, format 1\ndebug_log = normal\n", encoding="utf-8")
     assert debuglog.level_from_settings_file(str(tmp_path)) == "normal"
     assert debuglog.level_from_environment([]) is None
-    monkeypatch.setenv("NFL4_DEBUG_LOG", "trace")
+    monkeypatch.setenv("CFB_DEBUG_LOG", "trace")
     assert debuglog.level_from_environment([]) == "trace"
     assert debuglog.level_from_environment(["--debug-log=off"]) == "off"
-    monkeypatch.delenv("NFL4_DEBUG_LOG")
-    monkeypatch.setenv("NFL4_DEBUG", "1")
+    monkeypatch.delenv("CFB_DEBUG_LOG")
+    monkeypatch.setenv("CFB_DEBUG", "1")
     assert debuglog.level_from_environment([]) == "detailed"
 
 
@@ -131,7 +131,7 @@ class _Audio:
 def test_the_startup_report_has_every_item_with_a_value_or_n_a_and_its_reason(tmp_path):
     report = debuglog.Report()
     manager = SpeechManager(FakeBackend(name="SAPI 5", takes_roles=True), None, "sapi")
-    from nfl4.data.settings import Settings
+    from cfb.data.settings import Settings
     sysreport.build(report, args=["--debug-log=trace"], cwd_before=str(tmp_path), cwd_after=str(tmp_path), welcome="Welcome.",
                     speech=manager, speech_settings=Settings.defaults().speech, audio=_Audio, store=None, custom=None,
                     settings=Settings.defaults())
@@ -153,7 +153,7 @@ def test_the_report_is_at_the_top_of_the_file_and_the_events_wait_for_it(tmp_pat
     path = debuglog.start("detailed", str(tmp_path))
     debuglog.event("app", "early", note="before the report is ready")
     report = debuglog.report()
-    report.section("program", [("game", "nfl4"), ("version", "9.9")])
+    report.section("program", [("game", "cfb"), ("version", "9.9")])
     time.sleep(0.2)
     assert open(path, encoding="utf-8").read() == ""                          # nothing is written before the report
     debuglog.report_done()
@@ -166,8 +166,8 @@ def test_the_report_is_at_the_top_of_the_file_and_the_events_wait_for_it(tmp_pat
 
 def test_a_failing_voice_a_missing_sound_a_damaged_file_a_worker_exception_and_an_unwritable_file_each_leave_their_line(tmp_path):
     path = begin(tmp_path / "logs")
-    from nfl4.data.healing import save_damaged_copy, write_text_atomic
-    from nfl4.speech.backend import SpeechBackend
+    from cfb.data.healing import save_damaged_copy, write_text_atomic
+    from cfb.speech.backend import SpeechBackend
 
     class Failing(FakeBackend):
         def speak(self, text, role=None, rate_step=0):
@@ -175,7 +175,7 @@ def test_a_failing_voice_a_missing_sound_a_damaged_file_a_worker_exception_and_a
 
     manager = SpeechManager(Failing(name="SAPI 5", takes_roles=True), FakeBackend(name="NVDA"), "sapi")
     manager.say_async("hello")                                                 # falls back, WARNING with the traceback
-    from nfl4.audio.library import SoundLibrary
+    from cfb.audio.library import SoundLibrary
     library = SoundLibrary(str(tmp_path / "none"), str(tmp_path / "player"))
     library.pick_file(str(tmp_path / "player" / "missing.wav"))                 # a missing sound
     damaged = tmp_path / "data" / "settings.txt"
@@ -228,7 +228,7 @@ def test_the_windows_account_name_and_other_private_text_are_in_no_file(tmp_path
     debuglog.event("file", "read", path=r"C:\Users\%s\AppData\Roaming\x.txt" % USER)
     debuglog.event("file", "read", path="C:/Users/%s/Documents/y.txt" % ACCENTED)
     debuglog.event("app", "note", mail="reach me at someone@example.com", password="hunter2 and more", token=" token=abc123")
-    logging.getLogger("nfl4.test").error("boom in C:\\Users\\%s\\code\\x.py", USER)
+    logging.getLogger("cfb.test").error("boom in C:\\Users\\%s\\code\\x.py", USER)
     debuglog.add_typed("Coach Zebediah")
     debuglog.event("speech", "request", text="Hello Coach Zebediah, welcome")
     text = written(path)
@@ -242,13 +242,13 @@ def test_the_windows_account_name_and_other_private_text_are_in_no_file(tmp_path
 def test_a_word_that_is_also_the_account_name_is_left_alone_outside_a_path(tmp_path):
     debuglog.add_private_name("Josh")
     path = begin(tmp_path)
-    debuglog.event("app", "note", text="Welcome to Josh Kennedy's N. F. L. football", path=r"C:\Users\Josh\x")
+    debuglog.event("app", "note", text="Welcome to Josh Kennedy's college football", path=r"C:\Users\Josh\x")
     text = written(path)
     assert "Josh Kennedy's" in text and "C:\\Users\\<user>\\x" in text.replace("C:\\\\Users\\\\<user>\\\\x", "C:\\Users\\<user>\\x")
 
 
 def test_what_the_player_types_is_written_as_its_length_only_and_no_key_while_typing(tmp_path):
-    from nfl4.ui.window import log_key
+    from cfb.ui.window import log_key
     path = begin(tmp_path)
     with debuglog.context("typing: Enter the name of your coach"):
         log_key(0x5A, 0)                                                       # the letter Z
@@ -267,7 +267,7 @@ def test_an_unwritable_folder_falls_back_to_the_temp_folder_and_the_game_goes_on
     debuglog.report().section("test", [("game", "x")])
     debuglog.report_done()
     debuglog.event("app", "still_works")
-    assert path is not None and os.path.dirname(path).endswith("nfl4-logs") and "still_works" in written(path)
+    assert path is not None and os.path.dirname(path).endswith("cfb-logs") and "still_works" in written(path)
 
 
 def test_when_no_folder_works_nothing_is_written_and_nothing_raises(tmp_path, monkeypatch):
@@ -275,7 +275,7 @@ def test_when_no_folder_works_nothing_is_written_and_nothing_raises(tmp_path, mo
     (tmp_path / "blocker").write_text("file")
     assert debuglog.start("detailed", str(tmp_path / "blocker" / "logs")) is None
     debuglog.event("app", "no file")
-    logging.getLogger("nfl4.x").warning("still fine")
+    logging.getLogger("cfb.x").warning("still fine")
     debuglog.shutdown("done")
 
 
@@ -301,7 +301,7 @@ def test_a_full_disk_is_survived_the_error_is_counted_and_the_game_keeps_running
 def test_an_old_log_held_open_by_another_program_does_not_stop_the_next_start(tmp_path):
     logs = tmp_path / "logs"
     logs.mkdir()
-    old = [logs / ("nfl4-2026010%d-000000.log" % n) for n in range(1, 10)] + [logs / "nfl4-20251231-000000.log"]
+    old = [logs / ("cfb-2026010%d-000000.log" % n) for n in range(1, 10)] + [logs / "cfb-20251231-000000.log"]
     for f in old:
         f.write_text("old")
     holder = open(old[-1], "rb")                                                # the oldest, which is the one to delete
@@ -317,12 +317,12 @@ def test_only_the_newest_ten_launches_are_kept(tmp_path):
     logs = tmp_path / "logs"
     logs.mkdir()
     for n in range(14):
-        (logs / ("nfl4-202601%02d-120000.log" % (n + 1))).write_text("old %d" % n)
-        (logs / ("nfl4-202601%02d-120000-b.log" % (n + 1))).write_text("old half")
-    (logs / "nfl4-crash.log").write_text("kept across launches")
+        (logs / ("cfb-202601%02d-120000.log" % (n + 1))).write_text("old %d" % n)
+        (logs / ("cfb-202601%02d-120000-b.log" % (n + 1))).write_text("old half")
+    (logs / "cfb-crash.log").write_text("kept across launches")
     begin(logs)
-    launches = sorted({n[5:20] for n in os.listdir(logs) if n.startswith("nfl4-2")})
-    assert len(launches) == 10 and launches[0] == "20260106-120000" and (logs / "nfl4-crash.log").exists()
+    launches = sorted({n[4:19] for n in os.listdir(logs) if n.startswith("cfb-2")})
+    assert len(launches) == 10 and launches[0] == "20260106-120000" and (logs / "cfb-crash.log").exists()
 
 
 def test_thirty_megabytes_of_lines_stay_under_the_caps_with_the_report_on_top_of_each_half(tmp_path):
@@ -354,7 +354,7 @@ def test_finish_flushes_the_queue_and_the_last_line_is_closed(tmp_path):
 
 def test_the_key_to_sound_path_is_not_slowed_with_trace_on(tmp_path):
     """The cost of the log calls a key makes (a key, a speech request, a sound): well under a millisecond, with trace on."""
-    from nfl4.game.keys import KeyInput
+    from cfb.game.keys import KeyInput
     begin(tmp_path, "trace")
     keys = KeyInput()
     manager = SpeechManager(FakeBackend(name="SAPI 5", takes_roles=True), None, "sapi")
@@ -373,7 +373,7 @@ def test_the_key_to_sound_path_is_not_slowed_with_trace_on(tmp_path):
 
 def test_the_problem_report_holds_exactly_the_listed_members_and_hides_the_account_name_everywhere(tmp_path, monkeypatch):
     data = tmp_path / "data"
-    monkeypatch.setenv("NFL4_DATA_DIR", str(data))
+    monkeypatch.setenv("CFB_DATA_DIR", str(data))
     data.mkdir()
     (data / "settings.txt").write_text("# note: made in C:\\Users\\%s\\Desktop\ndebug_log = detailed\n" % USER, encoding="utf-8")
     (data / "football.sav").write_bytes(b"saved game")
@@ -382,14 +382,14 @@ def test_the_problem_report_holds_exactly_the_listed_members_and_hides_the_accou
     for n in range(5):                                                         # five launches: the newest three go in
         logs = data / "logs"
         logs.mkdir(exist_ok=True)
-        (logs / ("nfl4-202610%02d-100000.log" % (n + 1))).write_text("launch %d in C:\\Users\\%s\\x" % (n, USER), encoding="utf-8")
-    (data / "logs" / "nfl4-crash.log").write_text("stack of C:\\Users\\%s\\py.exe" % USER, encoding="utf-8")
+        (logs / ("cfb-202610%02d-100000.log" % (n + 1))).write_text("launch %d in C:\\Users\\%s\\x" % (n, USER), encoding="utf-8")
+    (data / "logs" / "cfb-crash.log").write_text("stack of C:\\Users\\%s\\py.exe" % USER, encoding="utf-8")
     begin(data / "logs2")
     monkeypatch.setattr(problem_report, "log_folders", lambda: [str(data / "logs")])
     plain = problem_report.make(False, str(tmp_path / "out"), system_kwargs=dict(args=[], settings=None))
     names = problem_report.listing(plain)
-    assert sorted(names) == sorted(["README.txt", "system.txt", "logs/nfl4-20261003-100000.log", "logs/nfl4-20261004-100000.log",
-                                    "logs/nfl4-20261005-100000.log", "crash-log.txt", "settings.txt", "customization.txt"])
+    assert sorted(names) == sorted(["README.txt", "system.txt", "logs/cfb-20261003-100000.log", "logs/cfb-20261004-100000.log",
+                                    "logs/cfb-20261005-100000.log", "crash-log.txt", "settings.txt", "customization.txt"])
     with_saves = problem_report.make(True, str(tmp_path / "out2"), system_kwargs=dict(args=[], settings=None))
     assert {n for n in problem_report.listing(with_saves)} - set(names) == {"saved/football.sav", "saved/franchise/league.sav"}
     for archive in (plain, with_saves):
@@ -400,8 +400,8 @@ def test_the_problem_report_holds_exactly_the_listed_members_and_hides_the_accou
 
 
 def test_the_command_line_makes_the_report_without_a_window(tmp_path, monkeypatch, capsys):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path / "data"))
-    import nfl4.app as app
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path / "data"))
+    import cfb.app as app
     assert app.main(["--problem-report", "--quiet", "--folder=" + str(tmp_path / "out")]) == 0
     saved = [n for n in os.listdir(tmp_path / "out") if n.endswith(".zip")]
     assert len(saved) == 1 and saved[0] in capsys.readouterr().out
@@ -411,19 +411,19 @@ def test_the_command_line_makes_the_report_without_a_window(tmp_path, monkeypatc
 # ----- the settings -----
 
 def test_debug_log_is_a_setting_that_is_saved_and_read_back_and_a_bad_value_is_reported(tmp_path):
-    from nfl4.data import settingsfile
-    from nfl4.data.settings import Settings
+    from cfb.data import settingsfile
+    from cfb.data.settings import Settings
     settings = Settings.defaults()
     assert settings.game.debug_log == "detailed"
     settings.game.debug_log = "trace"
     parsed, problems = settingsfile.parse(settingsfile.render(settings))
     assert parsed.game.debug_log == "trace" and problems == []
-    _, problems = settingsfile.parse("# NFL Football 4 settings, format 1\ndebug_log = loud\n")
+    _, problems = settingsfile.parse("# College Football settings, format 1\ndebug_log = loud\n")
     assert any("debug_log" in p for p in problems)
 
 
 def test_a_changed_setting_is_logged_with_its_old_and_new_value(tmp_path):
-    from nfl4.data.settingsfile import SettingsStore
+    from cfb.data.settingsfile import SettingsStore
     path = begin(tmp_path / "logs")
     store = SettingsStore(str(tmp_path / "data"))
     settings = store.load()
@@ -456,7 +456,7 @@ def test_no_typed_letter_reaches_the_log_as_a_key_a_speech_echo_or_a_name_in_a_l
 
 def test_a_renamed_franchise_player_is_typed_text_too(tmp_path):
     from gamerig import Rig
-    from nfl4.extras.franchise import rename
+    from cfb.extras.franchise import rename
     path = begin(tmp_path / "logs")
     rig = Rig(sounds_dir=tmp_path / "sounds", rng=__import__("random").Random(1))
     for code, char in ((90, "z"), (69, "e"), (75, "k"), (69, "e")):
@@ -497,11 +497,11 @@ def test_authorization_headers_and_quoted_secrets_are_hidden_and_the_line_still_
 def test_one_enormous_value_cannot_blow_the_cap_of_a_half(tmp_path):
     half = 64 * 1024
     path = begin(tmp_path / "logs", half_bytes=half)
-    logging.getLogger("nfl4.speech").warning("no speech engine could say %r", "x" * 5_000_000)
+    logging.getLogger("cfb.speech").warning("no speech engine could say %r", "x" * 5_000_000)
     try:
         1 / 0
     except ZeroDivisionError:
-        logging.getLogger("nfl4.x").exception("a big one: %s", "y" * 3_000_000)
+        logging.getLogger("cfb.x").exception("a big one: %s", "y" * 3_000_000)
     debuglog.flush(30)
     base = os.path.splitext(path)[0]
     assert max(os.path.getsize(p) for p in (path, base + "-b.log") if os.path.exists(p)) < half + 3 * debuglog.MAX_LINE
@@ -521,14 +521,14 @@ def test_a_value_whose_repr_raises_never_reaches_the_game(tmp_path):
 def test_the_crash_log_is_cleaned_of_the_account_name_when_the_log_closes_and_at_the_next_start(tmp_path):
     logs = tmp_path / "logs"
     logs.mkdir()
-    (logs / "nfl4-crash.log").write_text('File "C:\\Users\\%s\\AppData\\x.py", line 1\n' % USER, encoding="utf-8")
+    (logs / "cfb-crash.log").write_text('File "C:\\Users\\%s\\AppData\\x.py", line 1\n' % USER, encoding="utf-8")
     begin(logs)
-    assert not leaks((logs / "nfl4-crash.log").read_text(encoding="utf-8"), USER)
+    assert not leaks((logs / "cfb-crash.log").read_text(encoding="utf-8"), USER)
     debuglog.shutdown_quietly()
     big = "x" * 1_200_000
-    (logs / "nfl4-crash.log").write_text(big + "\nlast entry C:\\Users\\%s\\y\n" % USER, encoding="utf-8")
+    (logs / "cfb-crash.log").write_text(big + "\nlast entry C:\\Users\\%s\\y\n" % USER, encoding="utf-8")
     begin(logs)
-    kept = (logs / "nfl4-crash.log").read_text(encoding="utf-8")
+    kept = (logs / "cfb-crash.log").read_text(encoding="utf-8")
     assert "last entry" in kept and len(kept) < debuglog.CRASH_BYTES and not leaks(kept, USER)
 
 
@@ -553,7 +553,7 @@ def test_a_passing_write_error_costs_nothing_the_same_file_goes_on(tmp_path, mon
 def test_a_log_that_fell_back_to_the_temp_folder_is_still_in_the_problem_report(tmp_path, monkeypatch):
     monkeypatch.setattr(debuglog.tempfile, "gettempdir", lambda: str(tmp_path / "tmp"))
     monkeypatch.setattr("tempfile.gettempdir", lambda: str(tmp_path / "tmp"))
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path / "data"))
     (tmp_path / "data").mkdir()
     blocker = tmp_path / "blocker"
     blocker.write_text("a file where the logs folder should be")
@@ -575,7 +575,7 @@ def test_two_launches_in_the_same_second_get_two_files(tmp_path):
 
 
 def test_the_error_count_is_written_where_the_next_launch_reads_it(tmp_path, monkeypatch):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path / "data"))
     begin(paths.log_dir())
     debuglog._log.errors = 3
     debuglog.shutdown("test")
@@ -585,7 +585,7 @@ def test_the_error_count_is_written_where_the_next_launch_reads_it(tmp_path, mon
 def test_a_slow_probe_that_finishes_after_the_wait_still_lands_in_the_file_as_late_items(tmp_path, monkeypatch):
     monkeypatch.setattr(debuglog, "REPORT_WAIT_SECONDS", 0.3)
     path = debuglog.start("detailed", str(tmp_path))
-    debuglog.report().section("quick", [("game", "nfl4")])
+    debuglog.report().section("quick", [("game", "cfb")])
     debuglog.event("app", "first_event")
     time.sleep(0.8)                                                    # the writer gave up waiting and wrote the header
     debuglog.report().section("slow", [("sapi_voice_count", "1811")])

@@ -7,8 +7,8 @@ program.") is not run: the owner's rule 0.26 (S8.2, D-100) says no game says tha
 """
 import pytest
 
-from nfl4.game import texts
-from nfl4.game.keys import GameQuit
+from cfb.game import texts
+from cfb.game.keys import GameQuit
 from programrig import DOWN, ENTER, preset_season, program_rig, said
 
 EXIT = [DOWN, DOWN, DOWN, ENTER]
@@ -81,7 +81,7 @@ def test_exit_says_the_thank_you_when_there_is_no_sound_layer(tmp_path):
 def test_the_season_files_are_deleted_first_when_the_season_is_over_at_the_exit(tmp_path):
     rig = program_rig(tmp_path, [], preset=preset_season())
     rig.game.season.gtp = 0
-    from nfl4.game.program import Program
+    from cfb.game.program import Program
     Program(rig.game, rig.store).exit_program()
     assert rig.store.calls == ["delete_season_files"] and rig.store.deleted == 1
     plays = [e.sound_id for e in rig.slot_log if e.action == "play"]
@@ -94,7 +94,7 @@ def test_the_exit_with_a_running_season_deletes_nothing(tmp_path):
 
 
 def test_the_exit_writes_its_log_line(tmp_path, caplog):
-    caplog.set_level("INFO", logger="nfl4.game")
+    caplog.set_level("INFO", logger="cfb.game")
     program_rig(tmp_path, EXIT, preset=preset_season()).run()
     assert any("exit: the thank-you is said" in r.getMessage() for r in caplog.records)
 

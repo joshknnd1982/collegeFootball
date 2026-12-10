@@ -16,12 +16,12 @@ from array import array
 
 import pytest
 
-from nfl4.audio.library import shipped_sounds_dir
-from nfl4.audio.output import SLOT_NOISE, SLOT_TACKLE, STEREO_FRAME
-from nfl4.audio.render import MIX_RATE, cut_with_fade
-from nfl4.audio.wavdata import load_sound_file
-from nfl4.extras import stadium as ST
-from nfl4.game import sounds as S
+from cfb.audio.library import shipped_sounds_dir
+from cfb.audio.output import SLOT_NOISE, SLOT_TACKLE, STEREO_FRAME
+from cfb.audio.render import MIX_RATE, cut_with_fade
+from cfb.audio.wavdata import load_sound_file
+from cfb.extras import stadium as ST
+from cfb.game import sounds as S
 
 BAND = (3200, 4200)
 WHISTLE_SHARE = 0.45        # a window this whistle-like is a whistle: the original's whistles reach 0.6 to 0.9 (work\i6_1107)
@@ -185,13 +185,13 @@ def test_with_no_whistle_file_at_all_the_tackle_plays_whole_rather_than_none(tmp
 
 def test_the_tackle_says_in_the_log_what_was_cut_and_which_whistle_followed(tmp_path, caplog):
     import logging
-    from nfl4.data import debuglog
+    from cfb.data import debuglog
     rig, sounds = rig_sounds(tmp_path)
     sounds.own_mode = lambda: True
     old = debuglog._threshold
     debuglog._threshold = logging.DEBUG
     try:
-        with caplog.at_level(logging.DEBUG, logger="nfl4"):
+        with caplog.at_level(logging.DEBUG, logger="cfb"):
             sounds.play_tackle(3)
     finally:
         debuglog._threshold = old

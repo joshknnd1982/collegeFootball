@@ -12,17 +12,17 @@ import pytest
 from drrig import SURNAMES, legacy_data
 from frrig import COACH_AND_TEAM, DOWN, ENTER, ESC, F9, WANT_FRANCHISE, enter_until, franchise_rig, quit_policy, run_until, spoken
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import aging
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import practice as P
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import signings as S
-from nfl4.extras.franchise.league import SEASON, LeagueRecord, new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import aging
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import practice as P
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import signings as S
+from cfb.extras.franchise.league import SEASON, LeagueRecord, new_league
+from cfb.game.rnd import GameRandom
 
 TEAM = 5
 
@@ -194,7 +194,7 @@ def test_an_older_league_in_its_season_gets_its_squads_when_it_is_opened():
 @pytest.mark.parametrize("bad", [None, [], {"season": 1}, {"season": -1, "elevations": {}}, {"season": 1, "elevations": {"x": 1}},
                                  {"season": 1, "elevations": {"1": -2}}])
 def test_a_damaged_practice_record_is_damage(bad):
-    from nfl4.extras.franchise.league import LeagueError
+    from cfb.extras.franchise.league import LeagueError
     data = json.loads(formed().to_json())
     data["practice"] = bad
     with pytest.raises(LeagueError):

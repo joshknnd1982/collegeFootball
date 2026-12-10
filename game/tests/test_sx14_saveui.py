@@ -6,9 +6,9 @@ Enter at every question does what the original did: the game is saved (in slot 1
 """
 import json
 
-from nfl4.game import save_texts as S
-from nfl4.game.program_store import MemoryProgramStore
-from nfl4.game.save_menu import SaveUi
+from cfb.game import save_texts as S
+from cfb.game.program_store import MemoryProgramStore
+from cfb.game.save_menu import SaveUi
 from pagrig import Draws, engine_rig, run_steps, texts
 from savesrig import a_saved
 

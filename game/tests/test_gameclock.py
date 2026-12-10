@@ -9,9 +9,9 @@ import random
 import pytest
 
 import oleauto
-from nfl4.game.gameclock import COUNTDOWN_AT_WARNING, QuarterClock, quarter_word
-from nfl4.game.rnd import GameRandom
-from nfl4.game.vbnum import int_of, single, str_
+from cfb.game.gameclock import COUNTDOWN_AT_WARNING, QuarterClock, quarter_word
+from cfb.game.rnd import GameRandom
+from cfb.game.vbnum import int_of, single, str_
 from randsources import ScriptedRandom, below_value
 from specfiles import original_strings
 
@@ -119,7 +119,7 @@ def test_an_overtime_period_after_f4_was_pressed_later_is_computed_as_the_origin
     clock.oldtime = 12                                                  # F4 was pressed at counter 12 of the last period
     text = advance(clock, 0, 30, 5, [jitter(30, 7)])                    # played 0 is not oldtime: computed (one seconds draw)
     assert text.startswith(" 15 minutes") and (clock.mins, clock.oldtime) == (15, 0)
-    from nfl4.game.gameclock import clock_sentence                      # a clock at the very end of a quarter gives no seconds (kept)
+    from cfb.game.gameclock import clock_sentence                      # a clock at the very end of a quarter gives no seconds (kept)
     assert clock_sentence(2, 0, "second") == " 2 minutes remaining in the second quarter. "
     assert clock_sentence(0, 0, "fourth") == "  remaining in the fourth quarter. "
 

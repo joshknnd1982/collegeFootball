@@ -13,16 +13,16 @@ import random
 
 import pytest
 
-from nfl4.data.customize import Customization
-from nfl4.data.files import savedgame
-from nfl4.data.files.variant import pack_string
-from nfl4.extras import nx_texts as X
-from nfl4.extras import timeouts as TO
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.game import outcome as O
-from nfl4.game.gamestate import SideStats
-from nfl4.game.keys import GameQuit
-from nfl4.game.outcome import PlayOutcome
+from cfb.data.customize import Customization
+from cfb.data.files import savedgame
+from cfb.data.files.variant import pack_string
+from cfb.extras import nx_texts as X
+from cfb.extras import timeouts as TO
+from cfb.extras.nfl_rules import NflRules
+from cfb.game import outcome as O
+from cfb.game.gamestate import SideStats
+from cfb.game.keys import GameQuit
+from cfb.game.outcome import PlayOutcome
 from nflrig import nfl_engine_rig
 from pagrig import Draws
 from randsources import ScriptedRandom
@@ -116,11 +116,11 @@ def test_f4_at_zero_says_zero_seconds(tmp_path):
 def test_remarks_held_after_a_classic_round_trip_keep_the_loaded_lines(tmp_path):
     import os
     from filedamage import holding
-    from nfl4.game.banter_markup import Speak, Text
+    from cfb.game.banter_markup import Speak, Text
     folder = str(tmp_path / "customize")
     os.makedirs(folder)
     with open(os.path.join(folder, "remarks.txt"), "w", encoding="utf-8") as handle:
-        handle.write("# NFL Football 4 remarks, format 1.\nTO01 = mine\n")
+        handle.write("# College Football remarks, format 1.\nTO01 = mine\n")
     custom = Customization(folder, extras=True)
     custom.take_notices()
     custom.use_extras(False)
@@ -147,7 +147,7 @@ def test_remarks_held_the_first_time_say_the_originals_are_used(tmp_path):
 # ----- m5 -----
 
 def test_closing_the_window_at_the_saved_game_question_writes_the_save_back(tmp_path, monkeypatch):
-    from nfl4.extras import saved as saved_module
+    from cfb.extras import saved as saved_module
     from programrig import preset_season, program_rig
     rig = program_rig(tmp_path, [], preset=preset_season())
     record = a_save(extras=a_record().to_json(), extras_marked=True)

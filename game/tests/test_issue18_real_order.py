@@ -16,15 +16,15 @@ import random
 import pytest
 from drrig import SURNAMES
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import real_names as R
-from nfl4.extras import roster_model as RM
-from nfl4.extras.franchise import aging
-from nfl4.extras.franchise import depth as FD
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import roster_update as RU
-from nfl4.extras.franchise.league import new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras import real_names as R
+from cfb.extras import roster_model as RM
+from cfb.extras.franchise import aging
+from cfb.extras.franchise import depth as FD
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import roster_update as RU
+from cfb.extras.franchise.league import new_league
+from cfb.game.rnd import GameRandom
 
 BILLS = 5
 
@@ -114,8 +114,8 @@ def test_a_franchise_without_the_real_rosters_has_no_real_order():
 def test_the_last_item_of_your_depth_chart_says_it_and_logs_it(monkeypatch):
     from test_lineup_sr6 import Keys, Speech, franchise
     from programrig import ENTER
-    from nfl4.extras import depth_flow
-    from nfl4.game.keys import KEY_END as END
+    from cfb.extras import depth_flow
+    from cfb.game.keys import KEY_END as END
     events = []
     monkeypatch.setattr(depth_flow.debuglog, "event", lambda *a, **k: events.append((a, k)))
     record = league()
@@ -135,8 +135,8 @@ def test_the_last_item_of_your_depth_chart_says_it_and_logs_it(monkeypatch):
 def test_a_franchise_of_the_older_names_is_told_it_has_no_real_order(monkeypatch):
     from test_lineup_sr6 import Keys, Speech, franchise
     from programrig import ENTER
-    from nfl4.extras import depth_flow
-    from nfl4.game.keys import KEY_END as END
+    from cfb.extras import depth_flow
+    from cfb.game.keys import KEY_END as END
     record = new_league(GameRandom(random.Random(3)), SURNAMES, "Kim", BILLS, "20260101-000000")       # no real rosters
     game, store = franchise(record)
     game.franchise_in_use, game.franchise, game.customization = True, (lambda: store), None

@@ -11,14 +11,14 @@ import time
 
 import pytest
 
-import nfl4.audio.engine as engine_module
+import cfb.audio.engine as engine_module
 from filedamage import holding, read_only
 from gamerig import Rig
-from nfl4.audio.engine import DEVICE_LOST_AFTER, DEVICE_LOST_NOTICE, NO_SOUND_NOTICE, Audio
-from nfl4.audio.ids import SOUND_IDS
-from nfl4.audio.library import SOUND_FILE_NOTICE, SoundLibrary, shipped_sounds_dir
-from nfl4.audio.output import SLOT_ONESHOT, OutputError, TimedOutput
-from nfl4.data.settings import AudioSettings
+from cfb.audio.engine import DEVICE_LOST_AFTER, DEVICE_LOST_NOTICE, NO_SOUND_NOTICE, Audio
+from cfb.audio.ids import SOUND_IDS
+from cfb.audio.library import SOUND_FILE_NOTICE, SoundLibrary, shipped_sounds_dir
+from cfb.audio.output import SLOT_ONESHOT, OutputError, TimedOutput
+from cfb.data.settings import AudioSettings
 from pagrig import make_rig, play
 from test_pag_games import lively_policy
 from wavmaker import sine, wav_bytes, write

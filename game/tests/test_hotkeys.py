@@ -9,17 +9,17 @@ wait ends with F1 ("112").
 import pytest
 
 from gamerig import Rig
-from nfl4.audio.output import SLOT_CROWD1, SLOT_CROWD2, SLOT_HIKE
-from nfl4.data.settings import Settings
-from nfl4.game import extra_texts as words
-from nfl4.game import help_texts as H
-from nfl4.game import prompt_texts as T
-from nfl4.game.keys import KeyInput
-from nfl4.game.options import Options
-from nfl4.game.rules import ClassicRules
-from nfl4.speech.roles import (ANNOUNCER, F11_NAMES, OPPONENT_PUNTER, OPPONENT_QUARTERBACK, OWN_PUNTER,
+from cfb.audio.output import SLOT_CROWD1, SLOT_CROWD2, SLOT_HIKE
+from cfb.data.settings import Settings
+from cfb.game import extra_texts as words
+from cfb.game import help_texts as H
+from cfb.game import prompt_texts as T
+from cfb.game.keys import KeyInput
+from cfb.game.options import Options
+from cfb.game.rules import ClassicRules
+from cfb.speech.roles import (ANNOUNCER, F11_NAMES, OPPONENT_PUNTER, OPPONENT_QUARTERBACK, OWN_PUNTER,
                                OWN_QUARTERBACK)
-from nfl4.speech.voices import VoiceInfo
+from cfb.speech.voices import VoiceInfo
 
 F1, F5, F6, F7, F8, F11, F12, CTRL = 112, 116, 117, 118, 119, 122, 123, 17
 ENTER, ESC, UP, DOWN, HOME, A_KEY = 13, 27, 38, 40, 36, 65
@@ -378,7 +378,7 @@ def test_f12_asks_each_speaker_in_the_original_order_and_saves():
     assert [e for e in rig.sapi.events if e[0] == "role_voice"] == [
         ("role_voice", "announcer=id2"), ("role_voice", "opponent_quarterback=id1"), ("role_voice", "opponent_punter=")]
     samples = [(text, role) for text, role, _ in rig.said if "This is how this voice will speak" in text]
-    sample = " This is how this voice will speak in N. F. L. football."
+    sample = " This is how this voice will speak in college football."
     assert samples == [("Voice set to Gamma." + sample, ANNOUNCER), ("Voice set to Beta." + sample, OPPONENT_QUARTERBACK),
                        ("Voice set to Alpha." + sample, OPPONENT_PUNTER)]
     titles = [text.split(".")[0] for text, _, _ in rig.said if text.startswith("Choose the voice for")]

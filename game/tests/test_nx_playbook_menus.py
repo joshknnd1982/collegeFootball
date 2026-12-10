@@ -7,14 +7,14 @@ expected text and number is worked out from the data and the tuning next to it (
 """
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import playbook_data as D
-from nfl4.extras import playbooks as PB
-from nfl4.extras import tuning as T
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.qb_runs import to_goal
-from nfl4.game import menus
-from nfl4.game import phrases as P
+from cfb.extras import nx_texts as X
+from cfb.extras import playbook_data as D
+from cfb.extras import playbooks as PB
+from cfb.extras import tuning as T
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.qb_runs import to_goal
+from cfb.game import menus
+from cfb.game import phrases as P
 from nflrig import nfl_engine_rig
 from pagrig import Draws, run_steps
 from randsources import ScriptedRandom
@@ -115,7 +115,7 @@ def test_classic_keeps_the_originals_menus_in_both_rules_and_a_style_with_every_
 
 
 def test_a_call_whose_plays_are_all_off_is_the_originals_call(tmp_path):
-    from nfl4.extras.plays import catalog as C
+    from cfb.extras.plays import catalog as C
     rig = defense_rig(tmp_path, answers=["2", ENTER])
     off = frozenset(c.id for c in C.DEFENSE if c.family == 2)          # every call of Short Run off in plays.txt (SX.10d)
     rig.game.playbook_table = PB.Table(TABLE.names, off, TABLE.styles, TABLE.teams)

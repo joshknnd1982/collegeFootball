@@ -1,4 +1,4 @@
-# NFL Football 4 nflsurnames, format 1.
+# College Football nflsurnames, format 1.
 # These are the surnames of real NFL players.
 # With the N. F. L. rules every made-up player of the game takes one of these last names, with a first name of the game's own list: the players of a
 # Franchise's later draft classes, the undrafted, the stand-ins of injured men and the practice squads' new men. No made-up player has the full name of

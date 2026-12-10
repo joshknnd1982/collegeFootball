@@ -5,10 +5,10 @@ is its expected yards per call: runs and quarterback runs (1 - 1/fumble) x mean 
 sack% x (-6.5) + (1 - sack%) x complete% x (that of a run). It ignores downs and field position on purpose: it says whether a play
 tilts the original's row up or down, not how a game goes (the simulation says that).
 """
-from nfl4.extras import playbook_data as D
-from nfl4.extras import playbooks as PB
-from nfl4.extras.qb_runs import make_entry
-from nfl4.game.playtables import FUMBLE_ODDS, PASSES, RUNS
+from cfb.extras import playbook_data as D
+from cfb.extras import playbooks as PB
+from cfb.extras.qb_runs import make_entry
+from cfb.game.playtables import FUMBLE_ODDS, PASSES, RUNS
 
 TURNOVER = 30.0           # a lost fumble is worth about this many yards
 SACK_YARDS = -6.5         # Int(Rnd * 12) - 12: -12 to -1

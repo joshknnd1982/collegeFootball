@@ -7,14 +7,14 @@ test_season_playoffs.py, the golden transcript); a league saved in the play-offs
 """
 from frrig import COACH_AND_TEAM, WANT_FRANCHISE, enter_until, franchise_rig, run_until, spoken
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise.league import LeagueRecord
-from nfl4.game.playoffs import (REAL_BYES, REAL_WILD_CARD_GAMES, TeamRef, end_of_regular_season, real_championship_pairings,
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise.league import LeagueRecord
+from cfb.game.playoffs import (REAL_BYES, REAL_WILD_CARD_GAMES, TeamRef, end_of_regular_season, real_championship_pairings,
                                 real_division_pairings, real_end_of_regular_season)
-from nfl4.game.schedule import Calendar
-from nfl4.game.season import SeasonState
-from nfl4.game.standings import Records
+from cfb.game.schedule import Calendar
+from cfb.game.season import SeasonState
+from cfb.game.standings import Records
 
 
 def records_from(wins_of) -> Records:

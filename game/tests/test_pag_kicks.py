@@ -5,9 +5,9 @@ back), 0x44f6f0 (the extra point choice), 0x44fd30 (extra point), 0x450499 (the 
 """
 import pytest
 
-from nfl4.audio.output import SLOT_NOISE
-from nfl4.game import outcome as O
-from nfl4.speech.roles import ANNOUNCER, OPPONENT_PUNTER, OWN_PUNTER
+from cfb.audio.output import SLOT_NOISE
+from cfb.game import outcome as O
+from cfb.speech.roles import ANNOUNCER, OPPONENT_PUNTER, OWN_PUNTER
 from pagrig import Draws, engine_rig, run_steps, sounds_played, texts
 
 ENTER, UP, DOWN, F1, F3 = 13, 38, 40, 112, 114

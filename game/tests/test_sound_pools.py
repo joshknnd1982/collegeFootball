@@ -8,10 +8,10 @@ import os
 import pytest
 
 from gamerig import Rig
-from nfl4.audio.library import SoundLibrary
-from nfl4.audio.output import SLOT_AMBIENT, SLOT_ONESHOT
-from nfl4.audio.pools import POOLS, next_free_number, scan_added
-from nfl4.audio.soundsconfig import DEFAULT_TEXT, FILE_NAME
+from cfb.audio.library import SoundLibrary
+from cfb.audio.output import SLOT_AMBIENT, SLOT_ONESHOT
+from cfb.audio.pools import POOLS, next_free_number, scan_added
+from cfb.audio.soundsconfig import DEFAULT_TEXT, FILE_NAME
 from test_game_sounds import ScriptedRnd, plays, rnd_for
 from wavmaker import write
 

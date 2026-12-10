@@ -9,18 +9,18 @@ import random
 import pytest
 from drrig import SURNAMES, legacy_data
 
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import first_names as FN
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import injury_flow as F
-from nfl4.extras.franchise import todo
-from nfl4.extras.franchise import trades as TR
-from nfl4.extras.franchise.league import OFFSEASON, LeagueError, LeagueRecord, new_league
-from nfl4.extras.franchise.strength import LeaguePlace
-from nfl4.game.rnd import GameRandom
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import history
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import first_names as FN
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import injury_flow as F
+from cfb.extras.franchise import todo
+from cfb.extras.franchise import trades as TR
+from cfb.extras.franchise.league import OFFSEASON, LeagueError, LeagueRecord, new_league
+from cfb.extras.franchise.strength import LeaguePlace
+from cfb.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import history
 
 F_WORDS = history.Words(lambda team: "Team%d" % team)
 

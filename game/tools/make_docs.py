@@ -3,7 +3,7 @@ README (game/README_keys.md, and the block between the markers `<!-- keys:start 
 both from game/key_list.py) and the plays guide (game/PLAYS_GUIDE.md, from the description rows). Tests (tests/test_sx10b2_keys.py,
 tests/test_p11_readme.py) fail when a file differs from what this script would write. Run from anywhere:
 
-    py -3.14 -I C:/Users/joshk/OneDrive/dev/games/kitchensinc/nfl4/game/tools/make_docs.py
+    py -3.14 -I C:/Users/joshk/OneDrive/dev/games/collegefootball/game/tools/make_docs.py
 """
 import sys
 from pathlib import Path
@@ -11,8 +11,8 @@ from pathlib import Path
 CODE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(CODE / "src"))
 
-from nfl4.extras.plays.guide import guide_text      # noqa: E402
-from nfl4.game.key_list import readme_text, splice_readme      # noqa: E402
+from cfb.extras.plays.guide import guide_text      # noqa: E402
+from cfb.game.key_list import readme_text, splice_readme      # noqa: E402
 
 
 def main() -> int:

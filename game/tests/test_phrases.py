@@ -5,11 +5,11 @@ coming back as the lifted routines do (the snap phrase 0x441271, the hand-off Go
 """
 import pytest
 
-from nfl4.game import phrases as P
-from nfl4.game.menus import defense_menu, offense_menu
-from nfl4.game.phrases import GroupedPhrases, PhraseHistory
-from nfl4.game.rnd import GameRandom
-from nfl4.game.setup import RUN_DIRECTIONS, SNAP_WORDS
+from cfb.game import phrases as P
+from cfb.game.menus import defense_menu, offense_menu
+from cfb.game.phrases import GroupedPhrases, PhraseHistory
+from cfb.game.rnd import GameRandom
+from cfb.game.setup import RUN_DIRECTIONS, SNAP_WORDS
 from randsources import ScriptedRandom, StuckRandom, below_value, value_for
 from specfiles import original_strings
 

@@ -9,11 +9,11 @@ position and down sentences, the computer's clock), the second the next play men
 """
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import review as RV
-from nfl4.game import outcome as O
-from nfl4.game import phrases as P
-from nfl4.speech.roles import ANNOUNCER
+from cfb.extras import nx_texts as X
+from cfb.extras import review as RV
+from cfb.game import outcome as O
+from cfb.game import phrases as P
+from cfb.speech.roles import ANNOUNCER
 from pagrig import Draws, run_steps, sounds_played
 from test_nx_review_plays import COMPLETE, ENTER, FUMBLE, INCOMPLETE, RUN, TD, feed, rule, scene, texts, used_up
 

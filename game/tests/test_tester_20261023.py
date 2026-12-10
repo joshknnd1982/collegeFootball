@@ -18,15 +18,15 @@ import pytest
 from nflrig import RecordingRules, sim_game
 from test_sy2_stadium import Recorder, facts, stadium_with
 
-from nfl4.audio.output import CROWD_SLOT, EXTRA_SLOT
-from nfl4.extras import nx_texts as X
-from nfl4.extras import stadium as ST
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.playbook_flow import BLITZ_FAMILY, blitz_family_sends_five
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import model_data as MD
-from nfl4.game import outcome as O
-from nfl4.game.rules import CLASSIC
+from cfb.audio.output import CROWD_SLOT, EXTRA_SLOT
+from cfb.extras import nx_texts as X
+from cfb.extras import stadium as ST
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.playbook_flow import BLITZ_FAMILY, blitz_family_sends_five
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import model_data as MD
+from cfb.game import outcome as O
+from cfb.game.rules import CLASSIC
 
 
 # ----- 1: the referee's result -----
@@ -34,7 +34,7 @@ from nfl4.game.rules import CLASSIC
 def test_the_referee_says_the_result_after_every_choice_in_whole_games(tmp_path):
     said = []
     rules = RecordingRules(penalties_on=True, broadcast_on=True, stadium_on=True)
-    from nfl4.game import flow
+    from cfb.game import flow
     real = flow.Game.say_referee
     flow.Game.say_referee = lambda self, text: said.append(text) or real(self, text)
     try:

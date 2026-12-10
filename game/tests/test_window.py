@@ -14,9 +14,9 @@ import pytest
 win32api = pytest.importorskip("win32api")
 win32con = pytest.importorskip("win32con")
 
-from nfl4.game.keys import KeyInput  # noqa: E402
-from nfl4.game.texts import CAPTION  # noqa: E402
-from nfl4.ui.window import GameWindow  # noqa: E402
+from cfb.game.keys import KeyInput  # noqa: E402
+from cfb.game.texts import CAPTION  # noqa: E402
+from cfb.ui.window import GameWindow  # noqa: E402
 
 KEYS = [27, 13, 9, 32, 38, 40, 37, 39, 49, 65, 112, 113, 114, 115, 121, 16, 17, 186, 96, 8, 46]
 
@@ -150,7 +150,7 @@ def run_window(window, send, settle=0.3):
 def test_the_title_is_the_owners_title_format():
     window = GameWindow(lambda code: None, lambda: None)
     try:
-        assert window.title == CAPTION == "NFL Football 4 by Josh Kennedy, inspired by Jim Kitchen"    # rule 0.5.1
+        assert window.title == CAPTION == "College Football by Josh Kennedy, inspired by Jim Kitchen"    # rule 0.5.1
     finally:
         window.destroy()
 

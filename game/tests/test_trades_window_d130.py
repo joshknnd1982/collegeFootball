@@ -9,12 +9,12 @@ import random
 
 from drrig import SURNAMES
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import trade_flow
-from nfl4.extras.franchise import trades as TR
-from nfl4.extras.franchise.league import OFFSEASON, SEASON, new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import trade_flow
+from cfb.extras.franchise import trades as TR
+from cfb.extras.franchise.league import OFFSEASON, SEASON, new_league
+from cfb.game.rnd import GameRandom
 
 TEAM, OTHER = 5, 9
 

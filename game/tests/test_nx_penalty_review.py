@@ -1,15 +1,15 @@
 """The independent review of PX SX.3 (nfl4 only, rule 0.13; D-050 item 10, work/review_sx3_findings.md): one test per
 finding that was fixed. This is inspired by Jim Kitchen.
 """
-from nfl4.extras import fouls_2026 as F
-from nfl4.extras import nx_texts as X
-from nfl4.extras import penalties as PEN
-from nfl4.extras import penalty_list as PL
-from nfl4.extras import rules_2026 as R
-from nfl4.extras.penalties import Down, PlayFacts
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.game import outcome as O
-from nfl4.game.rules import TRY_AGAIN
+from cfb.extras import fouls_2026 as F
+from cfb.extras import nx_texts as X
+from cfb.extras import penalties as PEN
+from cfb.extras import penalty_list as PL
+from cfb.extras import rules_2026 as R
+from cfb.extras.penalties import Down, PlayFacts
+from cfb.extras.nfl_rules import NflRules
+from cfb.game import outcome as O
+from cfb.game.rules import TRY_AGAIN
 from pagrig import Draws
 from test_nx_penalties import ENTER, check, game, play_ended, rows, script, snap, texts, value_of
 

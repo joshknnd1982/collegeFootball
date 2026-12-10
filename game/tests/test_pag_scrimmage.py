@@ -6,8 +6,8 @@ fails), and checks every spoken text, its speaker, the sounds, the pauses and th
 """
 import pytest
 
-from nfl4.game import outcome as O
-from nfl4.speech.roles import ANNOUNCER, OWN_QUARTERBACK
+from cfb.game import outcome as O
+from cfb.speech.roles import ANNOUNCER, OWN_QUARTERBACK
 from pagrig import Draws, engine_rig, run_steps, sounds_played, texts
 
 START = dict(wisoff=1, defense=2, half=2, yard_line=30, down=1, to_go=10)
@@ -110,7 +110,7 @@ RUN_TEXTS = {
 
 @pytest.mark.parametrize("pair", sorted(RUN_TEXTS))
 def test_each_of_the_twelve_runs_speaks_its_sentences_with_the_lowest_yards(tmp_path, pair):
-    from nfl4.game.playtables import RUNS
+    from cfb.game.playtables import RUNS
     entry = RUNS[pair]
     rig = snap(tmp_path, *pair)
     d = quiet_snap_count(Draws())

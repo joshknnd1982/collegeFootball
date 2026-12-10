@@ -7,8 +7,8 @@ are listed here and must NOT be in the exe (B-T40: no name of the module is assi
 import ast
 import collections
 
-from nfl4.game import program_texts as P
-from nfl4.game import texts
+from cfb.game import program_texts as P
+from cfb.game import texts
 from test_prompt_texts import module_texts
 from specfiles import original_strings, strings_table
 

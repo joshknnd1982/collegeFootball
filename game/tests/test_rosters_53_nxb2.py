@@ -9,11 +9,11 @@ import os
 
 import pytest
 
-from nfl4.data import customlists as cl
-from nfl4.data import customize as C
-from nfl4.extras import quarterbacks as Q
-from nfl4.extras import real_names as R
-from nfl4.extras.franchise import data as D
+from cfb.data import customlists as cl
+from cfb.data import customize as C
+from cfb.extras import quarterbacks as Q
+from cfb.extras import real_names as R
+from cfb.extras.franchise import data as D
 
 
 @pytest.fixture(autouse=True)
@@ -54,7 +54,7 @@ def test_the_practice_squad_and_the_line_never_take_a_place_in_a_game():
 
 def test_a_practice_squad_line_is_read_and_a_squad_returner_is_refused():
     problems = {kind: cl.Problems(R.FILE_NAMES[kind]) for kind in R.FILE_NAMES}
-    text = "# NFL Football 4 rosters, format 1.\nT01P01 = QB 9 Joe Burrow\nT01P02 = OL 75 Orlando Brown Jr.\nT01P03 = PS WR 14 Jordan Moore\nT01P04 = PS RET 1 Nobody\n"
+    text = "# College Football rosters, format 1.\nT01P01 = QB 9 Joe Burrow\nT01P02 = OL 75 Orlando Brown Jr.\nT01P03 = PS WR 14 Jordan Moore\nT01P04 = PS RET 1 Nobody\n"
     entries = R.parse_entries(text, R.ROSTERS).entries
     real = R.build([], entries, [], None, problems)
     assert [(p.pos, p.name, p.squad) for p in real.rosters[0]] == [("QB", "Joe Burrow", False), ("OL", "Orlando Brown Jr.", False),
@@ -65,7 +65,7 @@ def test_a_practice_squad_line_is_read_and_a_squad_returner_is_refused():
 
 def test_an_older_file_without_the_new_lines_is_read_as_it_always_was():
     problems = {kind: cl.Problems(R.FILE_NAMES[kind]) for kind in R.FILE_NAMES}
-    text = "# NFL Football 4 rosters, format 1.\nT02P01 = QB 1 A Quarterback\nT02P02 = RB 2 A Back\n"
+    text = "# College Football rosters, format 1.\nT02P01 = QB 1 A Quarterback\nT02P02 = RB 2 A Back\n"
     real = R.build([], R.parse_entries(text, R.ROSTERS).entries, [], None, problems)
     assert real.squad(2) == [] and [p.name for p in real.active(2)] == ["A Quarterback", "A Back"] and problems[R.ROSTERS].count == 0
 
@@ -76,7 +76,7 @@ def write(folder, text):
 
 
 def test_an_older_shipped_copy_is_refreshed_once_and_kept_aside(tmp_path, monkeypatch):
-    old = "# NFL Football 4 rosters, format 1.\nVERSION = season 2026, as of 2026-10-22\nT01P01 = QB 9 Joe Burrow\n"
+    old = "# College Football rosters, format 1.\nVERSION = season 2026, as of 2026-10-22\nT01P01 = QB 9 Joe Burrow\n"
     monkeypatch.setattr(C, "OLD_SHIPPED_ROSTERS", {hashlib.sha256(old.encode("utf-8")).hexdigest()})
     write(tmp_path, old)
     assert C.refresh_old_rosters(str(tmp_path)) == "refreshed"
@@ -87,7 +87,7 @@ def test_an_older_shipped_copy_is_refreshed_once_and_kept_aside(tmp_path, monkey
 
 
 def test_a_file_the_player_changed_stays_his(tmp_path, monkeypatch):
-    old = "# NFL Football 4 rosters, format 1.\nVERSION = season 2026, as of 2026-10-22\nT01P01 = QB 9 Joe Burrow\n"
+    old = "# College Football rosters, format 1.\nVERSION = season 2026, as of 2026-10-22\nT01P01 = QB 9 Joe Burrow\n"
     monkeypatch.setattr(C, "OLD_SHIPPED_ROSTERS", {hashlib.sha256(old.encode("utf-8")).hexdigest()})
     write(tmp_path, old + "T01P02 = QB 16 My Own Backup\n")
     assert C.refresh_old_rosters(str(tmp_path)) == ""
@@ -110,9 +110,9 @@ def test_the_franchise_places_still_count_34():
 def test_a_new_franchise_has_the_real_practice_squads_and_made_up_players_only_fill_what_is_left():
     import random
     from drrig import SURNAMES
-    from nfl4.extras.franchise import practice as P
-    from nfl4.extras.franchise.league import new_league
-    from nfl4.game.rnd import GameRandom
+    from cfb.extras.franchise import practice as P
+    from cfb.extras.franchise.league import new_league
+    from cfb.game.rnd import GameRandom
     real = R.defaults()
     league = new_league(GameRandom(random.Random(3)), SURNAMES, "Kim", 1, "20260101-000000", real=real)
     assert P.real_squads(league, real) == 0                                       # SR.4 (NX-L4): the new league has its real squads already

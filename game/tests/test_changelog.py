@@ -9,7 +9,7 @@ import re
 import pytest
 from pathlib import Path
 
-from nfl4 import VERSION
+from cfb import VERSION
 
 GAME = Path(__file__).resolve().parent.parent.parent
 TEXT = (GAME / "CHANGELOG.md").read_text(encoding="utf-8")
@@ -172,9 +172,9 @@ def test_a_release_without_its_section_or_its_changelog_file_is_caught_and_mende
 
 def test_the_release_notes_always_give_the_direct_installer_link(tmp_path):
     repo = "joshknnd1982/nfl-football-4-audio-game"
-    installer = tmp_path / ("nfl4-setup-%s.exe" % NFL_VERSION)
+    installer = tmp_path / ("cfb-setup-%s.exe" % NFL_VERSION)
     installer.write_bytes(b"abc")
-    url = "https://github.com/%s/releases/download/v%s/nfl4-setup-%s.exe" % (repo, NFL_VERSION, NFL_VERSION)
+    url = "https://github.com/%s/releases/download/v%s/cfb-setup-%s.exe" % (repo, NFL_VERSION, NFL_VERSION)
     assert notes_tool.installer_url(repo, NFL_VERSION, installer.name) == url
     block = notes_tool.section(NFL_TEXT, NFL_VERSION)
     old_template = tmp_path / "old.md"                      # a template written before the rule: no {installer_url}
@@ -206,6 +206,6 @@ def test_the_release_notes_always_give_the_direct_installer_link(tmp_path):
 
 def test_the_installer_has_a_start_menu_entry_that_opens_the_changelog():
     script = (GAME / "release" / "installer.iss").read_text(encoding="utf-8")
-    assert r'Name: "{group}\NFL Football 4 changelog, what is new"; Filename: "{win}\notepad.exe"; Parameters: """{app}\CHANGELOG.md"""' in script
+    assert r'Name: "{group}\College Football changelog, what is new"; Filename: "{win}\notepad.exe"; Parameters: """{app}\CHANGELOG.md"""' in script
     check = (GAME / "game" / "tools" / "verify_installer.py").read_text(encoding="utf-8")
-    assert "NFL Football 4 changelog, what is new.lnk" in check
+    assert "College Football changelog, what is new.lnk" in check

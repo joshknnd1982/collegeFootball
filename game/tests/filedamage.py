@@ -43,7 +43,7 @@ def apply(kind: str, path, seed: int = 1) -> None:
         data = b"\x00" * 300
     elif kind == "another_list_header":
         lines = text.splitlines()
-        lines[0] = "# NFL Football 4 something else, format 1."
+        lines[0] = "# College Football something else, format 1."
         data = "\r\n".join(lines).encode("utf-8")
     else:
         raise ValueError(kind)

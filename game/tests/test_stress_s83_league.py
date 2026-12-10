@@ -18,9 +18,9 @@ from test_stress_s83_files import (DAMAGES, PROGRAMMING_ERRORS, sound_on_the_dum
                                    window_stays_in_the_background)
 from test_app_startup import launch_log
 
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import first_names as FN
-from nfl4.game import texts
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import first_names as FN
+from cfb.game import texts
 
 pytestmark = pytest.mark.window
 
@@ -94,7 +94,7 @@ def test_a_damaged_franchise_file_and_the_program_still_starts_speaks_and_closes
     assert code == 0
     assert texts.TITLE_SPOKEN in made.sapi.spoken()[:3]
     log = launch_log(folder)
-    assert "NFL Football 4 closed" in log
+    assert "College Football closed" in log
     assert not [line for line in log.splitlines() if "Traceback" in line and PROGRAMMING_ERRORS.search(line)], "a programming error was logged"
     if kind in ("intact", "format_11", "format_12"):
         assert any("franchise" in t.lower() for t in made.sapi.spoken()), made.sapi.spoken()[:8]   # the start-up menu read it and names it

@@ -11,13 +11,13 @@ from pathlib import Path
 
 import pytest
 
-from nfl4.data import debuglog
-from nfl4.extras import nx_texts as X
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.plays import model as M
-from nfl4.game import phrases as P
-from nfl4.game.pag import PlayWithdrawn
-from nfl4.game.rules import CLASSIC, KICKOFF_2026, NORMAL_KICKOFF, ONSIDE_KICKOFF
+from cfb.data import debuglog
+from cfb.extras import nx_texts as X
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.plays import model as M
+from cfb.game import phrases as P
+from cfb.game.pag import PlayWithdrawn
+from cfb.game.rules import CLASSIC, KICKOFF_2026, NORMAL_KICKOFF, ONSIDE_KICKOFF
 from pagrig import Draws
 from test_nx_tkey import ENTER, T_KEY, called, check, press_t_at, scene, script, texts
 

@@ -8,17 +8,17 @@ import random
 import pytest
 from drrig import SURNAMES, full_league, legacy_data
 
-from nfl4.extras import nfl_surnames
-from nfl4.extras import real_names as R
-from nfl4.extras import roster_model as RM
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import market as M
-from nfl4.extras.franchise import resign
-from nfl4.extras.franchise.league import OFFSEASON, LeagueError, LeagueRecord, NewerFormat, new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nfl_surnames
+from cfb.extras import real_names as R
+from cfb.extras import roster_model as RM
+from cfb.extras import tuning as T
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import market as M
+from cfb.extras.franchise import resign
+from cfb.extras.franchise.league import OFFSEASON, LeagueError, LeagueRecord, NewerFormat, new_league
+from cfb.game.rnd import GameRandom
 
 TEAM = 5
 

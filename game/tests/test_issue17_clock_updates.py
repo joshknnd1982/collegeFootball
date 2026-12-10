@@ -11,15 +11,15 @@ from pathlib import Path
 import pytest
 from test_issue23_t_kept import scene
 
-from nfl4.data import debuglog, settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras import clock as C
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game.gamestate import GameState
-from nfl4.game.key_list import ROWS
-from nfl4.game.rnd import GameRandom
+from cfb.data import debuglog, settingsfile
+from cfb.data.settings import Settings
+from cfb.extras import clock as C
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.state import ExtrasRecord
+from cfb.game.gamestate import GameState
+from cfb.game.key_list import ROWS
+from cfb.game.rnd import GameRandom
 from randsources import ScriptedRandom, below_value
 
 RUNNING, STOPPED, READY, HELD = X.text("NXC-01"), X.text("NXC-02"), X.text("NXC-44"), X.text("NXC-45")

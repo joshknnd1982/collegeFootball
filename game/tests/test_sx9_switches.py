@@ -16,13 +16,13 @@ import itertools
 import pytest
 
 from frrig import COACH_AND_TEAM, ENTER, WANT_CLASSIC, WANT_FRANCHISE, enter_until, franchise_rig, run_until, spoken
-from nfl4.data.settings import GameSettings, Settings
-from nfl4.extras import nx_texts as X
-from nfl4.extras import rules_menu
-from nfl4.extras.nfl_rules import NflRules, is_nfl, rules_from_settings
-from nfl4.extras.playbook_flow import PlaybookFlow
-from nfl4.extras.classic_radio import ClassicRadioRules
-from nfl4.game.rules import CLASSIC
+from cfb.data.settings import GameSettings, Settings
+from cfb.extras import nx_texts as X
+from cfb.extras import rules_menu
+from cfb.extras.nfl_rules import NflRules, is_nfl, rules_from_settings
+from cfb.extras.playbook_flow import PlaybookFlow
+from cfb.extras.classic_radio import ClassicRadioRules
+from cfb.game.rules import CLASSIC
 from nflrig import RecordingRules, SimEngine, sim_game
 
 SWITCHES = ("timeouts", "penalties", "onside", "qb", "challenges", "playbooks")
@@ -185,7 +185,7 @@ def test_a_new_players_settings_say_the_nfl_rules_with_every_switch_on_and_class
 
 
 def test_a_settings_file_without_the_rules_line_gets_the_nfl_rules_and_one_that_says_classic_keeps_it():
-    from nfl4.data import settingsfile
+    from cfb.data import settingsfile
     loaded, _ = settingsfile.parse("comments = on\n")
     assert loaded.game.rules == "nfl"
     loaded, _ = settingsfile.parse("rules = classic\n")

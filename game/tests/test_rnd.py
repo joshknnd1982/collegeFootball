@@ -7,7 +7,7 @@ import random
 
 import pytest
 
-from nfl4.game.rnd import REDRAW_LIMIT, GameRandom
+from cfb.game.rnd import REDRAW_LIMIT, GameRandom
 from randsources import ScriptedRandom, StuckRandom, below_value, draws, value_for
 
 
@@ -68,7 +68,7 @@ def test_redraw_takes_the_first_acceptable_value_in_the_order_drawn():
 def test_redraw_is_bounded_then_takes_the_scanned_candidate_and_logs_once(caplog):
     stuck = StuckRandom(0.0)
     rnd = GameRandom(stuck)
-    with caplog.at_level(logging.WARNING, logger="nfl4.game"):
+    with caplog.at_level(logging.WARNING, logger="cfb.game"):
         result = rnd.redraw(lambda: rnd(16), lambda week: week == 7, lambda: 7, "test loop")
     assert result == 7
     assert stuck.drawn == REDRAW_LIMIT == 10_000

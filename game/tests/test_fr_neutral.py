@@ -18,12 +18,12 @@ from pagrig import named_roster, sounds_played, texts
 from test_season_games import Season
 from test_fr_strength import EVEN, league_store, two_levels
 
-from nfl4.extras.franchise.mode import FranchiseHooks
-from nfl4.extras.franchise import ratings as R
-from nfl4.extras.playbooks import PlaybookModifiers
-from nfl4.extras.qb_runs import make_entry
-from nfl4.game.playtables import FIELD_GOAL_ODDS, FUMBLE_ODDS, PASSES, PUNT_ODDS, PUNT_SHORTEST, RUNS, QBRunEntry
-from nfl4.game.setup import Roster
+from cfb.extras.franchise.mode import FranchiseHooks
+from cfb.extras.franchise import ratings as R
+from cfb.extras.playbooks import PlaybookModifiers
+from cfb.extras.qb_runs import make_entry
+from cfb.game.playtables import FIELD_GOAL_ODDS, FUMBLE_ODDS, PASSES, PUNT_ODDS, PUNT_SHORTEST, RUNS, QBRunEntry
+from cfb.game.setup import Roster
 
 
 # ----- N1 -----

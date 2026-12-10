@@ -8,12 +8,12 @@ import pytest
 from drrig import at_stage, draft_league, offseason_rig, saved_league
 from frrig import DOWN, ENTER, ESC, F9, spoken
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import resign
-from nfl4.extras.franchise.league import LeagueRecord
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import resign
+from cfb.extras.franchise.league import LeagueRecord
 
 TEAM = 5
 PLACES = (33, 0, 7)                         # the quarterback, a running back, a receiver
@@ -127,7 +127,7 @@ def test_the_five_answers_are_sign_offer_less_the_franchise_tag_with_its_price_t
     assert " 1. sign him " in text and " 2. offer less " in text
     tag = resign.tag_salary(start_of(league), first)
     assert " 3. %s " % X.text("NXW-A04", contract=words.contract_of(tag, 1)) in text
-    from nfl4.extras.franchise import tags
+    from cfb.extras.franchise import tags
     begun = start_of(league)
     resign.begin(begun, False)                                                               # (the history of salaries the stage keeps first)
     assert " 4. %s " % X.text("NXU-A10", contract=words.contract_of(tags.nonexclusive_salary(begun, first), 1)) in text
@@ -309,7 +309,7 @@ def test_when_nobody_fits_the_stage_says_so_and_offers_only_letting_him_go(tmp_p
     words = rig.fstore.words
     assert X.text("NXW-05", room=words.amount(resign.room(start, TEAM))) in text
     at = text.index(X.text("NXW-05", room=words.amount(resign.room(start, TEAM))))
-    from nfl4.extras.franchise import people
+    from cfb.extras.franchise import people
     assert text[at + 1] == X.text("NXU-P01", trait=X.text(people.TRAIT_TEXT[people.personality(first.id)]))     # SX.8n: his personality after the room
     assert text[at + 2] == " 1. let him go "                                                 # the only answer there is
     assert rig.fstore.league.players[first.id].status == "free"
@@ -461,7 +461,7 @@ def test_every_save_of_the_stage_passes_the_whole_file_check_at_its_stage(tmp_pa
 # ----- F9 in the middle of the stage -----
 
 def test_the_roster_in_f9_says_contract_ended_for_a_player_still_to_be_asked_and_the_cap_does_not_count_him(tmp_path):
-    from nfl4.extras.franchise import history
+    from cfb.extras.franchise import history
     league = contract_league()
     rig = run(tmp_path, league, until=lambda r: any(" 1. sign him " in t for t in spoken(r)))
     store = rig.fstore

@@ -12,11 +12,11 @@ from programrig import DOWN, ENTER, ESC, UP, said
 from test_functions import rig_for
 from test_lineup_sr6 import Keys, Speech, franchise, letter, real_league
 
-from nfl4.extras import depth_chart as DC
-from nfl4.extras import nx_texts as X
-from nfl4.extras import real_names as R
-from nfl4.extras.franchise import roster_flow
-from nfl4.game.keys import KEY_END as END
+from cfb.extras import depth_chart as DC
+from cfb.extras import nx_texts as X
+from cfb.extras import real_names as R
+from cfb.extras.franchise import roster_flow
+from cfb.game.keys import KEY_END as END
 
 FRANCHISE = [DOWN] * 4 + [ENTER]                 # F9's fifth item with the N. F. L. rules (Speech, Sounds, Customize, Rules, Franchise, About)
 DEPTH_OUTSIDE = [END, UP, ENTER]                 # the Franchise menu's item before Quarterbacks (Q-088, D-239) when no franchise is played
@@ -36,7 +36,7 @@ def fresh_defaults():
 
 def menus_seen(monkeypatch):
     """(title, labels) of every SpokenMenu that opens."""
-    from nfl4.game import spoken_menu
+    from cfb.game import spoken_menu
     seen = []
     real = spoken_menu.SpokenMenu.__init__
 
@@ -155,7 +155,7 @@ def test_his_place_is_refused_during_a_game():
 
 def test_the_help_and_the_documents_name_f9_franchise_not_f9_rules():
     from pathlib import Path
-    from nfl4.game import key_list
+    from cfb.game import key_list
     assert "F9, Franchise" in X.text("NXH-79") and "Rules" not in X.text("NXH-79")
     assert "your depth chart" in X.text("NXH-34") and "your depth chart" in X.text("NXH-82")
     rows = [row for row in key_list.ROWS if row.id in ("lineup", "describe_position", "depth_move")]

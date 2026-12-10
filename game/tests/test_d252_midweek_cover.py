@@ -14,13 +14,13 @@ league needs no placeholder.
 import pytest
 
 from drrig import SURNAMES, full_league
-from nfl4.data import debuglog
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import mode as M
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import trades, weekly
-from nfl4.extras.franchise.league import SEASON
+from cfb.data import debuglog
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import mode as M
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import trades, weekly
+from cfb.extras.franchise.league import SEASON
 
 WEEK = 7
 MINE = 21
@@ -157,7 +157,7 @@ def test_the_weeks_menu_the_deadline_and_the_kickoff_call_the_mend(monkeypatch):
     monkeypatch.setattr(M, "mend_week", lambda p, why: whys.append(why) or [])
     monkeypatch.setattr(weekly, "before_menu", lambda p: whys.append("(the week's news)"))
     monkeypatch.setattr(weekly, "before_game", lambda p: whys.append("(the deadline)"))
-    from nfl4.extras.franchise import rosters_flow
+    from cfb.extras.franchise import rosters_flow
     monkeypatch.setattr(rosters_flow, "at_opening", lambda p: None)
     season = M.FranchiseSeason.__new__(M.FranchiseSeason)
     season.p = type("P", (), {"store": Store(None)})()

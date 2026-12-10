@@ -9,10 +9,10 @@ from frrig import COACH_AND_TEAM, F9, WANT_FRANCHISE, enter_until, franchise_rig
 from programrig import DOWN, ENTER, ESC, preset_season, said
 from savesrig import a_saved, menu_rig, run_until_a_key_is_missing
 
-from nfl4.extras.franchise.files import DiskFiles, MemoryFiles
-from nfl4.extras.franchise.store import FranchiseStore
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game import save_texts as S
+from cfb.extras.franchise.files import DiskFiles, MemoryFiles
+from cfb.extras.franchise.store import FranchiseStore
+from cfb.extras.state import ExtrasRecord
+from cfb.game import save_texts as S
 
 
 def a_franchise(tmp_path, files):
@@ -137,8 +137,8 @@ def test_f9_restores_into_another_slot_while_a_franchise_is_played_and_says_when
     rig.game.apply_rules_setting()
     menu_items = []
 
-    from nfl4.extras.franchise import kept
-    from nfl4.game import spoken_menu
+    from cfb.extras.franchise import kept
+    from cfb.game import spoken_menu
 
     real_run = spoken_menu.SpokenMenu._run
 

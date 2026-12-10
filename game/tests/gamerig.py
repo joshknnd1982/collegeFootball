@@ -6,16 +6,16 @@ milliseconds and every pause and wait can be measured exactly. S7.2 added the so
 shipped wavs on a silent TimedOutput that keeps time on the same clock, and a slot log of every play, level change and
 stop (GAP_REGISTER G-A1). S7.3 to S7.5 extend it (files, random numbers).
 """
-from nfl4.audio.engine import Audio
-from nfl4.audio.library import SoundLibrary, shipped_sounds_dir
-from nfl4.audio.output import TimedOutput
-from nfl4.data.settings import AudioSettings
-from nfl4.game.flow import Game
-from nfl4.game.keys import MODIFIER_KEYS, GameQuit, KeyInput
-from nfl4.game.rnd import GameRandom
-from nfl4.game.sounds import GameSounds
-from nfl4.speech.fake import FakeBackend
-from nfl4.speech.manager import SpeechManager
+from cfb.audio.engine import Audio
+from cfb.audio.library import SoundLibrary, shipped_sounds_dir
+from cfb.audio.output import TimedOutput
+from cfb.data.settings import AudioSettings
+from cfb.game.flow import Game
+from cfb.game.keys import MODIFIER_KEYS, GameQuit, KeyInput
+from cfb.game.rnd import GameRandom
+from cfb.game.sounds import GameSounds
+from cfb.speech.fake import FakeBackend
+from cfb.speech.manager import SpeechManager
 
 
 class Clock:

@@ -10,14 +10,14 @@ import pytest
 from drrig import SURNAMES, draft_league, legacy_data
 from randsources import ScriptedRandom, below_value, value_for
 
-from nfl4.extras import playbook_data as PD
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import first_names as FN
-from nfl4.extras.franchise import staff as S
-from nfl4.extras.franchise.league import OFFSEASON, LeagueError, LeagueRecord, new_league
-from nfl4.extras.playbooks import DEFAULT_TABLE
-from nfl4.game.rnd import GameRandom
+from cfb.extras import playbook_data as PD
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import first_names as FN
+from cfb.extras.franchise import staff as S
+from cfb.extras.franchise.league import OFFSEASON, LeagueError, LeagueRecord, new_league
+from cfb.extras.playbooks import DEFAULT_TABLE
+from cfb.game.rnd import GameRandom
 
 TEAM = 5
 
@@ -476,9 +476,9 @@ def test_a_damaged_row_of_the_stage_or_an_open_place_that_does_not_fit_the_step_
 
 
 def test_the_coordinators_not_team_styles_choose_the_books_of_a_franchise_game_and_the_file_outside_it():
-    from nfl4.extras.nfl_rules import NflRules
-    from nfl4.extras.playbook_flow import PlaybookFlow
-    from nfl4.extras.state import ExtrasRecord
+    from cfb.extras.nfl_rules import NflRules
+    from cfb.extras.playbook_flow import PlaybookFlow
+    from cfb.extras.state import ExtrasRecord
 
     class Season:
         tn1, tn2, tn3, tn4 = 2, 1, 5, 3                                # team 5 against team 19

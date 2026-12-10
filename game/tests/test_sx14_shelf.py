@@ -10,9 +10,9 @@ import struct
 
 import pytest
 
-from nfl4.data.files import savedgame, shelf, variant
-from nfl4.extras.franchise.files import DiskFiles, MemoryFiles
-from nfl4.game.gamestate import SavedGame, SideStats
+from cfb.data.files import savedgame, shelf, variant
+from cfb.extras.franchise.files import DiskFiles, MemoryFiles
+from cfb.game.gamestate import SavedGame, SideStats
 
 INFO = json.dumps({"v": 1, "week": 5, "kind": "classic", "own": "Bears", "opp": "Packers", "lm": 6, "ls": None})
 
@@ -216,7 +216,7 @@ def test_the_shelf_over_a_real_folder_is_atomic_and_keeps_its_backup(tmp_path):
 # ----- the debug log (rule 0.15): every save, load, delete, restore and retirement -----
 
 def test_every_save_delete_restore_and_retirement_is_in_the_debug_log(monkeypatch):
-    from nfl4.data import debuglog
+    from cfb.data import debuglog
     seen = []
     real = debuglog.event
     monkeypatch.setattr(debuglog, "event", lambda area, name, *args, **fields: (seen.append((area, name, fields.get("file"))), real(area, name, *args, **fields))[1])

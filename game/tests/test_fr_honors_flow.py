@@ -5,9 +5,9 @@ once, the counts end at stage 6, and F9's league history has the awards and the 
 from frrig import COACH_AND_TEAM, WANT_FRANCHISE, enter_until, franchise_rig, run_until, spoken
 from test_fr_mode import at_week_lambda, settings_of
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import honors as H
-from nfl4.extras.franchise import workload as W
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import honors as H
+from cfb.extras.franchise import workload as W
 
 
 def test_a_season_counts_its_games_says_its_awards_at_stage_one_and_keeps_them(tmp_path, monkeypatch):

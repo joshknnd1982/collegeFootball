@@ -6,10 +6,10 @@ sentence is the owner's own: "thank you for playing nfl football by Josh Kennedy
 """
 import re
 
-from nfl4.game import extra_texts as words
-from nfl4.game import help_texts as H
-from nfl4.game import program_texts as P
-from nfl4.game import prompt_texts, texts
+from cfb.game import extra_texts as words
+from cfb.game import help_texts as H
+from cfb.game import program_texts as P
+from cfb.game import prompt_texts, texts
 from programrig import DOWN, ENTER, F1, F5, preset_season, program_rig, said
 
 EXIT = [DOWN, DOWN, DOWN, ENTER]
@@ -24,11 +24,11 @@ def menu_speech(rig):
 # ----- 0.18: the author's name -----
 
 def test_the_exit_sentence_is_the_owners_words():
-    assert texts.THANK_YOU.strip() == "Thank you for playing N. F. L. football by Josh Kennedy, inspired by Jim Kitchen."
+    assert texts.THANK_YOU.strip() == "Thank you for playing college football by Josh Kennedy, inspired by Jim Kitchen."
 
 
 def test_the_week_line_names_the_clones_author():
-    assert P.OF_FOOTBALL == " of Josh Kennedy's N. F. L. football "
+    assert P.OF_FOOTBALL == " of Josh Kennedy's college football "
     assert H.JIMS_GAME_PIECE not in H.TERMINOLOGY and H.JOSHS_GAME_PIECE in H.TERMINOLOGY
 
 
@@ -81,7 +81,7 @@ def test_a_key_that_is_not_f1_brings_no_hint_and_neither_does_the_hand_back_of_f
 
 
 def test_an_f1_that_a_later_key_wait_finds_too_late_brings_no_hint(tmp_path):
-    from nfl4.game.keys import KeyInput
+    from cfb.game.keys import KeyInput
     clock = [0.0]
     keys = KeyInput(clock=lambda: clock[0], sleep=lambda s: None)
     said_hints = []

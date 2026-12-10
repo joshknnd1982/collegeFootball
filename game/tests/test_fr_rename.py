@@ -7,11 +7,11 @@ import random
 from drrig import SURNAMES
 from frrig import COACH_AND_TEAM, DOWN, ENTER, ESC, F1, F9, WANT_FRANCHISE, franchise_rig, quit_policy, run_until, spoken
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import rename
-from nfl4.game.keys import KEY_RIGHT as RIGHT
-from nfl4.extras.franchise.league import LeagueRecord, new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import rename
+from cfb.game.keys import KEY_RIGHT as RIGHT
+from cfb.extras.franchise.league import LeagueRecord, new_league
+from cfb.game.rnd import GameRandom
 
 INTO_ROSTER = [F9, DOWN, DOWN, DOWN, DOWN, ENTER, DOWN, DOWN, ENTER]     # F9, Franchise, your roster
 QUARTERBACK = [ENTER, DOWN, ENTER]                                     # the first group (quarterback), its player, change his name (issue 10: after his place on the depth chart)
@@ -44,7 +44,7 @@ def test_a_name_in_use_his_own_name_no_name_and_a_rookie_before_the_cut_are_refu
 
 def test_the_name_of_a_prospect_of_the_draft_in_progress_is_refused():
     from drrig import draft_league
-    from nfl4.extras.franchise import draft as DR
+    from cfb.extras.franchise import draft as DR
     league = draft_league(seed=4)
     draft = DR.Draft.create(league, GameRandom(random.Random(4)), SURNAMES)
     player = league.player_at(1, 0)

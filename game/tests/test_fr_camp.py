@@ -7,11 +7,11 @@ import random
 from drrig import SURNAMES, at_stage, draft_league, offseason_rig, saved_league
 from frrig import DOWN, ENTER, spoken
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import aging, camp, data as D
-from nfl4.extras.franchise.league import new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import aging, camp, data as D
+from cfb.extras.franchise.league import new_league
+from cfb.game.rnd import GameRandom
 
 TEAM = 5
 

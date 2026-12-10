@@ -7,7 +7,7 @@ import math
 import struct
 from array import array
 
-from nfl4.audio.wavdata import Sampled
+from cfb.audio.wavdata import Sampled
 
 
 def _flat(samples):

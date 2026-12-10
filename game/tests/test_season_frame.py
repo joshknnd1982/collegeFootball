@@ -6,10 +6,10 @@ function). The standings speech is in test_standings.py, the speakers in test_sp
 import pytest
 
 from gamerig import Rig
-from nfl4.game import scorespeech
-from nfl4.game.league import League
-from nfl4.game.scorespeech import score_sentence
-from nfl4.speech.roles import ANNOUNCER
+from cfb.game import scorespeech
+from cfb.game.league import League
+from cfb.game.scorespeech import score_sentence
+from cfb.speech.roles import ANNOUNCER
 from randsources import ScriptedRandom, below_value
 from specfiles import original_strings
 

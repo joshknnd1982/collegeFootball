@@ -8,10 +8,10 @@ writes names Madden or Electronic Arts: every string of the program's code (not 
 import ast
 from pathlib import Path
 
-from nfl4.extras import nx_texts as X
-from nfl4.game import extra_texts as words
+from cfb.extras import nx_texts as X
+from cfb.game import extra_texts as words
 
-SRC = Path(__file__).resolve().parent.parent / "src" / "nfl4"
+SRC = Path(__file__).resolve().parent.parent / "src" / "cfb"
 NAMES = ("madden", "electronic arts")
 
 

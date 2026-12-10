@@ -48,7 +48,7 @@ def reduce(corpus, out):
 def one(reduced, voice_id, out):
     import pythoncom
     import win32com.client
-    from nfl4.speech.sapi5 import SAFT_44KHZ_16BIT_MONO, speech_variants, split_chunks
+    from cfb.speech.sapi5 import SAFT_44KHZ_16BIT_MONO, speech_variants, split_chunks
     pythoncom.CoInitialize()
     texts = json.load(open(reduced, encoding="utf-8"))["texts"]
     voice = win32com.client.Dispatch("SAPI.SpVoice")
@@ -105,7 +105,7 @@ def one(reduced, voice_id, out):
 
 
 def run(reduced, report, per_engine=1):
-    from nfl4.speech.voices import enumerate_voices, group_by_engine
+    from cfb.speech.voices import enumerate_voices, group_by_engine
     import pythoncom
     pythoncom.CoInitialize()
     voices, broken = enumerate_voices()

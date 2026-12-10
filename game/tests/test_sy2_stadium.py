@@ -11,11 +11,11 @@ import wave
 
 import pytest
 
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras import stadium as ST
-from nfl4.extras.nfl_rules import NflRules, rules_from_settings
-from nfl4.game import outcome as O
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras import stadium as ST
+from cfb.extras.nfl_rules import NflRules, rules_from_settings
+from cfb.game import outcome as O
 from nflrig import RecordingRules, sim_game
 
 
@@ -68,7 +68,7 @@ class Recorder:
 def stadium_with(seed=1):
     import random
 
-    from nfl4.game.rnd import GameRandom
+    from cfb.game.rnd import GameRandom
     st = ST.Stadium(NflRules(), on=True)
     game = types.SimpleNamespace(sounds=Recorder(), rnd=GameRandom(random.Random(seed)), play_engine=types.SimpleNamespace(rules=st.rules))
     game.rnd.seed = seed
@@ -161,7 +161,7 @@ def test_a_family_with_several_files_draws_among_them_with_its_own_generator(tmp
 
 def whole_game(tmp_path, seed, on):
     rules = RecordingRules(penalties_on=True, onside_on=True, qb_on=True, challenges_on=True, playbooks_on=True, stadium_on=on)
-    from nfl4.game import sounds as game_sounds
+    from cfb.game import sounds as game_sounds
     played = []
     real = game_sounds.GameSounds.play_effect
     game_sounds.GameSounds.play_effect = lambda self, path, level=0, *slot: played.append(os.path.basename(path)) or real(self, path, level, *slot)
@@ -190,5 +190,5 @@ def test_the_settings_and_the_programs_rules_follow_the_stadium_switch():
     assert problems == [] and again.game.nx_stadium is False
     rules = rules_from_settings(again.game)
     assert rules.stadium.on is False and rules.for_game().stadium.on is False
-    old, problems = settingsfile.parse("# NFL Football 4 settings, format 1\nrules = nfl\n")
+    old, problems = settingsfile.parse("# College Football settings, format 1\nrules = nfl\n")
     assert old.game.nx_stadium is True

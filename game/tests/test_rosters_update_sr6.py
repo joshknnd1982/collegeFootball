@@ -12,18 +12,18 @@ import threading
 import pytest
 
 from drrig import full_league
-from nfl4.data import customlists as cl
-from nfl4.data import web
-from nfl4.extras import nx_texts as X
-from nfl4.extras import real_names as R
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import roster_update as RU
-from nfl4.extras.franchise import rosters_flow as RF
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.extras.franchise.league import DRAFT, OFFSEASON, SEASON
-from nfl4.extras.franchise.store import FranchiseStore
+from cfb.data import customlists as cl
+from cfb.data import web
+from cfb.extras import nx_texts as X
+from cfb.extras import real_names as R
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import roster_update as RU
+from cfb.extras.franchise import rosters_flow as RF
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.extras.franchise.league import DRAFT, OFFSEASON, SEASON
+from cfb.extras.franchise.store import FranchiseStore
 
 NEW = "season 2026, as of 2026-11-02"
 NEW_SPOKEN = "November 2, 2026"
@@ -112,7 +112,7 @@ def folder(tmp_path):
 
 @pytest.fixture
 def game(folder):
-    from nfl4.data.customize import Customization
+    from cfb.data.customize import Customization
     return Game(Customization(str(folder), extras=True))
 
 
@@ -124,7 +124,7 @@ def read(path) -> bytes:
 # ----- the address and the versions -----
 
 def test_the_address_is_the_games_own_repository_folder_rosters():
-    assert RF.url_of("rosters.txt") == "https://raw.githubusercontent.com/joshknnd1982/nfl-football-4-audio-game/master/rosters/rosters.txt"
+    assert RF.url_of("rosters.txt") == "https://raw.githubusercontent.com/joshknnd1982/collegeFootball/master/rosters/rosters.txt"
 
 
 def test_versions_compare_by_their_dates_and_are_said_as_dates():
@@ -182,7 +182,7 @@ def test_a_damaged_file_is_refused_and_the_players_files_stay(game, folder, dama
     elif damage == "team":
         text = "\n".join(line for line in text.split("\n") if not line.startswith("T32"))
     elif damage == "header":
-        text = text.replace("# NFL Football 4 rosters, format 1", "# something else", 1)
+        text = text.replace("# College Football rosters, format 1", "# something else", 1)
     else:
         free += "F999 = XX 30 Nobody\n"
     before = {name: read(folder / name) for name in ("rosters.txt", "free_agents.txt")}
@@ -250,7 +250,7 @@ def test_escape_stops_the_wait_and_nothing_is_saved(game, folder):
 
 
 def test_f9_customize_has_the_item_with_the_nfl_rules_and_it_asks_github(tmp_path, monkeypatch):
-    from nfl4.data.customize import Customization
+    from cfb.data.customize import Customization
     from programrig import DOWN, ENTER, ESC, preset_season, program_rig, said
     END = 35
     asked = []
@@ -353,7 +353,7 @@ def test_new_men_join_and_a_team_over_53_is_cut_to_53_with_its_minimums(updated)
 
 
 def test_the_league_passes_its_checks_and_round_trips(updated):
-    from nfl4.extras.franchise.league import LeagueRecord
+    from cfb.extras.franchise.league import LeagueRecord
     league = updated["league"]
     league.check()
     again = LeagueRecord.from_json(league.to_json())
@@ -421,7 +421,7 @@ def test_yes_keeps_a_copy_of_the_league_and_says_the_number(tmp_path, monkeypatc
     n = int(text.split(":")[1].split()[0])
     assert text == X.text("NXZ-U17", label=NEW_SPOKEN, n=n) and n > 0
     assert store.league.roster_version == NEW
-    from nfl4.extras.franchise.league import LeagueRecord
+    from cfb.extras.franchise.league import LeagueRecord
     LeagueRecord.from_json(store.files.data["league.sav"].decode("utf-8")).check()
 
 

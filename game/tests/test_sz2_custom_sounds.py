@@ -10,11 +10,11 @@ import types
 
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import stadium as ST
-from nfl4.extras import stadium_menu as SM
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.game import extra_texts as words
+from cfb.extras import nx_texts as X
+from cfb.extras import stadium as ST
+from cfb.extras import stadium_menu as SM
+from cfb.extras.nfl_rules import NflRules
+from cfb.game import extra_texts as words
 from programrig import DOWN, ENTER, ESC
 from test_functions import END, rig_for, sounds_menu
 
@@ -166,7 +166,7 @@ def test_the_sounds_menu_ends_with_the_list_and_the_put_back_item_and_the_check_
     spoken = sounds_menu(rig, [DOWN] * 10)
     assert spoken[2].startswith("Sounds. 11 items.")
     assert spoken[11:13] == [X.text("NXM-47") + ".", X.text("NXM-54") + "."]
-    caplog.set_level("INFO", logger="nfl4.game")
+    caplog.set_level("INFO", logger="cfb.game")
     (tmp_path / "sounds" / "crowd_boo.wav").write_bytes(b"RIFF not a sound")
     rig = rig_for(tmp_path, [])
     assert sounds_menu(rig, [DOWN, DOWN, DOWN, ENTER])[6] == words.checked(1)

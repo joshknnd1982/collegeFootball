@@ -8,25 +8,25 @@ from fractions import Fraction
 
 import pytest
 
-from nfl4.data import customlists as cl
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras import nx_texts as X
-from nfl4.extras import qb_runs as QB
-from nfl4.extras import remarks as RM
-from nfl4.extras import tuning as T
-from nfl4.extras.nfl_rules import NflRules, is_nfl, rules_from_settings
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game import menus
-from nfl4.game.playtables import QB_DRAW, QB_KEEPER, QB_SNEAK, QBRunEntry
-from nfl4.extras.classic_radio import ClassicRadioRules
-from nfl4.game.rules import CLASSIC, SCRAMBLE, ClassicRules
+from cfb.data import customlists as cl
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras import nx_texts as X
+from cfb.extras import qb_runs as QB
+from cfb.extras import remarks as RM
+from cfb.extras import tuning as T
+from cfb.extras.nfl_rules import NflRules, is_nfl, rules_from_settings
+from cfb.extras.state import ExtrasRecord
+from cfb.game import menus
+from cfb.game.playtables import QB_DRAW, QB_KEEPER, QB_SNEAK, QBRunEntry
+from cfb.extras.classic_radio import ClassicRadioRules
+from cfb.game.rules import CLASSIC, SCRAMBLE, ClassicRules
 from nflrig import nfl_engine_rig
 from pagrig import engine_rig
 from randsources import ScriptedRandom
 
 ENTER, F1, F2 = 13, 112, 113
-GAME = "NFL Football 4"
+GAME = "College Football"
 START = dict(wisoff=1, defense=2, half=2, yard_line=30, down=1, to_go=10, quarter=1)
 
 
@@ -321,8 +321,8 @@ def test_a_game_made_by_the_rules_object_records_its_switch(tmp_path):
 
 
 def test_save_game_writes_the_quarterback_counts_and_loading_restores_them_and_the_switch(tmp_path):
-    from nfl4.data.files import savedgame
-    from nfl4.game.gamestate import GameState
+    from cfb.data.files import savedgame
+    from cfb.game.gamestate import GameState
     rig = nfl_engine_rig(tmp_path, rules=NflRules(timeouts_on=False, qb_on=True), wisoff=1, defense=2, half=2, yard_line=30,
                          quarter=2, counter=10, extras=dict(left=333, qb_runs=[2, 1], qb_yards=[9, -3]))
     kept = []

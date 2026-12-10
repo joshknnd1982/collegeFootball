@@ -16,14 +16,14 @@ import pytest
 import test_rc_roster_live as RL
 import test_rosters_update_sr6 as SR
 from drrig import full_league
-from nfl4.extras import nx_texts as X
-from nfl4.extras import roster_file as RF
-from nfl4.extras import roster_nfl as N
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import roster_update as RU
-from nfl4.extras.franchise import rosters_flow as F
-from nfl4.extras.franchise.league import LeagueRecord
+from cfb.extras import nx_texts as X
+from cfb.extras import roster_file as RF
+from cfb.extras import roster_nfl as N
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import roster_update as RU
+from cfb.extras.franchise import rosters_flow as F
+from cfb.extras.franchise.league import LeagueRecord
 
 
 # ----- the transactions page -----
@@ -193,8 +193,8 @@ def test_a_league_read_the_day_after_a_game_keeps_no_team(folder):
 def updated_with_own():
     """A league of the player's team 5 and a newer file where a receiver of his has moved to team 6 (on no line of team 5 now) and a new tight end
     joins team 5; the player put his starting quarterback first on his chart."""
-    from nfl4.data import customlists as cl
-    from nfl4.extras import real_names as R
+    from cfb.data import customlists as cl
+    from cfb.extras import real_names as R
     league = full_league(team=SR.OWN)
     league.reserves_on = True
     lines = SR.with_version(SR.shipped(), SR.NEW).split("\n")

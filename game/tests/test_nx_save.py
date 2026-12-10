@@ -11,15 +11,15 @@ import random
 
 import pytest
 
-from nfl4.data.files import savedgame
-from nfl4.data.files.variant import FileDamaged, pack_integer, pack_string
-from nfl4.extras import nx_texts as X
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.saved import rules_for_saved_game
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game.gamestate import GameState, SavedGame, SideStats
-from nfl4.extras.classic_radio import ClassicRadioRules
-from nfl4.game.rules import CLASSIC
+from cfb.data.files import savedgame
+from cfb.data.files.variant import FileDamaged, pack_integer, pack_string
+from cfb.extras import nx_texts as X
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.saved import rules_for_saved_game
+from cfb.extras.state import ExtrasRecord
+from cfb.game.gamestate import GameState, SavedGame, SideStats
+from cfb.extras.classic_radio import ClassicRadioRules
+from cfb.game.rules import CLASSIC
 from nflrig import nfl_engine_rig
 from pagrig import make_rig
 
@@ -159,7 +159,7 @@ def test_a_game_saved_in_overtime_goes_on_with_its_overtime_number(tmp_path):
     state.load(a_save(quarter=5, counter=4, extras=record.to_json(), extras_marked=True))
     assert state.overtime == 2 and state.extras.period == 6
     state.extras.left = 0                                            # the period runs out: the next one is the third
-    from nfl4.extras.clock import NflPeriodClock
+    from cfb.extras.clock import NflPeriodClock
     state.overtime += 1                                              # game_end, then start_period
     NflPeriodClock(rig.game, state).start_period(0)
     assert state.extras.period == 7 and state.extras.unit == "OT3" and state.extras.timeouts == [2, 2]
@@ -228,7 +228,7 @@ class SameRules(NflRules):
 
 def test_an_nfl_game_saved_through_the_menu_after_a_timeout_loads_with_its_record(tmp_path):
     import re
-    from nfl4.data.files.store import FileProgramStore
+    from cfb.data.files.store import FileProgramStore
     from pagrig import play
     store = FileProgramStore(str(tmp_path / "data"), str(tmp_path / "data" / "customize"))
     rig = make_rig(tmp_path / "a", rng=random.Random(8), fast=True)

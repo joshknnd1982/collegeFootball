@@ -12,16 +12,16 @@ nx_analyst (an old nx_commentator is read once into it) and the last typed name 
 import pytest
 
 from gamerig import Rig
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras import broadcast as BC
-from nfl4.extras import crew
-from nfl4.extras import crew_menu as CM
-from nfl4.extras import commentators as CO
-from nfl4.extras import nx_texts as X
-from nfl4.extras import remarks as RM
-from nfl4.extras.nfl_rules import NflRules, rules_from_settings
-from nfl4.speech.roles import COLOR, EXTRA_NAMES, spoken_name
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras import broadcast as BC
+from cfb.extras import crew
+from cfb.extras import crew_menu as CM
+from cfb.extras import commentators as CO
+from cfb.extras import nx_texts as X
+from cfb.extras import remarks as RM
+from cfb.extras.nfl_rules import NflRules, rules_from_settings
+from cfb.speech.roles import COLOR, EXTRA_NAMES, spoken_name
 from nflrig import nfl_engine_rig
 from programrig import DOWN, ENTER, ESC, UP
 from randsources import ScriptedRandom, value_for

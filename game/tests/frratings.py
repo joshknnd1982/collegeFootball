@@ -4,8 +4,8 @@
 34 places keyed as the league keys them: (section heading, number)); `league_roster` takes the real league's `roster_for_game`.
 `state_with` is a GameState with the fields the ratings read (the side with the ball, the ball carrier and the two tacklers).
 """
-from nfl4.extras.franchise import data as D
-from nfl4.game.gamestate import GameState
+from cfb.extras.franchise import data as D
+from cfb.game.gamestate import GameState
 from pagrig import named_roster
 
 
@@ -17,7 +17,7 @@ DESIGN_VALUES = dict(FR_YARD_STEP=(12, 1), FR_SACK_STEP=(6, 3), FR_COMP_STEP=(6,
 
 
 def use_design_values(monkeypatch) -> None:
-    from nfl4.extras import tuning
+    from cfb.extras import tuning
     for name, value in DESIGN_VALUES.items():
         monkeypatch.setattr(tuning, name, value)
 

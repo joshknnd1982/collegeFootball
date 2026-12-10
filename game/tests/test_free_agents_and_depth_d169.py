@@ -13,15 +13,15 @@ from pathlib import Path
 
 import pytest
 
-from nfl4.data import customize
-from nfl4.extras import nfl_surnames
-from nfl4.extras import real_names as R
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import signings as S
-from nfl4.extras.franchise.league import new_league
-from nfl4.game.rnd import GameRandom
+from cfb.data import customize
+from cfb.extras import nfl_surnames
+from cfb.extras import real_names as R
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import signings as S
+from cfb.extras.franchise.league import new_league
+from cfb.game.rnd import GameRandom
 
 TOOL = Path(__file__).resolve().parent.parent / "tools" / "update_rosters.py"
 GIANTS = 23
@@ -55,7 +55,7 @@ def real_league(seed=3, team=17):
 def test_the_shipped_free_agents_are_the_whole_pool_with_kickers_punters_and_snappers():
     real = R.defaults()
     agents = [agent for _ident, agent in real.free_agents]
-    from nfl4.extras import roster_model as RM
+    from cfb.extras import roster_model as RM
     by = {}
     for a in agents:
         by.setdefault(a.pos, []).append(a.name)
@@ -125,7 +125,7 @@ def test_a_man_out_a_whole_season_is_free_only_while_he_is_in_the_news_and_a_set
 
 def test_the_refresh_adds_the_pool_after_the_old_ids_and_writes_the_new_header():
     U = _tool()
-    import nfl4.extras.roster_file as RF
+    import cfb.extras.roster_file as RF
     csv_text = ("gsis_id,display_name,position,status,last_season,latest_team,birth_date\n1,Free Kicker,K,CUT,2026,NYG,1994-08-03\n"
                 "2,Tyreek Hill,WR,RES,2025,MIA,1994-03-01\n")
     old = "# old header: OL and LS players wait for a later version.\nVERSION = season 2026, as of 2026-10-24\nF001 = WR 32 Tyreek Hill\n"
@@ -139,7 +139,7 @@ def test_the_refresh_adds_the_pool_after_the_old_ids_and_writes_the_new_header()
 def test_d185_ids_link_the_sources_and_a_look_alike_never_does():
     """The audit of 2026-10-27: a loose name (D. Hill) took another man's record; the old list kept men without a check; nflverse's week was not read."""
     U = _tool()
-    import nfl4.extras.roster_file as RF
+    import cfb.extras.roster_file as RF
     csv_text = ("gsis_id,display_name,first_name,last_name,football_name,position,status,last_season,latest_team,birth_date\n"
                 "1,Daxton Hill,Daxton,Hill,Dax,DB,ACT,2026,CIN,2000-09-29\n"          # on the Bengals' page as Dax Hill
                 "2,Ogbo Okoronkwo,Ogbonnia,Okoronkwo,Ogbo,DE,ACT,2026,SF,1995-04-24\n"  # on a team in nflverse's week

@@ -10,10 +10,10 @@ import threading
 
 import pytest
 
-from nfl4.data import web
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import calendar_flow as CF
-from nfl4.extras.franchise import fixtures
+from cfb.data import web
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import calendar_flow as CF
+from cfb.extras.franchise import fixtures
 
 
 @pytest.fixture
@@ -52,7 +52,7 @@ class Net:
 
 
 def test_the_address_is_the_games_own_repository():
-    assert CF.url_of(2027) == "https://raw.githubusercontent.com/joshknnd1982/nfl-football-4-audio-game/master/calendars/schedule_2027.txt"
+    assert CF.url_of(2027) == "https://raw.githubusercontent.com/joshknnd1982/collegeFootball/master/calendars/schedule_2027.txt"
 
 
 def test_a_newer_calendar_is_checked_saved_whole_and_used_for_its_season(folder):

@@ -6,8 +6,8 @@ import random
 import sys
 from pathlib import Path
 
-from nfl4.data import debuglog, problem_report, sysreport
-from nfl4.data.settings import Settings
+from cfb.data import debuglog, problem_report, sysreport
+from cfb.data.settings import Settings
 from pagrig import make_rig, play
 from test_debuglog import begin, written
 from test_pag_games import lively_policy
@@ -26,11 +26,11 @@ def a_log_with_a_fault(tmp_path):
     debuglog.report_done()
     debuglog.event("speech", "request", role="announcer", backend="SAPI 5", text="hello")
     debuglog.event("perf", "SLOW", logging.INFO, name="load", ms=900)
-    logging.getLogger("nfl4.speech").warning("SAPI 5 speak failed: boom")
+    logging.getLogger("cfb.speech").warning("SAPI 5 speak failed: boom")
     try:
         1 / 0
     except ZeroDivisionError:
-        logging.getLogger("nfl4.game").exception("a caught error")
+        logging.getLogger("cfb.game").exception("a caught error")
     debuglog.event("app", "after")
     debuglog.flush()
     return path
@@ -50,7 +50,7 @@ def test_the_reader_prints_the_setup_the_problems_the_context_and_the_seed_in_th
 
 
 def test_the_reader_opens_a_problem_report_zip_and_a_logs_folder(tmp_path, monkeypatch):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path / "data"))
     path = a_log_with_a_fault(tmp_path)
     debuglog.shutdown("test")
     import shutil
@@ -60,7 +60,7 @@ def test_the_reader_opens_a_problem_report_zip_and_a_logs_folder(tmp_path, monke
     from_zip = reader.load(archive)
     from_folder = reader.load(str(tmp_path / "logs"))
     assert any(e.name == "after" for e in from_zip.events) and any(e.name == "after" for e in from_folder.events)
-    assert from_folder.report["game"] == "NFL Football 4"
+    assert from_folder.report["game"] == "College Football"
 
 
 def test_a_game_recorded_at_the_trace_level_replays_from_its_own_log_to_the_same_speech(tmp_path):

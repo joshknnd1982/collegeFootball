@@ -10,8 +10,8 @@ import statistics
 
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
 from nflrig import RecordingRules, sim_game
 from pagrig import make_rig, play
 

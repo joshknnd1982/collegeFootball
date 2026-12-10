@@ -8,11 +8,11 @@ import os
 
 import pytest
 
-from nfl4.data import paths
-from nfl4.data.settings import Settings
-from nfl4.data.settingsfile import (FILE_NAME, FORMAT_VERSION, IN_USE_NOTICE, UNWRITABLE_NOTICE,
+from cfb.data import paths
+from cfb.data.settings import Settings
+from cfb.data.settingsfile import (FILE_NAME, FORMAT_VERSION, IN_USE_NOTICE, UNWRITABLE_NOTICE,
                                      VOICE_MISSING_NOTICE, SettingsFormatError, SettingsStore, parse, render)
-from nfl4.speech.roles import ANNOUNCER, OPPONENT_PUNTER, OPPONENT_QUARTERBACK, OWN_PUNTER, OWN_QUARTERBACK, ROLES
+from cfb.speech.roles import ANNOUNCER, OPPONENT_PUNTER, OPPONENT_QUARTERBACK, OWN_PUNTER, OWN_QUARTERBACK, ROLES
 
 DAVID = r"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_EN-US_DAVID_11.0"
 
@@ -59,12 +59,12 @@ def test_changed_values_round_trip_with_a_voice_note_per_chosen_voice():
 
 def test_header_carries_the_format_version_and_plain_word_notes():
     text = render(Settings.defaults())
-    assert text.startswith(f"# NFL Football 4 settings, format {FORMAT_VERSION}.")
+    assert text.startswith(f"# College Football settings, format {FORMAT_VERSION}.")
     assert "original" in text and "Notepad" in text and "F12" in text and "F11" in text
 
 
 def test_every_value_is_checked_and_a_bad_one_keeps_the_original():
-    text = "\n".join(["# NFL Football 4 settings, format 1", "volume_announcer = loud", "speech_pitch = 99",
+    text = "\n".join(["# College Football settings, format 1", "volume_announcer = loud", "speech_pitch = 99",
                       "speech_rate = fast", "speech_output = telepathy", "sound_volume = 5", "sound_volume = -51",
                       "comments = maybe", "volume_own_punter = 101", "voice_the_referee = x", "colour = red",
                       "no equals sign here", "volume_announcer = 55"])
@@ -94,7 +94,7 @@ def test_sound_volume_is_whole_decibels_down_to_minus_fifty():
         assert problems == [] and settings.audio.sound_level == level
 
 
-@pytest.mark.parametrize("text", ["", "  \n\n", "# NFL Football 4 settings, format 9\nvolume_announcer = 5\n",
+@pytest.mark.parametrize("text", ["", "  \n\n", "# College Football settings, format 9\nvolume_announcer = 5\n",
                                   "just words\nmore words\n", "volume_annoucer = 5\nfoo = bar\n"])
 def test_unusable_files_raise(text):
     with pytest.raises(SettingsFormatError):
@@ -112,24 +112,24 @@ def test_comments_only_file_is_fine_and_means_all_original():
 
 
 def test_a_setting_given_twice_uses_the_last_and_reports_it():
-    settings, problems = parse("# NFL Football 4 settings, format 1\nvolume_announcer = 10\nvolume_announcer = 20\n")
+    settings, problems = parse("# College Football settings, format 1\nvolume_announcer = 10\nvolume_announcer = 20\n")
     assert settings.speech.volumes[ANNOUNCER] == 20 and len(problems) == 1
 
 
 # ----- the store -----
 
 def test_the_data_folder_is_the_games_own_folder_in_appdata(monkeypatch):
-    monkeypatch.delenv("NFL4_DATA_DIR", raising=False)
+    monkeypatch.delenv("CFB_DATA_DIR", raising=False)
     monkeypatch.setenv("APPDATA", r"C:\Users\someone\AppData\Roaming")
-    assert paths.user_data_dir() == r"C:\Users\someone\AppData\Roaming\Kitchensinc Revival\NFL Football 4"
-    assert paths.customize_dir().endswith(r"NFL Football 4\customize")
+    assert paths.user_data_dir() == r"C:\Users\someone\AppData\Roaming\Kitchensinc Revival\College Football"
+    assert paths.customize_dir().endswith(r"College Football\customize")
     assert "kitchensinc" not in paths.user_data_dir().lower().replace("kitchensinc revival", "")   # never Documents\kitchensinc
-    monkeypatch.setenv("NFL4_DATA_DIR", r"D:\portable")
+    monkeypatch.setenv("CFB_DATA_DIR", r"D:\portable")
     assert paths.user_data_dir() == r"D:\portable"
 
 
 def test_first_start_creates_the_file_with_the_original_values(tmp_path):
-    store = SettingsStore(str(tmp_path / "NFL Football 4"))
+    store = SettingsStore(str(tmp_path / "College Football"))
     settings = store.load()
     assert same(settings, Settings.defaults()) and store.take_notices() == []
     assert os.path.isfile(store.path) and os.path.basename(store.path) == FILE_NAME
@@ -164,7 +164,7 @@ def test_a_failing_voice_name_never_stops_saving(tmp_path):
 
 
 def test_partly_bad_file_is_kept_reported_once_and_values_still_used(tmp_path):
-    (tmp_path / FILE_NAME).write_text("# NFL Football 4 settings, format 1\nvolume_announcer = 55\nspeech_pitch = banana\n",
+    (tmp_path / FILE_NAME).write_text("# College Football settings, format 1\nvolume_announcer = 55\nspeech_pitch = banana\n",
                                       encoding="utf-8")
     store = SettingsStore(str(tmp_path))
     settings = store.load()
@@ -185,7 +185,7 @@ def test_an_unusable_file_is_copied_aside_and_reset(tmp_path):
 
 
 def test_unwritable_folder_runs_from_memory_and_says_so_once(tmp_path):
-    blocker = tmp_path / "NFL Football 4"
+    blocker = tmp_path / "College Football"
     blocker.write_text("a file where the folder should be")
     store = SettingsStore(str(blocker))
     settings = store.load()
@@ -195,11 +195,11 @@ def test_unwritable_folder_runs_from_memory_and_says_so_once(tmp_path):
     assert store.save() is False and store.save() is False
     assert store.take_notices() == []                       # once per run
     assert "Roaming" in UNWRITABLE_NOTICE and "Kitchensinc Revival" in UNWRITABLE_NOTICE
-    assert "NFL Football 4" in UNWRITABLE_NOTICE
+    assert "College Football" in UNWRITABLE_NOTICE
 
 
 def test_saving_works_again_when_the_folder_becomes_writable(tmp_path):
-    blocker = tmp_path / "NFL Football 4"
+    blocker = tmp_path / "College Football"
     blocker.write_text("in the way")
     store = SettingsStore(str(blocker))
     store.load()
@@ -222,7 +222,7 @@ def test_crashed_voice_notice_names_the_game_and_f12(tmp_path):
     store = SettingsStore(str(tmp_path))
     store.note_voice_crashed("SmoothTalker", "FlexVoice2 Bill")
     notice = store.take_notices()[0]
-    assert "SmoothTalker" in notice and "NFL Football 4" in notice and "F12" in notice and "Brain" not in notice
+    assert "SmoothTalker" in notice and "College Football" in notice and "F12" in notice and "Brain" not in notice
 
 
 def test_voice_that_vanished_keeps_the_saved_choice_in_the_file(tmp_path):
@@ -244,9 +244,9 @@ def test_notice_texts_are_short_plain_sentences():
 
 def test_a_file_or_folder_that_vanishes_mid_game_is_recreated_at_the_next_save(tmp_path):
     import shutil
-    store = SettingsStore(str(tmp_path / "a" / "NFL Football 4"))
+    store = SettingsStore(str(tmp_path / "a" / "College Football"))
     store.load()
     store.settings.speech.volumes[ANNOUNCER] = 45
     shutil.rmtree(tmp_path / "a")
     assert store.save() is True and store.take_notices() == []
-    assert SettingsStore(str(tmp_path / "a" / "NFL Football 4")).load().speech.volumes[ANNOUNCER] == 45
+    assert SettingsStore(str(tmp_path / "a" / "College Football")).load().speech.volumes[ANNOUNCER] == 45

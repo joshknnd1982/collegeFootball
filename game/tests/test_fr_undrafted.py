@@ -8,12 +8,12 @@ import pytest
 from drrig import SURNAMES, at_stage, draft_league, offseason_rig
 from frrig import DOWN, ENTER, UP, spoken
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import contracts as CT, data as D, draft as DR, undrafted as UD
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise.league import LeagueError, LeagueRecord
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import contracts as CT, data as D, draft as DR, undrafted as UD
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise.league import LeagueError, LeagueRecord
+from cfb.game.rnd import GameRandom
 
 TEAM = 5
 
@@ -86,7 +86,7 @@ def test_equal_values_go_by_the_markets_tie_rule_not_by_the_team_number():
     v3, v11 = draft.value(prospect, draft.needs(3)), draft.value(prospect, draft.needs(11))
     result = UD.resolve(draft, offers)
     if v3 == v11 and UD.wanted(draft, 3, prospect) and UD.wanted(draft, 11, prospect):
-        from nfl4.extras.franchise.market import tie_key
+        from cfb.extras.franchise.market import tie_key
         assert result.signed[0][1] == min((3, 11), key=lambda t: tie_key(t, prospect.index + 1))
 
 

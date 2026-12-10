@@ -10,16 +10,16 @@ from dataclasses import dataclass, field
 
 import pytest
 
-from nfl4.data.files import tiesfile
-from nfl4.extras import overtime as OT
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game.league import League
-from nfl4.game.playoffs import TeamRef, end_of_regular_season
-from nfl4.game.rules import CLASSIC, OT_COIN_TOSS, OT_KICK_OFF, OT_SAME_BALL
-from nfl4.game.standings import Records, standings_speech
+from cfb.data.files import tiesfile
+from cfb.extras import overtime as OT
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.state import ExtrasRecord
+from cfb.game.league import League
+from cfb.game.playoffs import TeamRef, end_of_regular_season
+from cfb.game.rules import CLASSIC, OT_COIN_TOSS, OT_KICK_OFF, OT_SAME_BALL
+from cfb.game.standings import Records, standings_speech
 from nflrig import RecordingRules, nfl_engine_rig, sim_game
 from seasonrig import ENTER, records_of, run, season_rig, texts as season_texts
 
@@ -391,7 +391,7 @@ def test_the_ties_file_holds_32_values_and_refuses_junk():
 
 def test_the_store_writes_footbal6_only_while_a_team_has_a_tie(tmp_path):
     import os
-    from nfl4.data.files.store import FileProgramStore
+    from cfb.data.files.store import FileProgramStore
     store = FileProgramStore(str(tmp_path), str(tmp_path / "customize"))
     os.makedirs(os.path.dirname(store.path("footbal3.dat")), exist_ok=True)
     records = Records()
@@ -468,8 +468,8 @@ def _league_with_a_tie():
 
 
 def test_league_sav_format_11_keeps_the_ties_and_format_10_has_none():
-    from nfl4.extras.franchise import data as D
-    from nfl4.extras.franchise.league import LeagueRecord
+    from cfb.extras.franchise import data as D
+    from cfb.extras.franchise.league import LeagueRecord
     league = _league_with_a_tie()
     assert D.FORMAT == 21                                    # (18 since SR.4, D-161: the real roster; SR.5, D-164: 19, the chart is the team)
     data = legacy_data(league)
@@ -481,8 +481,8 @@ def test_league_sav_format_11_keeps_the_ties_and_format_10_has_none():
 
 
 def test_the_history_counts_a_tie_breaks_streaks_and_says_it_after_the_losses():
-    from nfl4.extras.franchise import history
-    from nfl4.extras.franchise.league import LeagueRecord
+    from cfb.extras.franchise import history
+    from cfb.extras.franchise.league import LeagueRecord
     league = LeagueRecord()
     league.team = 1
     league.records = [8, 7] + [8, 8] * 31
@@ -496,8 +496,8 @@ def test_the_history_counts_a_tie_breaks_streaks_and_says_it_after_the_losses():
 
 
 def test_the_news_never_tells_a_tie_as_a_win():
-    from nfl4.extras.franchise import news
-    from nfl4.extras.franchise.league import LeagueRecord
+    from cfb.extras.franchise import news
+    from cfb.extras.franchise.league import LeagueRecord
     league = LeagueRecord()
     league.results = [[0, 1, 5, 6, 20, 20], [0, 1, 7, 8, 30, 3], [0, 2, 5, 9, 14, 10]]
     assert news.week_games(league, 1) == [(7, 8, 30, 3)]
@@ -506,14 +506,14 @@ def test_the_news_never_tells_a_tie_as_a_win():
 
 
 def test_a_tie_moves_no_morale_by_its_result():
-    from nfl4.extras.franchise import people
+    from cfb.extras.franchise import people
     assert people.goal_met("win", 0, 20, 20) is False
 
 
 def test_the_draft_order_counts_a_tie_as_half_a_win():
-    from nfl4.extras.franchise import data as D
-    from nfl4.extras.franchise import draft
-    from nfl4.extras.franchise.league import LeagueRecord
+    from cfb.extras.franchise import data as D
+    from cfb.extras.franchise import draft
+    from cfb.extras.franchise.league import LeagueRecord
     league = LeagueRecord()
     league.season = 3
     league.history = [{"season": 3, "wins": [6, 6] + [8] * 30, "finish": [D.FINISH_MISSED] * 32, "ties": [1, 0] + [0] * 30}]

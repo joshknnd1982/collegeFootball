@@ -7,7 +7,7 @@ The game waits for "the speech is done", so that silence delayed the first sound
 import array
 import math
 
-from nfl4.speech.waveout import KEEP_LEAD_SECONDS, KEEP_TAIL_SECONDS, trim_silence
+from cfb.speech.waveout import KEEP_LEAD_SECONDS, KEEP_TAIL_SECONDS, trim_silence
 
 from test_sapi_render import FakePlayer, FakeStream, RenderVoice, make
 

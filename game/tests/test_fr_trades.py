@@ -13,14 +13,14 @@ import random
 import pytest
 from drrig import SURNAMES, legacy_data
 
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import draft as DR
-from nfl4.extras.franchise import todo
-from nfl4.extras.franchise import trades as TR
-from nfl4.extras.franchise.league import OFFSEASON, SEASON, LeagueError, LeagueRecord, new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import tuning as T
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import draft as DR
+from cfb.extras.franchise import todo
+from cfb.extras.franchise import trades as TR
+from cfb.extras.franchise.league import OFFSEASON, SEASON, LeagueError, LeagueRecord, new_league
+from cfb.game.rnd import GameRandom
 
 TEAM = 5                      # the player's team
 CONTENDER, REBUILDER = 4, 9
@@ -464,7 +464,7 @@ def test_the_rebuilder_offers_its_best_veteran_of_a_position():
 # ----- the news of trades (NWX) -----
 
 def test_the_news_of_a_trade_names_the_better_player_and_the_team_he_left():
-    from nfl4.extras.franchise import news
+    from cfb.extras.franchise import news
     league = scenario()
     trade = TR.Trade(CONTENDER, REBUILDER, quarterback(league, CONTENDER).id, quarterback(league, REBUILDER).id)
     (event,) = news.trade_events(league, [trade])
@@ -475,7 +475,7 @@ def test_the_news_of_a_trade_names_the_better_player_and_the_team_he_left():
 
 
 def test_at_most_the_news_number_of_trades_is_told_the_best_player_first():
-    from nfl4.extras.franchise import news
+    from cfb.extras.franchise import news
     league = flat_league()
     made = []
     for k, (a, b, rating) in enumerate(((1, 2, 70), (3, 4, 85), (5, 6, 78))):
@@ -486,7 +486,7 @@ def test_at_most_the_news_number_of_trades_is_told_the_best_player_first():
 
 
 def test_the_trades_take_their_place_after_his_own_news_and_inside_the_weeks_limit():
-    from nfl4.extras.franchise import news
+    from cfb.extras.franchise import news
     own, big, upset, close = news.Event("NWY", 1, n=3), news.Event("NWB", 2, 3), news.Event("NWU", 4, 5), news.Event("NWC", 6, 7)
     trade_a, trade_b = news.Event("NWX", 8, 9), news.Event("NWX", 10, 11)
     assert news.with_trades([own, big, upset, close], [trade_a, trade_b]) == [own, trade_a, trade_b, big]

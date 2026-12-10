@@ -11,11 +11,11 @@ from pathlib import Path
 
 import pytest
 
-from nfl4.data import debuglog
-from nfl4.extras import nx_texts as X
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.game import phrases as P
-from nfl4.game.pag import PlayWithdrawn
+from cfb.data import debuglog
+from cfb.extras import nx_texts as X
+from cfb.extras.nfl_rules import NflRules
+from cfb.game import phrases as P
+from cfb.game.pag import PlayWithdrawn
 from pagrig import Draws
 from randsources import ScriptedRandom
 from test_nx_tkey import ENTER, OUT, T_KEY, called, check, drive, scene, script, stop_at, texts, Stop

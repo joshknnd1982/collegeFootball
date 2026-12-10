@@ -1,4 +1,4 @@
-# NFL Football 4 rosters, format 1, layout 2: the real positions.
+# College Football rosters, format 1, layout 2: the real positions.
 # These are the real players of the 32 teams: each team's active roster of up to 53, then its practice squad, then the men on a reserve list.
 # Each line is an ID, an equals sign, the list (none for the active roster; PS the practice squad; IR injured reserve, IRD injured reserve and
 # designated for return, PUP physically unable to perform, NFI non-football injury, SUS suspended, PSI practice squad injured), the position,

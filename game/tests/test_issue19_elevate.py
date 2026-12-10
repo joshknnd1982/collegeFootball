@@ -21,18 +21,18 @@ from drrig import SURNAMES
 from test_fr_practice import formed
 from test_lineup_sr6 import DOWN, ENTER, ESC, Keys, Speech, franchise
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import history
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import injury_flow as F
-from nfl4.extras.franchise import practice as P
-from nfl4.extras.franchise import practice_flow as PF
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import signings as S
-from nfl4.extras.franchise.league import LeagueRecord
-from nfl4.game.keys import NOT_KEYS, KeyInput
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import history
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import injury_flow as F
+from cfb.extras.franchise import practice as P
+from cfb.extras.franchise import practice_flow as PF
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import signings as S
+from cfb.extras.franchise.league import LeagueRecord
+from cfb.game.keys import NOT_KEYS, KeyInput
+from cfb.game.rnd import GameRandom
 
 TEAM = 5                                              # the player's team of test_fr_practice.formed
 WEEK = 3
@@ -259,7 +259,7 @@ def test_the_menu_has_the_item_second_and_the_help_and_rules_say_it():
     assert source.index("NXJ-P20") < source.index("NXJ-P60") < source.index("NXJ-P21")
     assert "elevate a player for this game" in X.text("NXH-74") and "protect squad players" in X.text("NXH-74")
     assert "in place of a hurt player" in X.text("NXJ-P35") and "elevated" in X.text("NXH-72")
-    from nfl4.extras.franchise import menus
+    from cfb.extras.franchise import menus
     lines = menus.HELP_LINES["117"]
     assert lines.index("NXH-90") == lines.index("NXH-42") + 1
     assert "elevate" in X.text("NXI-R30", player="Matt Araiza")

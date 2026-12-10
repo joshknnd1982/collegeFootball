@@ -8,7 +8,7 @@ is loaded, deleted or replaced without a key.
 """
 import json
 
-from nfl4.game.gamestate import SavedGame, SideStats
+from cfb.game.gamestate import SavedGame, SideStats
 from programrig import DOWN, ENTER, UP, program_rig, saved_game, played, preset_season  # noqa: F401 (re-exported)
 
 EXIT = [DOWN, DOWN, DOWN, ENTER]          # the main menu's "exit game"

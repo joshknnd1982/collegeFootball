@@ -9,16 +9,16 @@ import os
 
 import pytest
 
-from nfl4.audio import engine
-from nfl4.audio.engine import NO_SOUND_NOTICE, Audio, SlotEvent
-from nfl4.audio.library import SoundLibrary, shipped_sounds_dir
-from nfl4.audio.output import (CHANNELS, EXTRA_SLOT, SLOT_AMBIENT, SLOT_COUNT, SLOT_CROWD1, SLOT_CROWD2, SLOT_HIKE,
+from cfb.audio import engine
+from cfb.audio.engine import NO_SOUND_NOTICE, Audio, SlotEvent
+from cfb.audio.library import SoundLibrary, shipped_sounds_dir
+from cfb.audio.output import (CHANNELS, EXTRA_SLOT, SLOT_AMBIENT, SLOT_COUNT, SLOT_CROWD1, SLOT_CROWD2, SLOT_HIKE,
                                SLOT_NOISE, SLOT_ONESHOT, SLOT_TACKLE, TimedOutput)
-from nfl4.audio.render import MIX_RATE, channel_peak, frames_of, level_gain
-from nfl4.audio.soundsconfig import DEFAULT_TEXT, FILE_NAME
-from nfl4.audio.tonegen import GENERATED_SOUNDS, Segment, generated, synthesize, write_wav
-from nfl4.audio.wavdata import load_sound_file
-from nfl4.data.settings import AudioSettings
+from cfb.audio.render import MIX_RATE, channel_peak, frames_of, level_gain
+from cfb.audio.soundsconfig import DEFAULT_TEXT, FILE_NAME
+from cfb.audio.tonegen import GENERATED_SOUNDS, Segment, generated, synthesize, write_wav
+from cfb.audio.wavdata import load_sound_file
+from cfb.data.settings import AudioSettings
 from wavmaker import floats, sine, write
 
 

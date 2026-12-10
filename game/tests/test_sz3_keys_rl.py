@@ -6,10 +6,10 @@ README draft, and says that the keys are not documented when the player's books 
 """
 from pathlib import Path
 
-from nfl4.data.settings import Settings
-from nfl4.extras import nx_texts as X
-from nfl4.extras.nfl_rules import NflRules, rules_from_settings
-from nfl4.game import key_list as K
+from cfb.data.settings import Settings
+from cfb.extras import nx_texts as X
+from cfb.extras.nfl_rules import NflRules, rules_from_settings
+from cfb.game import key_list as K
 
 CODE = Path(__file__).resolve().parent.parent
 

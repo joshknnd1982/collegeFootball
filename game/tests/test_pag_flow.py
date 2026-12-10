@@ -6,9 +6,9 @@ menus, 0x43e5be and 0x43f04c to 0x43fd00 the computer's choice, 0x453cbe the las
 """
 import pytest
 
-from nfl4.game.gamestate import SavedGame, SideStats
-from nfl4.audio.output import SLOT_CROWD1
-from nfl4.speech.roles import ANNOUNCER
+from cfb.game.gamestate import SavedGame, SideStats
+from cfb.audio.output import SLOT_CROWD1
+from cfb.speech.roles import ANNOUNCER
 from pagrig import Draws, engine_rig, make_rig, play, run_steps, sounds_played, texts
 
 ENTER, ESCAPE, TAB, UP, DOWN, F1, F2, F3, F4 = 13, 27, 9, 38, 40, 112, 113, 114, 115
@@ -30,7 +30,7 @@ def test_the_start_draws_the_set_up_then_the_player_calls_the_toss_wins_and_rece
     d = setup_draws(Draws()).rnd(2, 1)                               # the coin comes up heads
     rig.rnd.source = __import__("randsources").ScriptedRandom(d.values, strict=True)
     rig.rnd.trace = []
-    from nfl4.game.pag import PlayEngine
+    from cfb.game.pag import PlayEngine
     engine = PlayEngine(rig.game, quarterback_names=lambda s: ("Starr", "Unitas"))
     step = engine.start()
     assert step.__name__ == "coin_toss"

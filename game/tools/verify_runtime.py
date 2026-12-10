@@ -1,5 +1,5 @@
 """Does the runtime of the game work in THIS Python? Run once with the 64-bit and once with the 32-bit environment
-(nfl4-64, nfl4-32). Inspired by Jim Kitchen's NFL football version 4.
+(cfb-64, cfb-32). Inspired by Jim Kitchen's NFL football version 4.
 
 Written in nfl4 P6 S6.2 as work\\verify_runtime_s62.py and copied here in S7.1 in place of the kit's Brain-specific
 check (fixesforgames B-X16). It finds the package and its window class under the src folder by itself, so the same file

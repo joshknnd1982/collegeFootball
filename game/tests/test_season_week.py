@@ -5,9 +5,9 @@ Strict draws written by hand from the lifted pog (0x464434 to 0x465c98: the team
 """
 import random
 
-from nfl4.game.league import DIVISIONS, PLACES, League
-from nfl4.game.playoffs import TeamRef, score_of
-from nfl4.game.season_engine import KEY_CODES_OF_REPEAT
+from cfb.game.league import DIVISIONS, PLACES, League
+from cfb.game.playoffs import TeamRef, score_of
+from cfb.game.season_engine import KEY_CODES_OF_REPEAT
 from pagrig import Draws
 from randsources import StuckRandom
 from seasonrig import ENTER, F1, F2, run, season_rig, texts

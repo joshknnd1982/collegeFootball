@@ -1,4 +1,4 @@
-# NFL Football 4 schedule, format 1.
+# College Football schedule, format 1.
 # The 272 games of one real regular season: 18 weeks, 17 games for each team and one bye week. The game plays this schedule in a franchise's first season.
 # Each line is an ID, an equals sign, the visiting team's ID, the home team's ID and the date of the game. The IDs of the teams are the ones of teams.txt, T01 to T32.
 # W07G03 is the third game of week 7. A team that has no line in a week has its bye that week. The names are facts, used descriptively.

@@ -6,11 +6,11 @@ import pytest
 from drrig import (SURNAMES, at_stage, draft_league, enter_until, franchise_rig, offseason_rig, picks_of, replay, run_until,
                    saved_league)
 from frrig import DOWN, ENTER, ESC, F1, F9, UP, spoken
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import draft as DR
-from nfl4.extras.franchise.history import Words
-from nfl4.extras.franchise.league import LeagueError, LeagueRecord
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import draft as DR
+from cfb.extras.franchise.history import Words
+from cfb.extras.franchise.league import LeagueError, LeagueRecord
 
 PAGE_DOWN, PAGE_UP = 34, 33
 TEAM = 5
@@ -32,7 +32,7 @@ def ran(tmp_path, keys=(), picks_told="mine", league=None, until=None, **kwargs)
 def group_word(player):
     # SR.7: the scouts' range line (NXK-06, prospect_line) names a prospect or a rookie before the cut by his own position (his group's word only
     # when he has none: an older draft)
-    from nfl4.extras import roster_file as RF
+    from cfb.extras import roster_file as RF
     return RF.SPOKEN.get(getattr(player, "position", "") or "") or X.text(D.POSITION_TEXT[player.pos])
 
 
@@ -255,7 +255,7 @@ def test_a_draft_is_the_same_whether_the_player_takes_the_staffs_first_lets_the_
 
 
 def test_the_open_places_of_the_players_team_are_told_and_a_drafted_rookie_closes_one(tmp_path):
-    from nfl4.extras.franchise import real_roster as RR
+    from cfb.extras.franchise import real_roster as RR
 
     def mutate(league):
         # SR.5 (D-164): a place is a view of the chart, so the men leave the chart (the next man of the chart takes a place); the men are taken
@@ -336,7 +336,7 @@ def test_the_short_offseason_still_asks_for_the_picks_but_ends_the_draft_without
 def test_the_players_rookies_are_told_by_their_range_in_f9_until_the_cut(tmp_path):
     # SR.6: F9, your roster is one list by positions (roster_flow.PositionList); the rookies who wait for the cut are its last section, told by their ranges
     # (End goes to the last man, Up to the first rookie, whose heading is said with him)
-    from nfl4.game.keys import KEY_END
+    from cfb.game.keys import KEY_END
     probe = ran(tmp_path / "probe", until=at_stage(4, pick=7))
     cut = saved_league(probe)
     waiting = cut.waiting_rookies(TEAM)
@@ -351,10 +351,10 @@ def test_the_players_rookies_are_told_by_their_range_in_f9_until_the_cut(tmp_pat
 
 
 def test_the_franchise_settings_menu_cycles_the_picks_told_with_left_right_and_enter_and_keeps_it(tmp_path):
-    from nfl4.data import settingsfile
+    from cfb.data import settingsfile
     from test_fr_menus import INTO_FRANCHISE, in_a_franchise
-    from nfl4.game.keys import KEY_LEFT as LEFT
-    from nfl4.game.keys import KEY_RIGHT as RIGHT
+    from cfb.game.keys import KEY_LEFT as LEFT
+    from cfb.game.keys import KEY_RIGHT as RIGHT
     rig = in_a_franchise(tmp_path, INTO_FRANCHISE + [DOWN] * 14 + [ENTER, DOWN, DOWN, ENTER, RIGHT, LEFT, LEFT, RIGHT])        # settings: the 11th item since SX.8l   # D-136: practice squad is the 10th item   # D-216: injured reserve after the injury report   # Q-088 (D-239): Quarterbacks after your depth chart
     text = spoken(rig)
     at = text.index(X.text("NXF-22"))
@@ -364,7 +364,7 @@ def test_the_franchise_settings_menu_cycles_the_picks_told_with_left_right_and_e
 
 
 def test_a_picks_told_setting_changed_in_f9_during_the_draft_applies_from_the_next_pick(tmp_path):
-    from nfl4.game.keys import KEY_RIGHT as RIGHT
+    from cfb.game.keys import KEY_RIGHT as RIGHT
     keys = [F9, DOWN, DOWN, DOWN, DOWN, ENTER] + [DOWN] * 14 + [ENTER, DOWN, DOWN, RIGHT, RIGHT, ESC, ESC, ESC]     # settings: the 11th item since SX.8l   # D-136: practice squad is the 10th item   # D-216: injured reserve after the injury report   # Q-088 (D-239): Quarterbacks after your depth chart
     rig = ran(tmp_path, keys=keys, picks_told="first")
     assert rig.game.options.settings.game.nx_fr_picks_told == "all"

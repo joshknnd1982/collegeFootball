@@ -7,17 +7,17 @@ from pathlib import Path
 
 import pytest
 
-from nfl4.data import customlists as cl
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras import nx_texts as X
-from nfl4.extras import penalties as PEN
-from nfl4.extras import remarks as RM
-from nfl4.extras.nfl_rules import NflRules, is_nfl, rules_from_settings
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game import outcome as O
-from nfl4.game import phrases as P
-from nfl4.game.rules import KICK_AGAIN, NORMAL_KICKOFF
+from cfb.data import customlists as cl
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras import nx_texts as X
+from cfb.extras import penalties as PEN
+from cfb.extras import remarks as RM
+from cfb.extras.nfl_rules import NflRules, is_nfl, rules_from_settings
+from cfb.extras.state import ExtrasRecord
+from cfb.game import outcome as O
+from cfb.game import phrases as P
+from cfb.game.rules import KICK_AGAIN, NORMAL_KICKOFF
 from nflrig import RecordingRules, sim_game
 from pagrig import Draws, sounds_played
 from test_nx_onside import ENTER, DOWN, QUESTION, game, kick_draws, script, check, texts
@@ -403,7 +403,7 @@ def test_the_same_foul_with_time_left_still_asks_the_player(tmp_path):
 
 
 def test_the_statistics_constants_and_the_foul_yards_agree_with_the_rules_table():
-    from nfl4.extras import fouls_2026 as F
-    from nfl4.extras import rules_2026 as R
+    from cfb.extras import fouls_2026 as F
+    from cfb.extras import rules_2026 as R
     assert R.ONSIDE_FOUL_YARDS == F.BY_ID["P24"][0].yards == F.BY_ID["P33"][0].yards == 5
     assert (R.KICKOFF_SPOT, R.SAFETY_KICK_SPOT, R.ONSIDE_ANY_TIME) == (35, 20, True)

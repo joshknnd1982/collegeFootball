@@ -4,7 +4,7 @@ import json
 import os
 import threading
 
-from nfl4.speech.fake import FakeBackend
+from cfb.speech.fake import FakeBackend
 
 _texts = set()
 _lock = threading.Lock()

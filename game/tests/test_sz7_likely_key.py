@@ -12,17 +12,17 @@ import random
 import re
 from pathlib import Path
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import playbooks as PB
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.offense_flow import likely_sentence
-from nfl4.extras.plays import calling as K
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import play_menus as PM
-from nfl4.game import extra_texts as words
-from nfl4.game import help_texts as H
-from nfl4.game import key_list as KL
-from nfl4.game.rules import CLASSIC
+from cfb.extras import nx_texts as X
+from cfb.extras import playbooks as PB
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.offense_flow import likely_sentence
+from cfb.extras.plays import calling as K
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import play_menus as PM
+from cfb.game import extra_texts as words
+from cfb.game import help_texts as H
+from cfb.game import key_list as KL
+from cfb.game.rules import CLASSIC
 from nflrig import nfl_engine_rig
 from pagrig import Draws, run_steps
 

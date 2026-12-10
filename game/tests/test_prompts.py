@@ -9,11 +9,11 @@ import random
 import pytest
 
 from gamerig import Rig
-from nfl4.game import prompt_texts as T
-from nfl4.game.gamestate import GameState
-from nfl4.game.playoffs import TeamRef
-from nfl4.game.prompts import ccn, cqn
-from nfl4.speech.roles import ANNOUNCER
+from cfb.game import prompt_texts as T
+from cfb.game.gamestate import GameState
+from cfb.game.playoffs import TeamRef
+from cfb.game.prompts import ccn, cqn
+from cfb.speech.roles import ANNOUNCER
 from randsources import ScriptedRandom, value_for
 
 ENTER, ESC, UP, DOWN, TAB, SHIFT, BACKSPACE, F1, F8 = 13, 27, 38, 40, 9, 16, 8, 112, 119

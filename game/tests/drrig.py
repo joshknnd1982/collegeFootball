@@ -10,12 +10,12 @@ import random
 
 from frrig import enter_until, franchise_rig, run_until
 
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.extras.franchise.league import OFFSEASON, LeagueRecord, new_league
-from nfl4.extras.franchise.store import FranchiseStore
-from nfl4.game.names import load_surnames
-from nfl4.game.rnd import GameRandom
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.extras.franchise.league import OFFSEASON, LeagueRecord, new_league
+from cfb.extras.franchise.store import FranchiseStore
+from cfb.game.names import load_surnames
+from cfb.game.rnd import GameRandom
 
 SURNAMES = load_surnames()
 
@@ -24,12 +24,12 @@ def full_league(seed=3, team=5):
     """SR.5 (D-164): a new franchise of the real rosters made exact for the tests that take men from teams: every family of every team at exactly its
     roster target (FR_ROSTER_TARGET: the weakest men of a family over it released, made-up men of a family under it signed for the minimum), four more
     linemen to fill the 53, and every team spending 70 percent of its cap (the salaries over the minimum lowered alike, so a team can pay what it needs)."""
-    from nfl4.extras import nfl_surnames, real_names
-    from nfl4.extras import roster_model as RM
-    from nfl4.extras import tuning as T
-    from nfl4.extras.franchise import contracts as CT
-    from nfl4.extras.franchise import real_roster as RR
-    from nfl4.extras.franchise.league import Player
+    from cfb.extras import nfl_surnames, real_names
+    from cfb.extras import roster_model as RM
+    from cfb.extras import tuning as T
+    from cfb.extras.franchise import contracts as CT
+    from cfb.extras.franchise import real_roster as RR
+    from cfb.extras.franchise.league import Player
     league = new_league(GameRandom(random.Random(seed)), nfl_surnames.pool(), "Kim", team, "20260101-000000", real=real_names.defaults())
     for t in range(1, D.TEAMS + 1):
         for group, target in T.FR_ROSTER_TARGET.items():
@@ -127,7 +127,7 @@ def saved_league(rig) -> LeagueRecord:
 def replay(rig, chooser):
     """The picks the draft on the rig must have made: the class that was saved, the computer's rule for every team but the player's, and
     for the player's k-th pick (0 to 6) the index into the ranking for his team that `chooser(k)` names. Returns the picks as rows."""
-    from nfl4.extras.franchise import draft as DR
+    from cfb.extras.franchise import draft as DR
     league = LeagueRecord.from_json(rig.class_raw.decode("utf-8"))
     draft = DR.Draft(league)
     mine = 0
@@ -167,8 +167,8 @@ def legacy_data(league):
     format number: the 34 places stored ("rosters"), each man's place in his row, the men of a roster without a place on the bench (status "reserve").
     `league` is a LeagueRecord or the text of league.sav. The caller sets the format and takes away what that format did not have."""
     import json as _json
-    from nfl4.extras.franchise.league import LeagueRecord as _Record
-    from nfl4.extras.franchise.real_roster import waiting_ids
+    from cfb.extras.franchise.league import LeagueRecord as _Record
+    from cfb.extras.franchise.real_roster import waiting_ids
     if isinstance(league, (str, bytes)):
         league = _Record.from_json(league.decode("utf-8") if isinstance(league, bytes) else league)
     data = _json.loads(league.to_json())

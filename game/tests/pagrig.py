@@ -12,8 +12,8 @@ tests/gamerig.py gives the Game with fake speech and the real sound layer on a s
 import random
 
 from gamerig import Rig, ScriptedKeys
-from nfl4.game.setup import Roster
-from nfl4.game.sounds import GameSounds
+from cfb.game.setup import Roster
+from cfb.game.sounds import GameSounds
 from randsources import ScriptedRandom, below_value, value_for
 
 ENTER, ESCAPE, UP, DOWN, F1, F2, F3, F4 = 13, 27, 38, 40, 112, 113, 114, 115
@@ -147,7 +147,7 @@ def engine_rig(tmp_path, answers=(), comments=False, **state):
     """A rig and an engine in the middle of a game: Bengals (side 1, coach Kim, quarterback Starr) against the Jets
     (Unitas), named rosters, the banter names of both, comments off unless asked. Fields of `state` are set on the
     engine's GameState."""
-    from nfl4.game.pag import PlayEngine
+    from cfb.game.pag import PlayEngine
     rig = Rig(sounds_dir=tmp_path / "sounds", rng=ScriptedRandom([], strict=True))
     keys = PolicyKeys(rig.clock, answers, None, False)
     rig.keys = rig.game.keys = rig.sounds.keys = keys

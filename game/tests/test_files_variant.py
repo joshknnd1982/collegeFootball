@@ -7,7 +7,7 @@ import struct
 
 import pytest
 
-from nfl4.data.files import variant as v
+from cfb.data.files import variant as v
 
 
 def test_the_written_layout_is_the_type_word_then_the_value():

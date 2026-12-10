@@ -7,14 +7,14 @@ Every draw is planned on a strict scripted source; the speech is the fake SAPI's
 """
 import pytest
 
-from nfl4.extras import fouls_2026 as F
-from nfl4.extras import nx_texts as X
-from nfl4.extras import penalty_flow as PF
-from nfl4.extras import tuning as T
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.game import outcome as O
-from nfl4.game import phrases as P
-from nfl4.game.rules import FOUL_BEFORE_SNAP, GO_ON, NEXT_DOWN
+from cfb.extras import fouls_2026 as F
+from cfb.extras import nx_texts as X
+from cfb.extras import penalty_flow as PF
+from cfb.extras import tuning as T
+from cfb.extras.nfl_rules import NflRules
+from cfb.game import outcome as O
+from cfb.game import phrases as P
+from cfb.game.rules import FOUL_BEFORE_SNAP, GO_ON, NEXT_DOWN
 from nflrig import nfl_engine_rig
 from pagrig import Draws
 from randsources import ScriptedRandom
@@ -238,7 +238,7 @@ def test_no_draw_at_all_with_penalties_off(tmp_path):
 
 
 def test_a_switched_off_foul_is_never_drawn_and_a_weight_of_200_doubles_it(tmp_path):
-    from nfl4.extras.penalty_list import FoulTable
+    from cfb.extras.penalty_list import FoulTable
     rig = game(tmp_path)
     snap(rig)
     holding = F.BY_ID["P08"][0]
@@ -434,13 +434,13 @@ def test_the_help_of_f5_f6_and_f7_names_the_penalties_when_they_are_on(tmp_path)
     ("runoff", 4, 0, True, False, (False, True)),
 ])
 def test_the_clock_after_a_foul(clock, quarter, left, offense, keeps, expected):
-    from nfl4.extras.state import ExtrasRecord
+    from cfb.extras.state import ExtrasRecord
     record = ExtrasRecord(left=left, foul_clock=clock, foul_by_offense=offense, was_running=True)
     assert PF.clock_after_foul(record, quarter, keeps) == expected
 
 
 def test_the_record_with_penalties_is_checked_whole(tmp_path):
-    from nfl4.extras.state import ExtrasRecord
+    from cfb.extras.state import ExtrasRecord
     record = ExtrasRecord(penalties_on=True, flags=[3, 1], flag_yards=[20, 5], foul_clock="live")
     assert ExtrasRecord.from_json(record.to_json()) == record
     for bad in (dict(flags=[1]), dict(flag_yards=[1, -1]), dict(foul_clock="later"), dict(extension=1)):
@@ -450,7 +450,7 @@ def test_the_record_with_penalties_is_checked_whole(tmp_path):
 
 
 def test_a_classic_game_never_reaches_the_penalties(tmp_path):
-    from nfl4.game.rules import CLASSIC
+    from cfb.game.rules import CLASSIC
     assert CLASSIC.before_snap(None, 1, 1) == GO_ON and CLASSIC.instead_of_sack(None) is None
     with pytest.raises(RuntimeError):
         CLASSIC.foul_before_snap(None)

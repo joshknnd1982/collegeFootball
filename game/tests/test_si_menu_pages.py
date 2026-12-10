@@ -1,15 +1,15 @@
 """S-I (2026-11-06, D-211, fixesforgames B-W46): Page Up and Page Down in the F9 menus and the text pages. This is inspired by Jim Kitchen.
 
-The owner's run of 0.16.16 (nfl4-20261106-160342.log): in F9, Speech settings the brackets only said the current item again, because the F9
+The owner's run of 0.16.16 (cfb-20261106-160342.log): in F9, Speech settings the brackets only said the current item again, because the F9
 menus (SpokenMenu) and the text pages (TextPages) had no Page Up or Page Down, although F5, F6 and README_keys said that Page Up and Page Down
 move ten items in the F9 menus. Now they move ten, stopping at the ends, as the lists (ListPicker) always did, and the brackets of rule 0.38
 with them; F1 of these menus says the keys.
 """
 from gamerig import Rig
 
-from nfl4.game import extra_texts as words
-from nfl4.game.keys import KEY_END, KEY_HOME, KEY_PAGE_DOWN, KEY_PAGE_UP
-from nfl4.game.spoken_menu import Item, SpokenMenu, TextPages
+from cfb.game import extra_texts as words
+from cfb.game.keys import KEY_END, KEY_HOME, KEY_PAGE_DOWN, KEY_PAGE_UP
+from cfb.game.spoken_menu import Item, SpokenMenu, TextPages
 
 OPEN_BRACKET, CLOSE_BRACKET, SEMICOLON, APOSTROPHE = 219, 221, 186, 222
 ENTER, ESC, F1, DOWN = 13, 27, 112, 40

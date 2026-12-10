@@ -4,10 +4,10 @@ import re
 
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import playbook_data as SX7
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import model_data as M
+from cfb.extras import nx_texts as X
+from cfb.extras import playbook_data as SX7
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import model_data as M
 
 TAGS = (C.SRC_OFFICIAL, C.SRC_SECONDARY, C.UNVERIFIED)
 OFFENSE_KINDS = {"run", "draw", "qb_run", "sneak", "option", "rpo", "pass", "screen", "play_action", "boot", "max_protect",

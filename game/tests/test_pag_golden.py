@@ -9,7 +9,7 @@ feature exists. The game in Classic mode must give exactly this transcript, so a
 that changes anything the classic game does fails here.
 
 Re-record only when a classic session (S7.3c, S7.4, S7.5, S7.7, S8.x) changes what the classic game does ON PURPOSE,
-never in PX, and write the reason in DECISIONS.md:  set NFL4_RECORD_GOLDEN=1 and run this file, then diff the old and
+never in PX, and write the reason in DECISIONS.md:  set CFB_RECORD_GOLDEN=1 and run this file, then diff the old and
 new file. A failure prints the first line that differs.
 
 Re-recorded on purpose in BC.2 (2026-10-27, D-180, the owner's rule 0.27 as amended: the original's commentary leaves every mode, Classic
@@ -92,7 +92,7 @@ def record_game(tmp_path):
 def test_the_classic_game_gives_the_golden_transcript(tmp_path):
     lines = record_game(tmp_path)
     text = HEADER + "\n".join(lines) + "\n"
-    if os.environ.get("NFL4_RECORD_GOLDEN") == "1":
+    if os.environ.get("CFB_RECORD_GOLDEN") == "1":
         GOLDEN.parent.mkdir(exist_ok=True)
         GOLDEN.write_text(text, encoding="utf-8", newline="\n")
     expected = GOLDEN.read_text(encoding="utf-8").split("\n")

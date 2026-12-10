@@ -5,7 +5,7 @@ The original stops its start-up loop (foot0) at the week line. On a later start 
 the same sound through the kind-of-season, coach and team questions. The loop now ends when the welcome ends, in every start-up path, and
 a safety stop runs before the first question of the season set-up. The test: no loop is playing at the first key wait of the program.
 """
-from nfl4.game import texts
+from cfb.game import texts
 from programrig import DOWN, ENTER, ESC, preset_season, program_rig, saved_game
 
 EXIT_KEYS = [DOWN, DOWN, DOWN, ENTER]
@@ -80,7 +80,7 @@ def test_a_saved_game_start_stops_the_intro_before_the_first_key_wait(tmp_path):
 
 
 def test_the_stop_is_logged_with_its_reason_and_is_safe_to_call_twice(tmp_path):
-    from nfl4.data import debuglog
+    from cfb.data import debuglog
     seen = []
     real_event = debuglog.event
 

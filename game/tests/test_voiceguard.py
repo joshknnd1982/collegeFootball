@@ -5,7 +5,7 @@ nfl4 S7.1: five speakers, so several voices are opened one after the other; the 
 cleared only by that voice's all clear (or by a normal close). The whole program's side is in test_app_startup.py,
 the SAPI backend's side in test_sapi_roles.py.
 """
-from nfl4.data.voiceguard import CRASHED_FILE, MAX_LISTED, TRIAL_FILE, VoiceGuard, voice_label
+from cfb.data.voiceguard import CRASHED_FILE, MAX_LISTED, TRIAL_FILE, VoiceGuard, voice_label
 
 VOICE = r"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\TokenEnums\SmoothTalker\SmoothTalker"
 

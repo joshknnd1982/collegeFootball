@@ -6,7 +6,7 @@ modifiers (Classic) change nothing.
 """
 import re
 
-from nfl4.game import playtables as T
+from cfb.game import playtables as T
 from specfiles import SPEC, read_spec
 
 PLAYS = {"Line Plunge": 1, "End Run": 2, "Screen Pass": 3, "Short Pass": 4, "Long Pass": 5}

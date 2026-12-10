@@ -11,10 +11,10 @@ import pytest
 
 import filedamage
 from frrig import COACH_AND_TEAM, WANT_FRANCHISE, enter_until, franchise_rig, run_until
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.extras.franchise.league import LeagueRecord
-from nfl4.extras.franchise.store import FranchiseStore
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.extras.franchise.league import LeagueRecord
+from cfb.extras.franchise.store import FranchiseStore
 from test_fr_resume import RecordingFiles
 
 KINDS = [kind for kind in filedamage.BYTE_DAMAGES if kind != "newer_format"]

@@ -17,9 +17,9 @@ import filedamage
 from test_sz2_custom_sounds import FakeLibrary, stadium_with
 from wavmaker import sine, write
 
-from nfl4.audio.library import SoundLibrary, shipped_sounds_dir
-from nfl4.extras import stadium as ST
-from nfl4.game.rnd import GameRandom
+from cfb.audio.library import SoundLibrary, shipped_sounds_dir
+from cfb.extras import stadium as ST
+from cfb.game.rnd import GameRandom
 
 
 def folders(tmp_path):
@@ -79,7 +79,7 @@ def test_a_family_of_only_damaged_files_plays_the_shipped_sound_after_a_few_trie
         (mine / ("crowd_cheer%d.wav" % n)).write_bytes(b"bad")
     library = FakeLibrary(bad=(os.sep + "mine" + os.sep,))
     st = seeded(stadium_with(tmp_path, library))
-    from nfl4.data import debuglog
+    from cfb.data import debuglog
     seen = []
     real = debuglog.event
     monkeypatch.setattr(debuglog, "event", lambda *a, **f: (seen.append(a[1]), real(*a, **f))[1])

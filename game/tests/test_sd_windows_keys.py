@@ -12,11 +12,11 @@ import time
 
 import pytest
 
-from nfl4.data import debuglog
-from nfl4.game import key_list as K
-from nfl4.game.keys import WINDOWS_KEYS, KeyInput
-from nfl4.speech.fake import FakeBackend
-from nfl4.speech.manager import SpeechManager
+from cfb.data import debuglog
+from cfb.game import key_list as K
+from cfb.game.keys import WINDOWS_KEYS, KeyInput
+from cfb.speech.fake import FakeBackend
+from cfb.speech.manager import SpeechManager
 
 VOLUME_UP, VOLUME_DOWN, MUTE = 175, 174, 173
 
@@ -75,7 +75,7 @@ def test_the_master_key_list_documents_the_keys_of_windows_in_both_modes():
 win32api = pytest.importorskip("win32api")
 win32con = pytest.importorskip("win32con")
 
-from nfl4.ui import window as window_module  # noqa: E402
+from cfb.ui import window as window_module  # noqa: E402
 
 
 def test_the_log_names_the_keys_of_windows():

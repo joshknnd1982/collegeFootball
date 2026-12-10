@@ -9,11 +9,11 @@ from pathlib import Path
 
 import pytest
 
-from nfl4.extras import playbook_data as PD
-from nfl4.extras.plays import calling as K
-from nfl4.extras.plays import calling_data as CD
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import model_data as MD
+from cfb.extras import playbook_data as PD
+from cfb.extras.plays import calling as K
+from cfb.extras.plays import calling_data as CD
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import model_data as MD
 
 
 class ScriptedRandom:
@@ -59,7 +59,7 @@ def test_the_pass_calls_are_the_leagues_drop_back_share_of_the_down_and_distance
 
 
 def test_the_catalog_games_own_foul_scale_and_ruling_rates_are_the_measured_ones():
-    from nfl4.extras import tuning as T
+    from cfb.extras import tuning as T
     assert T.PENALTY_RATE_SCALE_CATALOG == 1.07 and T.PENALTY_RATE_SCALE == 1.2
     assert T.RULING_RATES_CATALOG == {"goal": (28, 62), "catch": (4, 15), "line": (20, 86)}
     assert all(T.RULING_RATES[k][0] > v[0] for k, v in T.RULING_RATES_CATALOG.items())     # fewer wrong rulings a play than SX.6's

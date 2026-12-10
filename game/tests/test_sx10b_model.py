@@ -9,9 +9,9 @@ import random
 
 import pytest
 
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import model as X
-from nfl4.extras.plays import model_data as M
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import model as X
+from cfb.extras.plays import model_data as M
 
 
 class Rnd:

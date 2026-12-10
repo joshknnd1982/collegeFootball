@@ -8,14 +8,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from nfl4.extras import depth_flow
-from nfl4.extras import lineup as L
-from nfl4.extras import nfl_surnames
-from nfl4.extras import quarterbacks as Q
-from nfl4.extras import real_names as R
-from nfl4.extras import roster_model as RM
-from nfl4.extras.franchise.league import new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import depth_flow
+from cfb.extras import lineup as L
+from cfb.extras import nfl_surnames
+from cfb.extras import quarterbacks as Q
+from cfb.extras import real_names as R
+from cfb.extras import roster_model as RM
+from cfb.extras.franchise.league import new_league
+from cfb.game.rnd import GameRandom
 
 ALL = range(1, 33)
 

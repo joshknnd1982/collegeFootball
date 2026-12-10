@@ -8,23 +8,23 @@ import random
 import pytest
 
 from drrig import SURNAMES
-from nfl4.extras import nfl_surnames
-from nfl4.extras import real_names as R
-from nfl4.extras import roster_model as RM
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import aging
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import draft as DR
-from nfl4.extras.franchise import first_names as FN
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import people
-from nfl4.extras.franchise import practice as PR
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import signings as S
-from nfl4.extras.franchise import trades as TR
-from nfl4.extras.franchise.league import LeagueRecord, Player, new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nfl_surnames
+from cfb.extras import real_names as R
+from cfb.extras import roster_model as RM
+from cfb.extras import tuning as T
+from cfb.extras.franchise import aging
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import draft as DR
+from cfb.extras.franchise import first_names as FN
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import people
+from cfb.extras.franchise import practice as PR
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import signings as S
+from cfb.extras.franchise import trades as TR
+from cfb.extras.franchise.league import LeagueRecord, Player, new_league
+from cfb.game.rnd import GameRandom
 
 BEARS, DOLPHINS = 17, 6
 
@@ -309,7 +309,7 @@ def test_a_made_up_first_name_never_makes_a_real_players_full_name():
 
 def test_the_surnames_file_is_a_customizable_list_of_real_nfl_last_names():
     text = R.shipped_text(R.NFL_SURNAMES)
-    assert text.startswith("# NFL Football 4 nflsurnames, format 1.")
+    assert text.startswith("# College Football nflsurnames, format 1.")
     names = R.defaults().surname_pool()
     assert len(names) == len(set(n.casefold() for n in names)) > 9000
     assert {"Smith", "Allen", "St. Brown", "Kelce"} <= set(names)

@@ -12,16 +12,16 @@ import random
 import pytest
 from drrig import SURNAMES
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import tags
-from nfl4.extras.franchise import trade_flow as TF
-from nfl4.extras.franchise import trades as TR
-from nfl4.extras.franchise.history import Words
-from nfl4.extras.franchise.league import SEASON, LeagueError, LeagueRecord, new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import tags
+from cfb.extras.franchise import trade_flow as TF
+from cfb.extras.franchise import trades as TR
+from cfb.extras.franchise.history import Words
+from cfb.extras.franchise.league import SEASON, LeagueError, LeagueRecord, new_league
+from cfb.game.rnd import GameRandom
 
 TEAM = 5
 A, B = 4, 9

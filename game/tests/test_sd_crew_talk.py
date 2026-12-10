@@ -14,14 +14,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras import broadcast as BC
-from nfl4.extras import nx_texts as X
-from nfl4.extras import remarks as RM
-from nfl4.extras.classic_radio import ClassicRadioRules
-from nfl4.extras.nfl_rules import rules_from_settings
-from nfl4.game import outcome as O
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras import broadcast as BC
+from cfb.extras import nx_texts as X
+from cfb.extras import remarks as RM
+from cfb.extras.classic_radio import ClassicRadioRules
+from cfb.extras.nfl_rules import rules_from_settings
+from cfb.game import outcome as O
 from nflrig import QUARTERBACKS, RecordingRules, SimEngine
 from pagrig import make_rig
 from programrig import DOWN, ENTER, ESC, said
@@ -144,7 +144,7 @@ def test_a_change_in_f9_applies_at_once_in_the_game_being_played(caplog):
     game = SimpleNamespace(options=SimpleNamespace(settings=settings), comtog=0)
     b = BC.Broadcast(None, analyst=True, talk="little")
     b.game = game
-    with caplog.at_level(logging.INFO, logger="nfl4.extras"):
+    with caplog.at_level(logging.INFO, logger="cfb.extras"):
         assert b.talk().key == "lots"                       # the player's setting wins over the object's own
         settings.game.nx_crew_talk = "most"
         assert b.talk().key == "most"

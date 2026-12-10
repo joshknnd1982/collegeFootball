@@ -7,8 +7,8 @@ text with its speaker, so the roles and the waits can be read off.
 import pytest
 
 from gamerig import Rig
-from nfl4.speech.roles import (ANNOUNCER, OPPONENT_PUNTER, OPPONENT_QUARTERBACK, OWN_PUNTER, OWN_QUARTERBACK)
-from nfl4.game.speakers import REPLAY_INTRO
+from cfb.speech.roles import (ANNOUNCER, OPPONENT_PUNTER, OPPONENT_QUARTERBACK, OWN_PUNTER, OWN_QUARTERBACK)
+from cfb.game.speakers import REPLAY_INTRO
 from randsources import ScriptedRandom, below_value
 from specfiles import original_strings
 

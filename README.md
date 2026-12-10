@@ -2,7 +2,7 @@
 
 An audio-only college football game for blind players, by Josh Kennedy, inspired by Jim Kitchen. It is Josh Kennedy's own game, loosely based on Jim Kitchen's games; it is not a clone or a copy of them. You play with the keyboard. The game tells you everything in speech and sound, through your screen reader or the Windows voices. There are no pictures, no video and no graphics: a blank window only receives the keys.
 
-**Status: in development.** There is no build of College Football yet. It is being made from NFL Football 4, Josh Kennedy's NFL game, and today the program in this repository still plays as NFL Football 4: the same menus, teams and rules. The work toward college football is done step by step, and every step is pushed here. Test installers will be published on the [Releases page](https://github.com/joshknnd1982/collegeFootball/releases) as pre-releases, for testers.
+**Status: in development.** There is no build of College Football yet. It is being made from NFL Football 4, Josh Kennedy's NFL game. The program in this repository has its own name now: it says "Welcome to Josh Kennedy's college football", its versions start again from the beginning, and it keeps your settings and saves in a folder of its own. Apart from its name it still plays as NFL Football 4: the same menus, teams and rules. The work toward college football is done step by step, and every step is pushed here. Test installers will be published on the [Releases page](https://github.com/joshknnd1982/collegeFootball/releases) as pre-releases, for testers.
 
 **What has changed:** [CHANGELOG.md](CHANGELOG.md) lists every change, newest first, with how to test each one. Each release on GitHub will carry its own version's part of it as its notes.
 
@@ -38,15 +38,19 @@ This is inspired by Jim Kitchen. Jim Kitchen was blind from birth and made many 
 
 Speech output is automatic: NVDA when it runs, else JAWS, else the game's own Windows voices. When a screen reader runs and you have not chosen yet, the game asks once whether to speak through it.
 
+## Your files
+
+Your settings, saved games, seasons, own sounds, customization files and the log are in your AppData Roaming folder, in `Kitchensinc Revival\College Football`. NFL Football 4 keeps its own folder beside it, `Kitchensinc Revival\NFL Football 4`: College Football never reads or writes that folder, so both games can be on one computer with their own saves.
+
 ## Run it from source
 
-In a Command Prompt or PowerShell (the program's own name changes from `nfl4` to College Football's in the next step of the work; this list will say so):
+In a Command Prompt or PowerShell (the program's package is `cfb`):
 
 1. `cd game`
 2. `py -3.14 -m venv .venv`
 3. `.venv\Scripts\python -m pip install -r requirements.txt`
 4. `cd src`
-5. `..\.venv\Scripts\python -m nfl4`
+5. `..\.venv\Scripts\python -m cfb`
 
 The game opens a small window that receives the keys, and speaks its welcome.
 
@@ -66,7 +70,7 @@ These describe the program as it is today, which is still NFL Football 4; each w
 <!-- keys:start -->
 ## Keys
 
-Every key the game handles, where it works and what it does. This list is made from the game's master list of keys (`game/src/nfl4/game/key_list.py`); the same keys are spoken by F5 (the special keys) and F6 (the game instructions). Keys marked "N. F. L. rules" work only with the N. F. L. rules; Classic is the original game exactly.
+Every key the game handles, where it works and what it does. This list is made from the game's master list of keys (`game/src/cfb/game/key_list.py`); the same keys are spoken by F5 (the special keys) and F6 (the game instructions). Keys marked "N. F. L. rules" work only with the N. F. L. rules; Classic is the original game exactly.
 
 - **F1**: Anywhere. Repeats the current prompt, then says where the help is. (original game)
 - **F2**: Anywhere, and in questions and lists. Plays the instant replay of what was just said. (original game)
@@ -122,7 +126,7 @@ The game writes down what it does, so that a problem on your computer can be fou
 1. In the game press F9, choose Speech settings, press Down until you hear "Save a problem report", then press Enter.
 2. Choose "Save the report without my saved games" (or the second item if the problem has to do with a saved game and you are happy to send it too).
 3. The game says where the zip file is, usually on your Desktop.
-4. If the game does not start at all, run `python -m nfl4 --problem-report` from source. It makes the same zip without opening the game.
+4. If the game does not start at all, run `python -m cfb --problem-report` from source. It makes the same zip without opening the game.
 5. Open a new issue in this repository, say in a few words what happened and what you pressed, which screen reader and version you use, and attach the zip.
 
 The report holds the newest logs, a description of your Windows, voices and sound device, your settings and the names of your customization files. It does not hold your Windows account name (it is replaced by `<user>`), your computer name, e-mail addresses, passwords or the text you type. More in [game/README_if_something_goes_wrong.md](game/README_if_something_goes_wrong.md).

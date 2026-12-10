@@ -6,7 +6,7 @@ which is exactly what a voice that emulates a CPU does (SmoothTalker, the owner'
 engine, runs under Unicorn/QEMU, which generates code at run time). python.exe is not built with the flag and runs
 those voices fine, so Brain's exe must not have it either. Only the two flag bytes in the optional header change; the
 appended archive is untouched; the PE checksum is recomputed (it is 0 for most exes: then it stays 0).
-Usage: python clear_cfg_flag.py <nfl4.exe> [--check]    (--check only reports)
+Usage: python clear_cfg_flag.py <cfb.exe> [--check]    (--check only reports)
 """
 import struct
 import sys

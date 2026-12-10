@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from nfl4.data.files import playernames as pn
-from nfl4.game.names import NamePool
-from nfl4.game.rnd import GameRandom
-from nfl4.game.setup import COUNTS, HEADINGS, Roster, adopt_partial_roster, draw_roster, new_game_setup
+from cfb.data.files import playernames as pn
+from cfb.game.names import NamePool
+from cfb.game.rnd import GameRandom
+from cfb.game.setup import COUNTS, HEADINGS, Roster, adopt_partial_roster, draw_roster, new_game_setup
 
 
 def a_roster(prefix="A", quarterback="Unitas"):
@@ -154,7 +154,7 @@ def test_the_partial_names_blank_the_pool_so_the_opponent_cannot_draw_them():
 
 
 def test_the_files_text_decoding_reads_a_windows_code_page_file(tmp_path):
-    from nfl4.data.healing import read_player_text
+    from cfb.data.healing import read_player_text
     roster = a_roster()
     roster.running_backs[0] = "Zoë"
     Path(tmp_path / "f.txt").write_bytes(pn.format_roster(roster).encode("cp1252"))

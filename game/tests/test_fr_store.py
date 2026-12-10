@@ -12,13 +12,13 @@ import random
 import pytest
 
 import filedamage
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise.files import DiskFiles, MemoryFiles
-from nfl4.extras.franchise.league import OFFSEASON, SEASON, LeagueRecord, new_league
-from nfl4.extras.franchise.store import FranchiseStore
-from nfl4.game.names import load_surnames
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise.files import DiskFiles, MemoryFiles
+from cfb.extras.franchise.league import OFFSEASON, SEASON, LeagueRecord, new_league
+from cfb.extras.franchise.store import FranchiseStore
+from cfb.game.names import load_surnames
+from cfb.game.rnd import GameRandom
 from test_files_savedgame import a_game
 
 SURNAMES = load_surnames()
@@ -309,7 +309,7 @@ def test_a_record_written_at_stage_1_with_an_empty_place_is_damage_but_at_a_late
     league = a_league()
     league.stage, league.gtp, league.records = OFFSEASON, 0, [8, 8] * 32
     pid = league.rosters[2][7]                                        # a receiver's place (SR.4: an empty back place is allowed)
-    from nfl4.extras.franchise import real_roster as RR
+    from cfb.extras.franchise import real_roster as RR
     RR.leave(league, league.players[pid], "retired")                  # SR.5: he leaves the chart; a drawn team of six receivers has no seventh
     assert league.has_empty_place()
     for stage_no, usable in ((2, True), (1, False)):
@@ -376,7 +376,7 @@ def test_a_new_franchise_moves_the_old_one_to_old_and_keeps_the_three_newest():
 # ----- the franchise's saved game (design 10.2) -----
 
 def with_extras(saved):
-    from nfl4.extras.state import ExtrasRecord
+    from cfb.extras.state import ExtrasRecord
     saved.extras, saved.extras_marked = ExtrasRecord().to_json(), True
     return saved
 
@@ -421,7 +421,7 @@ def test_a_saved_game_without_the_mark_is_old_and_a_damaged_one_is_named_damaged
 
 
 def test_the_extras_record_without_a_franchise_value_is_the_old_text():
-    from nfl4.extras.state import ExtrasRecord
+    from cfb.extras.state import ExtrasRecord
     record = ExtrasRecord()
     assert "franchise" not in record.to_json() and ExtrasRecord.from_json(record.to_json()).franchise is None
     record.franchise = {"league": "L1", "season": 2, "week": 3}

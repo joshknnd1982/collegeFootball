@@ -6,12 +6,12 @@ can be worked out here; the numbers of the entry are the ones the code must give
 """
 import random
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import history
-from nfl4.extras.franchise.league import LeagueRecord, new_league
-from nfl4.game.names import load_surnames
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import history
+from cfb.extras.franchise.league import LeagueRecord, new_league
+from cfb.game.names import load_surnames
+from cfb.game.rnd import GameRandom
 
 WORDS = history.Words(lambda team: "T%02d" % team)
 
@@ -150,7 +150,7 @@ def test_history_txt_is_plain_lines_in_the_layout_of_the_design():
     text = history.history_text(league, WORDS)
     lines = text.split("\n")
     assert lines[0] == "Franchise history: coach Kim, the T05."
-    assert lines[1] == "Written by NFL Football 4 after season 2." and lines[2] == "" and lines[3] == "Your record"
+    assert lines[1] == "Written by College Football after season 2." and lines[2] == "" and lines[3] == "Your record"
     assert lines[4] == "2 seasons, 23 wins and 9 losses. Play-offs 2 times. Super Bowls won: 1."
     season_2 = lines.index("Season 2")
     assert lines[season_2 - 1] == "" and lines[season_2 + 1].startswith("Champion: T")
@@ -164,6 +164,6 @@ def test_history_txt_is_plain_lines_in_the_layout_of_the_design():
 def test_history_txt_has_no_retired_stars_part_until_there_is_one():
     league = league_with()
     text = history.history_text(league, WORDS)
-    assert text.splitlines()[:4] == ["Franchise history: coach Kim, the T05.", "Written by NFL Football 4 before the first season.", "",
+    assert text.splitlines()[:4] == ["Franchise history: coach Kim, the T05.", "Written by College Football before the first season.", "",
                                      "Your record"]
     assert "League records" not in text and X.text("NXG-18").strip() not in text

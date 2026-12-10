@@ -14,7 +14,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
-from nfl4.speech.sapi5 import SapiBackend  # noqa: E402
+from cfb.speech.sapi5 import SapiBackend  # noqa: E402
 
 ITEMS = ["Voice", "Speech rate", "Speech volume", "Speech pitch", "Speech output, SAPI 5 voice only",
          "Restore the speech settings", "Open the settings folder", "Voice", "Speech rate", "Speech volume",

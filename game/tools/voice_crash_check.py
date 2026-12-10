@@ -1,8 +1,8 @@
-"""Start nfl4 (the source with a Python, or a built nfl4.exe) with a SAPI 5 voice that kills its process, twice, and check the crash guard
+"""Start nfl4 (the source with a Python, or a built cfb.exe) with a SAPI 5 voice that kills its process, twice, and check the crash guard
 (playbook 7.4.5, S8.3). This is inspired by Jim Kitchen.
 
     <python> voice_crash_check.py <voice id> source <python of the bitness to test> [seconds]
-    <python> voice_crash_check.py <voice id> exe <path to nfl4.exe> [seconds]
+    <python> voice_crash_check.py <voice id> exe <path to cfb.exe> [seconds]
 
 Start 1 has the voice saved for the announcer (speech volume 0): it must die with a native exit code (0xC0000409, 0xC0000005, 0xC0000374 ...),
 or live (then the voice is not a crasher in this process and the check says so). A leftover `voice_trial.txt` must be there. Start 2 on the
@@ -17,18 +17,18 @@ import time
 
 voice, kind, command = sys.argv[1], sys.argv[2], sys.argv[3]
 seconds = float(sys.argv[4]) if len(sys.argv) > 4 else 15
-SRC = r"C:\Users\joshk\OneDrive\dev\games\kitchensinc\nfl4\game\src"
-data = tempfile.mkdtemp(prefix="nfl4_vc_")
+SRC = r"C:\Users\joshk\OneDrive\dev\games\collegefootball\game\src"
+data = tempfile.mkdtemp(prefix="cfb_vc_")
 roles = ("announcer", "own_quarterback", "opponent_quarterback", "own_punter", "opponent_punter")
 with open(os.path.join(data, "settings.txt"), "w", encoding="utf-8") as handle:
-    handle.write("# NFL Football 4 settings, format 1\nspeech_output = sapi\n")
+    handle.write("# College Football settings, format 1\nspeech_output = sapi\n")
     for role in roles:
         handle.write(f"volume_{role} = 0\n")
     handle.write(f"voice_announcer = {voice}\nsound_volume = -50\n")
-env = dict(os.environ, NFL4_DATA_DIR=data)
+env = dict(os.environ, CFB_DATA_DIR=data)
 if kind == "source":
     env["PYTHONPATH"] = SRC
-    argv = [command, "-m", "nfl4"]
+    argv = [command, "-m", "cfb"]
 else:
     argv = [command]
 
@@ -61,7 +61,7 @@ logs = []
 folder = os.path.join(data, "logs")
 if os.path.isdir(folder):
     for name in sorted(os.listdir(folder)):
-        if name.startswith("nfl4-2"):
+        if name.startswith("cfb-2"):
             logs.append(open(os.path.join(folder, name), encoding="utf-8", errors="replace").read())
 notice = any("crashed" in text.lower() and "last time" in text.lower() for text in logs[-1:])
 print("start 2: alive=%s after %s s, exit code %s, crashed_voices lists the voice=%s, notice in the second log=%s" % (

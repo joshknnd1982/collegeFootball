@@ -16,23 +16,23 @@ from nflrig import RecordingRules, SimEngine
 from pagrig import make_rig
 from test_fr_injury_flow import OPP, TEAM, WORDS, Rigged, league_at
 
-from nfl4.extras import choices as CH
-from nfl4.extras import nfl_surnames
-from nfl4.extras import real_names as RN
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import injury_flow as F
-from nfl4.extras.franchise.league import new_league
-from nfl4.extras.franchise import ratings as R
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import model as M
-from nfl4.extras.state import ExtrasRecord
-from nfl4.extras import tuning as T
-from nfl4.game import outcome as O
-from nfl4.game.outcome import PlayOutcome
-from nfl4.game.rnd import GameRandom
-from nfl4.game.rules import MENU_QUIET
+from cfb.extras import choices as CH
+from cfb.extras import nfl_surnames
+from cfb.extras import real_names as RN
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import injury_flow as F
+from cfb.extras.franchise.league import new_league
+from cfb.extras.franchise import ratings as R
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import model as M
+from cfb.extras.state import ExtrasRecord
+from cfb.extras import tuning as T
+from cfb.game import outcome as O
+from cfb.game.outcome import PlayOutcome
+from cfb.game.rnd import GameRandom
+from cfb.game.rules import MENU_QUIET
 
 WORD = {"WR": "NXB-T06", "TE": "NXB-T07", "HB": "NXB-T08", "FB": "NXB-T08"}
 

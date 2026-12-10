@@ -8,9 +8,9 @@ import random
 import pytest
 
 from gamerig import Rig
-from nfl4.audio.output import (EXTRA_SLOT, SLOT_AMBIENT, SLOT_CROWD1, SLOT_CROWD2, SLOT_HIKE, SLOT_NOISE, SLOT_ONESHOT,
+from cfb.audio.output import (EXTRA_SLOT, SLOT_AMBIENT, SLOT_CROWD1, SLOT_CROWD2, SLOT_HIKE, SLOT_NOISE, SLOT_ONESHOT,
                                SLOT_TACKLE)
-from nfl4.game.keys import KEY_ENTER
+from cfb.game.keys import KEY_ENTER
 
 
 class ScriptedRnd:
@@ -268,7 +268,7 @@ def test_a_key_typed_during_play_stays_for_the_caller(rig):
 def test_a_waited_sound_switched_off_takes_no_time_and_a_silent_file_takes_its_length(tmp_path):
     """G-A3, D-038: "off" plays nothing and waits nothing; a silent wav of the player's plays and is waited. (A celebration
     sound switched off is not waited either, but since rule 0.14 it also leaves the draw: tests/test_sound_pools.py.)"""
-    from nfl4.audio.soundsconfig import DEFAULT_TEXT, FILE_NAME
+    from cfb.audio.soundsconfig import DEFAULT_TEXT, FILE_NAME
     from wavmaker import write
     player = tmp_path / "sounds"
     player.mkdir()

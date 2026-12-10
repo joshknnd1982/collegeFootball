@@ -10,15 +10,15 @@ import random
 import pytest
 
 from filedamage import BYTE_DAMAGES, apply, holding
-from nfl4.data import customlists as cl
-from nfl4.data.customize import Customization
-from nfl4.extras import nx_texts as X
-from nfl4.extras import remarks as RM
-from nfl4.game.banter_markup import Bleep, Pause, Speak, Text
+from cfb.data import customlists as cl
+from cfb.data.customize import Customization
+from cfb.extras import nx_texts as X
+from cfb.extras import remarks as RM
+from cfb.game.banter_markup import Bleep, Pause, Speak, Text
 from nflrig import nfl_engine_rig
 from randsources import ScriptedRandom, below_value, value_for
 
-GAME = "NFL Football 4"
+GAME = "College Football"
 
 
 # ----- the defaults -----
@@ -39,7 +39,7 @@ def test_the_file_of_the_defaults_lists_every_default_line(tmp_path):
     entries = RM.default_entries()
     assert entries == [(r.id, r.markup) for pool in RM.POOLS_BUILT for r in RM.DEFAULT_POOLS.lines(pool)]
     text = Customization(str(tmp_path / "customize")).default_text("remarks")
-    assert text.startswith("# NFL Football 4 remarks, format 1.\n")
+    assert text.startswith("# College Football remarks, format 1.\n")
     parsed = cl.parse_list(text, GAME, "remarks")
     assert [(e.id, e.value) for e in parsed.entries] == entries and parsed.bad_lines == []
 

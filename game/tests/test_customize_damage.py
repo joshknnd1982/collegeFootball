@@ -15,10 +15,10 @@ import shutil
 import pytest
 
 from filedamage import BYTE_DAMAGES, apply, holding, read_only
-from nfl4.data import customlists as cl
-from nfl4.data.customize import SPECS, Customization, name_problem
-from nfl4.game import league as league_module
-from nfl4.game.names import POOL_SIZE, load_surnames
+from cfb.data import customlists as cl
+from cfb.data.customize import SPECS, Customization, name_problem
+from cfb.game import league as league_module
+from cfb.game.names import POOL_SIZE, load_surnames
 from wavmaker import sine, write
 
 DEFAULTS = {"teams": league_module.DEFAULT_TEAM_NAMES, "divisions": league_module.DEFAULT_DIVISION_NAMES}
@@ -174,7 +174,7 @@ def test_a_file_another_program_holds_is_not_damage_and_nothing_is_written_over_
 def test_a_file_over_eight_megabytes_is_moved_aside_not_copied_and_made_again(tmp_path):
     custom, folder = start(tmp_path)
     path = folder / "teams.txt"
-    path.write_bytes(b"# NFL Football 4 teams, format 1.\r\n" + b"# x\r\n" * 2_000_000)
+    path.write_bytes(b"# College Football teams, format 1.\r\n" + b"# x\r\n" * 2_000_000)
     size = path.stat().st_size
     assert size > 8_000_000
     snap = Customization(str(folder)).snapshot

@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from gamerig import Rig
-from nfl4.audio.output import SLOT_ONESHOT
+from cfb.audio.output import SLOT_ONESHOT
 
 ORIGINAL_MUSIC = {"snd_foot0"}
 ORIGINAL_CELEBRATION = {"snd_foot%d" % n for n in range(15, 25)} | {"snd_foot12"}

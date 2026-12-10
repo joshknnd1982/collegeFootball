@@ -1,4 +1,4 @@
-# NFL Football 4 freeagents, format 1.
+# College Football freeagents, format 1.
 # These are the real NFL free agents a new franchise starts with: every player who was on an NFL roster this season or last season, has not retired,
 # and is on no team's roster, practice squad or reserve list when the list was made.
 # Each line is an ID, an equals sign, the position, the age and the name. The age is a number, or a minus sign when it is not known.

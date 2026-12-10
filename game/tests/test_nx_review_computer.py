@@ -7,9 +7,9 @@ defense, the computer's side (line to gain window: wrong 0 to 29, close 32 to 91
 """
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import review as RV
-from nfl4.game import phrases as P
+from cfb.extras import nx_texts as X
+from cfb.extras import review as RV
+from cfb.game import phrases as P
 from pagrig import Draws, run_steps
 from test_nx_review_plays import FUMBLE, RUN, TD, feed, rule, scene, texts, throw, used_up
 
@@ -116,7 +116,7 @@ def test_the_computer_cannot_challenge_without_a_challenge_or_a_time_out_and_dra
 def test_a_computer_with_one_time_out_and_a_challenge_left_keeps_it_before_the_warning_and_draws_nothing(tmp_path):
     """Rule 1 of design 6.3 (SX.6): the last time out is kept for a challenge until the two-minute warning of the half; after the
     warning rule 2 may call it (the second quarter, the offense inside its own 35 on third down, the clock running)."""
-    from nfl4.extras import timeouts as TO
+    from cfb.extras import timeouts as TO
     before = TO.Situation(2, 2, 100, 20, True, False, -7, 1, False, True, 30, 3, 2)
     assert TO.challenge_possible(before) is True
     assert TO.computer_calls(before, None) is False                       # rnd is None: a draw would raise

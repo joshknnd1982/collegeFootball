@@ -14,15 +14,15 @@ import pytest
 
 import test_rosters_update_sr6 as SR
 from drrig import SURNAMES, full_league
-from nfl4.data import debuglog
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import people, weekly, workload
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import roster_update as RU
-from nfl4.extras.franchise import rosters_flow as F
-from nfl4.extras.franchise.league import SEASON, LeagueError, team_ref
+from cfb.data import debuglog
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import people, weekly, workload
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import roster_update as RU
+from cfb.extras.franchise import rosters_flow as F
+from cfb.extras.franchise.league import SEASON, LeagueError, team_ref
 
 TEAM = 1
 

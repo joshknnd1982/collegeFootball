@@ -73,7 +73,7 @@ def sim_t_game(tmp_path, seed, press_in_1000=12):
 
 
 def properties(rig, engine, rules, result) -> list[str]:
-    from nfl4.extras.timeouts import count_for
+    from cfb.extras.timeouts import count_for
     used = rules
     problems = []
     if any(left < 0 for _, left, _ in used.lefts):

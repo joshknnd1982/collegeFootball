@@ -33,14 +33,14 @@ GAME = Path(__file__).resolve().parent.parent
 NFL4 = GAME.parent
 DATA = GAME / "assets" / "data"
 URL = "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv"
-UA = "nfl4-roster-update/1.0 (maintainer's tool of a free audio football game for blind players; +https://github.com/joshknnd1982)"
+UA = "cfb-roster-update/1.0 (maintainer's tool of a free audio football game for blind players; +https://github.com/joshknnd1982)"
 MIN_COUNT = 5000                  # a table that gives fewer surnames is not the players table: nothing is written
 _GOOD = re.compile(r"^[A-Za-z][A-Za-z .'\-]{0,28}[A-Za-z.]$")
 _ROSTER_LINE = re.compile(r"^\s*T\d{1,2}P\d{1,3}\s*=\s*(?:\S+\s+)?\S+\s+(?:\d{1,2}|-)\s+(.+?)\s*$", re.IGNORECASE)
 _FREE_LINE = re.compile(r"^\s*F\d{1,4}\s*=\s*\S+\s+(?:\d{1,2}|-)\s+(.+?)\s*$", re.IGNORECASE)
 _SUFFIX = re.compile(r"\s+(?:Jr\.?|Sr\.?|II|III|IV|V)$", re.IGNORECASE)
 
-HEADER = """# NFL Football 4 nflsurnames, format 1.
+HEADER = """# College Football nflsurnames, format 1.
 # These are the surnames of real NFL players.
 # With the N. F. L. rules every made-up player of the game takes one of these last names, with a first name of the game's own list: the players of a
 # Franchise's later draft classes, the undrafted, the stand-ins of injured men and the practice squads' new men. No made-up player has the full name of

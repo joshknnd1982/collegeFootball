@@ -5,12 +5,12 @@ import pytest
 from drrig import at_stage, draft_league, offseason_rig, saved_league
 from frrig import DOWN, ENTER, ESC, F9, UP, spoken
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import market as M
-from nfl4.extras.franchise import resign
-from nfl4.extras.franchise.league import LeagueRecord
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import market as M
+from cfb.extras.franchise import resign
+from cfb.extras.franchise.league import LeagueRecord
 
 TEAM = 5
 OWN = (33, 0, 7)                                     # the player's own players who were not signed again: the quarterback, a running back, a receiver
@@ -341,7 +341,7 @@ def test_one_free_agent_on_the_market_is_told_in_the_singular(tmp_path):
 
 def test_an_offer_he_cannot_pay_is_not_in_the_menu(tmp_path):
     def poor(league):
-        from nfl4.extras.franchise import real_roster as RR
+        from cfb.extras.franchise import real_roster as RR
         for player in RR.members(league, TEAM):
             player.salary = 80                                              # SR.5: 50 contracts of 8.0 million: hardly any room
     league = market_league(mutate=poor)
@@ -550,7 +550,7 @@ FREE_AGENTS_IN_F9 = [F9, DOWN, DOWN, DOWN, DOWN, ENTER] + [DOWN] * 8 + [ENTER]  
 
 
 def test_f9_lists_the_free_agents_with_their_asking_prices_during_the_stage(tmp_path, monkeypatch):
-    from nfl4.extras.franchise import menus
+    from cfb.extras.franchise import menus
     lists = []
     real = menus._lines_picker
 
@@ -568,8 +568,8 @@ def test_f9_lists_the_free_agents_with_their_asking_prices_during_the_stage(tmp_
 
 
 def test_the_list_of_free_agents_is_empty_when_the_market_is_not_open():
-    from nfl4.extras.franchise import market_flow
-    from nfl4.extras.franchise.history import Words
+    from cfb.extras.franchise import market_flow
+    from cfb.extras.franchise.history import Words
     league = market_league()
     words = Words(lambda team: "team %d" % team)
     assert league.market is None and market_flow.market_lines(league, words) == []
@@ -584,7 +584,7 @@ def test_f9_says_the_market_is_closed_outside_the_stage(tmp_path):
 
 
 def test_the_franchise_menu_lists_the_free_agents_after_the_salary_cap(tmp_path, monkeypatch):
-    from nfl4.game import spoken_menu
+    from cfb.game import spoken_menu
     seen = []
     real = spoken_menu.SpokenMenu.__init__
 

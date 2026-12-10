@@ -47,15 +47,15 @@ from pathlib import Path
 
 GAME = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(GAME / "src"))
-from nfl4.extras import roster_file as RF          # noqa: E402  (the same format and checks as the game)
-from nfl4.extras.roster_nfl import (                              # noqa: E402  RC (D-196): the official pages' reading and
+from cfb.extras import roster_file as RF          # noqa: E402  (the same format and checks as the game)
+from cfb.extras.roster_nfl import (                              # noqa: E402  RC (D-196): the official pages' reading and
     TEAMS, SECTIONS, KR_LABELS, PR_LABELS, FAMILY, OPEN, OPEN_FAMILY, SAFETY_WORDS, NICKEL_ROWS, family, _SUFFIX, name_key,   # the conversion, shared with the game's own update
     loose_key, Matcher, _text, _slug, PageMan, parse_roster_page, parse_depth_page, map_chart, map_label, map_word, word_family, Built,
     build_team, CHART_SKIP_ROWS, _top, chart_starters, sleeper_starters, agreed_starters_first, read_previous, return_elevations)
 
 NFL4 = GAME.parent
 DATA = GAME / "assets" / "data"
-UA = "nfl4-roster-update/1.0 (maintainer's tool of a free audio football game for blind players; +https://github.com/joshknnd1982)"
+UA = "cfb-roster-update/1.0 (maintainer's tool of a free audio football game for blind players; +https://github.com/joshknnd1982)"
 SEASON = 2026
 
 NV_TEAM = {nv: t for t, _, _, nv, _ in TEAMS}
@@ -89,7 +89,7 @@ class Fetcher:
                 rp = None                                 # the host cannot be reached: fetch nothing from it
             self.robots[base] = rp
         rp = self.robots[base]
-        return rp is not None and rp.can_fetch("nfl4-roster-update", url)
+        return rp is not None and rp.can_fetch("cfb-roster-update", url)
 
     def _request(self, url, accept="*/*"):
         wait = self.pause - (time.monotonic() - self.last)
@@ -446,7 +446,7 @@ def read_fa_settlements(text: str) -> set:
     return read_fa_rules(text)[0]
 
 
-FA_HEADER = """# NFL Football 4 freeagents, format 1.
+FA_HEADER = """# College Football freeagents, format 1.
 # These are the real NFL free agents a new franchise starts with: every player who was on an NFL roster this season or last season, has not retired,
 # and is on no team's roster, practice squad or reserve list when the list was made.
 # Each line is an ID, an equals sign, the position, the age and the name. The age is a number, or a minus sign when it is not known.
@@ -648,7 +648,7 @@ def free_agent_pool(nv_players: bytes | None, on_team, sl_free, today: str, sl_a
     `notes` a list for the men whose position a hash settled."""
     if not nv_players:
         return []
-    from nfl4.extras.real_names import name_problem
+    from cfb.extras.real_names import name_problem
     sl_all = list(sl_all) if sl_all is not None else list(sl_free)
     by_id, by_name = _sleeper_links(sl_all)
     by_player = {str(p.get("player_id")): p for p in sl_all if p.get("player_id")}

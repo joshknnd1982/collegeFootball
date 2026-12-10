@@ -7,14 +7,14 @@ from a run of the game (B-X38); the speech is the fake SAPI's list of (text, spe
 """
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import onside as ON
-from nfl4.extras import tuning as T
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game import outcome as O
-from nfl4.game import phrases as P
-from nfl4.game.rules import (CLASSIC, KICK_AGAIN, NEXT_DOWN, NORMAL_KICKOFF, ONSIDE_KEPT, ONSIDE_KICKOFF, ONSIDE_LOST,
+from cfb.extras import nx_texts as X
+from cfb.extras import onside as ON
+from cfb.extras import tuning as T
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.state import ExtrasRecord
+from cfb.game import outcome as O
+from cfb.game import phrases as P
+from cfb.game.rules import (CLASSIC, KICK_AGAIN, NEXT_DOWN, NORMAL_KICKOFF, ONSIDE_KEPT, ONSIDE_KICKOFF, ONSIDE_LOST,
                              ONSIDE_RUN)
 from nflrig import nfl_engine_rig
 from pagrig import Draws, sounds_played

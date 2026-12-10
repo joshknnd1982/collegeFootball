@@ -9,14 +9,14 @@ tests/test_fr_todo.py and tests/test_fr_news.py.
 from drrig import at_stage, draft_league, offseason_rig, saved_league
 from frrig import (COACH_AND_TEAM, DOWN, ENTER, ESC, F1, F9, WANT_FRANCHISE, enter_until, franchise_rig, quit_policy, run_until,
                    spoken)
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import staff as ST
-from nfl4.extras.franchise import todo, weekly
-from nfl4.extras.franchise.league import team_index
-from nfl4.extras.playbooks import DEFAULT_TABLE
-from nfl4.game.keys import GameQuit
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import staff as ST
+from cfb.extras.franchise import todo, weekly
+from cfb.extras.franchise.league import team_index
+from cfb.extras.playbooks import DEFAULT_TABLE
+from cfb.game.keys import GameQuit
 
 GAME = [ENTER, ENTER, ENTER]
 TO_FRANCHISE_MENU = [F9] + [DOWN] * 4 + [ENTER]               # F9, down to the Franchise item, into it
@@ -49,7 +49,7 @@ def at(text, sentence, start=0):
 def test_a_week_speaks_the_news_then_the_to_do_list_then_the_coachs_select_and_none_of_them_again_on_f1(tmp_path):
     rig = run(tmp_path, GAME + [ENTER, F1, F1])
     text = spoken(rig)
-    week2 = at(text, " This is week  2 of Josh Kennedy's N. F. L. football ")
+    week2 = at(text, " This is week  2 of Josh Kennedy's college football ")
     news = at(text, X.text("NXN-01"), week2)
     listing = at(text, X.text("NXD-02", coach="kim"), news)
     item = at(text, X.text("NXD-05", n=1), listing)
@@ -300,7 +300,7 @@ def test_f9_news_says_there_is_none_before_the_first_week_has_been_played(tmp_pa
 
 
 def test_the_staff_setting_is_in_the_franchise_settings_and_kept(tmp_path):
-    from nfl4.data import settingsfile
+    from cfb.data import settingsfile
     rig = run(tmp_path, TO_FRANCHISE_MENU + [DOWN] * 14 + [ENTER, ENTER, ESC, ESC, ESC])      # settings: the 11th item since SX.8l   # D-136: practice squad is the 10th item   # D-216: injured reserve after the injury report   # Q-088 (D-239): Quarterbacks after your depth chart
     assert rig.game.options.settings.game.nx_fr_auto is True and "nx_fr_auto = on" in settingsfile.render(rig.game.options.settings)
     assert any(X.text("NXF-20") + "," + X.text("NXM-20") in t for t in spoken(rig))
@@ -347,7 +347,7 @@ def test_a_whole_season_has_the_news_of_weeks_1_to_15_and_extra_work_in_four_wee
 
 
 def test_the_regular_season_is_weeks_1_to_16_of_a_league_in_its_season_stage():
-    from nfl4.extras.franchise.league import OFFSEASON
+    from cfb.extras.franchise.league import OFFSEASON
     record = draft_league(stage_no=D.STAGE_REVIEW)
     record.stage = "season"
     for week, wanted in ((0, False), (1, True), (16, True), (17, False), (20, False)):

@@ -9,9 +9,9 @@ import random
 
 import pytest
 
-from nfl4.extras import playbook_data as D
-from nfl4.extras import playbooks as PB
-from nfl4.extras.plays import catalog as C
+from cfb.extras import playbook_data as D
+from cfb.extras import playbooks as PB
+from cfb.extras.plays import catalog as C
 from nflrig import RecordingRules, sim_game
 from pagrig import make_rig, play
 

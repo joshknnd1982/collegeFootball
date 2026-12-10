@@ -3,8 +3,8 @@ import time
 
 import pytest
 
-from nfl4.speech import waveout
-from nfl4.speech.waveout import STUCK_SECONDS, WaveOut, WaveOutError
+from cfb.speech import waveout
+from cfb.speech.waveout import STUCK_SECONDS, WaveOut, WaveOutError
 
 
 def silence(seconds, rate=44100):

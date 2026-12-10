@@ -12,13 +12,13 @@ import pytest
 
 from frrig import (COACH_AND_TEAM, DOWN, ENTER, ESC, F9, UP, WANT_CLASSIC, WANT_FRANCHISE, enter_until, franchise_rig, run_until,
                    spoken)
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import history as fr_history
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.extras.franchise.league import LeagueError, LeagueRecord
-from nfl4.game.pag import GameResult
-from nfl4.game.setup import Roster
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import history as fr_history
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.extras.franchise.league import LeagueError, LeagueRecord
+from cfb.game.pag import GameResult
+from cfb.game.setup import Roster
 from programrig import Outcome, preset_season
 
 QUESTION = X.text("NXF-01", coach="coach")
@@ -56,7 +56,7 @@ def test_with_rules_classic_nothing_of_the_franchise_is_asked_made_or_opened(tmp
 
 def f9_labels(monkeypatch, rig):
     """The labels of the root of F9 each time it opens (the items are built per opening, design 13)."""
-    from nfl4.game import spoken_menu
+    from cfb.game import spoken_menu
     seen = []
     real = spoken_menu.SpokenMenu.__init__
 
@@ -72,13 +72,13 @@ def test_with_rules_classic_f9s_list_is_exactly_the_five_items_of_the_original(t
     rig = franchise_rig(tmp_path, [F9, ESC], nfl=False, preset=preset_season(),
                         policy=enter_until(lambda: len(rig.keys.read) >= 1))
     seen = f9_labels(monkeypatch, rig)
-    assert seen[0][1] == ["Speech settings.", "Sounds.", "Customize the names and the commentary.", "Rules.", "About NFL Football 4."]
+    assert seen[0][1] == ["Speech settings.", "Sounds.", "Customize the names and the commentary.", "Rules.", "About College Football."]
 
 
 def test_with_the_nfl_rules_f9_gets_the_franchise_item_after_rules_and_before_about(tmp_path, monkeypatch):
     rig = franchise_rig(tmp_path, [F9, ESC], preset=preset_season(), policy=enter_until(lambda: len(rig.keys.read) >= 1))
     seen = f9_labels(monkeypatch, rig)
-    assert seen[0][1][3:] == ["Rules.", "Franchise", "About NFL Football 4."] and len(seen[0][1]) == 6
+    assert seen[0][1][3:] == ["Rules.", "Franchise", "About College Football."] and len(seen[0][1]) == 6
 
 
 # ----- the question at a new season (design 3.2) -----
@@ -174,7 +174,7 @@ def test_three_whole_seasons_with_their_history_right_after_each(tmp_path):
         seen.append(len(record.results))
         return real(record)
     fr_history.build_entry = spy
-    from nfl4.extras.franchise.store import FranchiseStore
+    from cfb.extras.franchise.store import FranchiseStore
     start = {}
     real_create = FranchiseStore.create
 
@@ -268,12 +268,12 @@ def test_a_restart_in_week_1_does_not_tell_the_season_line_again_and_a_restart_i
     run_until(second)
     text = spoken(second)
     assert X.text("NXF-08", n=1) not in text and QUESTION not in text and X.text("NXF-05", team="Bengals") not in text
-    assert text[1:3] and " This is week  1 of Josh Kennedy's N. F. L. football " in text
+    assert text[1:3] and " This is week  1 of Josh Kennedy's college football " in text
     third = franchise_rig(tmp_path / "three", [], files=first.files, kind="franchise",
                           policy=enter_until(lambda: third.game.season.gtp == 6))
     run_until(third)
     text = spoken(third)
-    assert " This is week  5 of Josh Kennedy's N. F. L. football " in text and " This is week  1 of Josh Kennedy's N. F. L. football " not in text
+    assert " This is week  5 of Josh Kennedy's college football " in text and " This is week  1 of Josh Kennedy's college football " not in text
 
 
 def test_a_franchise_file_that_is_missing_at_the_start_makes_a_classic_season_with_the_notice(tmp_path):
@@ -377,7 +377,7 @@ def test_playing_classic_seasons_from_the_franchise_goes_back_to_the_classic_wee
     assert X.text("NXF-06") in text and rig.game.program.mode.kind == "classic" and rig.game.season_store is None      # the rig's classic stores
     assert settings_of(rig).nx_season_kind == "classic" and rig.game.season.coach == "Kim"
     tail = text[text.index(X.text("NXF-06")):]
-    assert " This is week  4 of Josh Kennedy's N. F. L. football " in tail                       # the classic season goes on at week 4
+    assert " This is week  4 of Josh Kennedy's college football " in tail                       # the classic season goes on at week 4
     assert [play["gtp"] for play in rig.plays] == [3, 1, 2, 4]
     assert league(rig).gtp == 3 and league(rig).season == 1                              # the franchise waits at its week 3
     assert X.text("NXF-05", team=team) not in text
@@ -415,7 +415,7 @@ def test_changing_the_rules_to_classic_while_the_franchise_is_in_use_says_it_wai
 
 def test_a_game_saved_in_the_franchise_is_loaded_at_the_next_start_of_that_week(tmp_path):
     from test_files_savedgame import a_game
-    from nfl4.extras.state import ExtrasRecord
+    from cfb.extras.state import ExtrasRecord
 
     def save_it(r):
         saved = a_game()
@@ -442,7 +442,7 @@ def test_a_game_saved_in_the_franchise_is_loaded_at_the_next_start_of_that_week(
 # ----- H14 in the engine, a season that ended and was not begun, history.txt -----
 
 def test_every_result_of_a_regular_week_goes_through_h14_once_with_both_teams_and_the_scores(tmp_path):
-    from nfl4.game.season_engine import CLASSIC_SEASON_HOOKS, ClassicSeasonHooks
+    from cfb.game.season_engine import CLASSIC_SEASON_HOOKS, ClassicSeasonHooks
 
     class Recorder(ClassicSeasonHooks):                 # the hooks object has three calls since SX.8b; this one records the first
         def __init__(self):
@@ -465,7 +465,7 @@ def test_every_result_of_a_regular_week_goes_through_h14_once_with_both_teams_an
 def test_a_season_that_ended_but_whose_offseason_had_not_begun_starts_the_offseason_at_the_next_start(tmp_path, monkeypatch):
     # the player wins until the conference championship and loses it: the engine writes the week 0 (football.gtp = 0) and the
     # offseason begins at once, so the file as it was at that moment is the one a crash there would leave
-    from nfl4.extras.franchise.store import FranchiseStore
+    from cfb.extras.franchise.store import FranchiseStore
     kept = {}
     real = FranchiseStore.save
 
@@ -505,7 +505,7 @@ def test_history_txt_is_written_again_from_the_record_when_it_was_deleted(tmp_pa
 
 
 def test_a_file_written_at_each_stage_of_the_offseason_loads_and_the_offseason_goes_on_from_it(tmp_path, monkeypatch):
-    from nfl4.extras.franchise.store import FranchiseStore
+    from cfb.extras.franchise.store import FranchiseStore
     kept = {}
     real = FranchiseStore.save
 
@@ -529,8 +529,8 @@ def test_a_file_written_at_each_stage_of_the_offseason_loads_and_the_offseason_g
 
 
 def test_the_franchise_folder_on_disk_is_never_made_by_a_classic_season_with_either_rules(tmp_path):
-    from nfl4.extras.franchise.files import DiskFiles
-    from nfl4.extras.franchise.store import FranchiseStore
+    from cfb.extras.franchise.files import DiskFiles
+    from cfb.extras.franchise.store import FranchiseStore
     for name, nfl, answers in (("classic", False, COACH_AND_TEAM), ("nfl", True, WANT_CLASSIC + COACH_AND_TEAM)):
         folder = tmp_path / name / "franchise"
         rig = franchise_rig(tmp_path / name, answers, nfl=nfl, policy=enter_until(lambda: rig.game.season.gtp == 3))

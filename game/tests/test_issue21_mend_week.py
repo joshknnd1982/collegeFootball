@@ -13,12 +13,12 @@ league or a week not yet prepared; the week's menu and the kick-off both call it
 import pytest
 
 from drrig import SURNAMES, full_league
-from nfl4.data import debuglog
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import mode as M
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import rosters_flow, weekly
-from nfl4.extras.franchise.league import SEASON, LeagueError
+from cfb.data import debuglog
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import mode as M
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import rosters_flow, weekly
+from cfb.extras.franchise.league import SEASON, LeagueError
 
 TEAM = 1
 

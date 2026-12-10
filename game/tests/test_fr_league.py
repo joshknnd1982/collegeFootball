@@ -9,14 +9,14 @@ import random
 
 import pytest
 
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise.league import (OFFSEASON, SEASON, LeagueError, LeagueRecord, NewerFormat, Player, new_league,
+from cfb.extras import tuning as T
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise.league import (OFFSEASON, SEASON, LeagueError, LeagueRecord, NewerFormat, Player, new_league,
                                           team_index, team_ref)
-from nfl4.game.names import load_surnames
-from nfl4.game.rnd import GameRandom
-from nfl4.game.setup import Roster
+from cfb.game.names import load_surnames
+from cfb.game.rnd import GameRandom
+from cfb.game.setup import Roster
 
 SURNAMES = load_surnames()
 

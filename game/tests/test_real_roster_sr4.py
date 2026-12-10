@@ -8,18 +8,18 @@ import random
 import pytest
 
 from drrig import SURNAMES, legacy_data
-from nfl4.extras import depth_chart as DC
-from nfl4.extras import real_names as R
-from nfl4.extras import roster_file as RF
-from nfl4.extras import roster_model as RM
-from nfl4.extras import tuning as T
-from nfl4.extras import usage
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.extras.franchise.league import LeagueRecord, new_league
-from nfl4.extras.franchise.store import FranchiseStore
-from nfl4.game.rnd import GameRandom
+from cfb.extras import depth_chart as DC
+from cfb.extras import real_names as R
+from cfb.extras import roster_file as RF
+from cfb.extras import roster_model as RM
+from cfb.extras import tuning as T
+from cfb.extras import usage
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.extras.franchise.league import LeagueRecord, new_league
+from cfb.extras.franchise.store import FranchiseStore
+from cfb.game.rnd import GameRandom
 
 BEARS, DOLPHINS = 17, 6
 
@@ -171,7 +171,7 @@ def test_a_new_franchise_round_trips_in_format_18_and_its_lineup_plays_the_empty
     again = LeagueRecord.from_json(text)
     again.reserves_on = True
     assert again.to_json() == text
-    from nfl4.extras.franchise import injuries as I
+    from cfb.extras.franchise import injuries as I
     table = I.lineup(league, BEARS, 1, staff=True)
     assert [row[0] for row in table[3:6]] == [I.EMPTY] * 3 and table[3][1] == "Roschon Johnson"
     roster = league.roster_for_game(BEARS)
@@ -329,7 +329,7 @@ def test_an_older_depth_setting_by_group_is_read_through_the_conversion_table():
 def test_a_whole_quick_game_of_the_real_rosters_never_gives_an_empty_back_place_the_ball(tmp_path, monkeypatch):
     from pagrig import make_rig
     from programrig import said
-    from nfl4.extras import nfl_rules
+    from cfb.extras import nfl_rules
     drawn = []
     original = nfl_rules.NflRules.draw_carrier
 

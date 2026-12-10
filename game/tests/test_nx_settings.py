@@ -10,15 +10,15 @@ import os
 
 import pytest
 
-from nfl4.data import settingsfile
-from nfl4.data.customize import Customization
-from nfl4.data.settings import Settings
-from nfl4.extras import nx_texts as X
-from nfl4.extras.nfl_rules import NflRules, is_nfl, rules_from_settings
-from nfl4.extras.remarks import RemarkPools
-from nfl4.game import extra_texts as words
-from nfl4.extras.classic_radio import ClassicRadioRules
-from nfl4.game.rules import CLASSIC
+from cfb.data import settingsfile
+from cfb.data.customize import Customization
+from cfb.data.settings import Settings
+from cfb.extras import nx_texts as X
+from cfb.extras.nfl_rules import NflRules, is_nfl, rules_from_settings
+from cfb.extras.remarks import RemarkPools
+from cfb.game import extra_texts as words
+from cfb.extras.classic_radio import ClassicRadioRules
+from cfb.game.rules import CLASSIC
 from programrig import DOWN, ENTER, ESC, F1, said
 from test_functions import TOP, rig_for
 
@@ -179,7 +179,7 @@ def test_remarks_txt_is_made_and_used_in_both_modes_and_the_other_extras_only_wi
     remarks = os.path.join(folder, "remarks.txt")
     penalties = os.path.join(folder, "penalties.txt")
     assert os.path.isfile(remarks) and isinstance(rig.game.remark_pools, RemarkPools) and not os.path.exists(penalties)
-    assert open(remarks, encoding="utf-8").readline().strip() == "# NFL Football 4 remarks, format 1."
+    assert open(remarks, encoding="utf-8").readline().strip() == "# College Football remarks, format 1."
     rig.game.options.settings.game.rules = "nfl"
     rig.game.apply_rules_setting()
     assert os.path.isfile(penalties) and isinstance(rig.game.remark_pools, RemarkPools)

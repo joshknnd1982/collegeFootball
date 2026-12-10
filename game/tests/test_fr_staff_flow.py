@@ -9,13 +9,13 @@ import pytest
 from drrig import at_stage, draft_league, offseason_rig, saved_league
 from frrig import DOWN, ENTER, ESC, F9, spoken
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import staff as S
-from nfl4.extras.franchise import staff_flow as SF
-from nfl4.extras.franchise.league import LeagueError, LeagueRecord
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import staff as S
+from cfb.extras.franchise import staff_flow as SF
+from cfb.extras.franchise.league import LeagueError, LeagueRecord
 
 TEAM = 5
 HEADER = " stage 2 of 9. the staff. "
@@ -99,7 +99,7 @@ def test_a_fired_player_hears_why_chooses_among_other_teams_and_the_job_is_writt
     assert saved.team == offers[1] and S.coach_of(saved, TEAM)["name"] != "Kim" and S.coach_of(saved, offers[1])["approval"] == T.FR_APPROVAL_START
     first_move = next(said for _stage, _pick, _count, raw, said in rig.saves if raw is not None and json.loads(raw)["team"] == offers[1])
     assert first_move <= told                                              # B-X53: written before it is told
-    from nfl4.extras.franchise.league import team_ref
+    from cfb.extras.franchise.league import team_ref
     assert (rig.game.season.tn1, rig.game.season.tn2) == team_ref(offers[1])        # the season's own team follows at once
     for number, t in enumerate(offers[:2], start=1):                      # the first item is said with the question, the second after Down
         assert " %d. %s " % (number, X.text("NXV-A01", team=words.team_name(t), r=league.strength(t), k=league.rank_of(t)).strip()) in text
@@ -216,7 +216,7 @@ def test_the_new_season_says_the_owners_goal(tmp_path):
 
 
 def test_f9_has_your_job_and_staff_with_the_goal_the_job_rating_and_the_coordinators(tmp_path, monkeypatch):
-    from nfl4.extras.franchise import menus
+    from cfb.extras.franchise import menus
     lists = []
     real = menus._lines_picker
 
@@ -286,7 +286,7 @@ def game_plan_rig(tmp_path, monkeypatch, keys):
     player's playbooks his team's: week 1's game plan item and game."""
     from frrig import COACH_AND_TEAM, WANT_FRANCHISE, franchise_rig, run_until
     from frrig import quit_policy
-    from nfl4.extras import playbook_data as PD
+    from cfb.extras import playbook_data as PD
     real = S.new_staff
 
     def shifted(league, surnames, team_styles=PD.TEAM_STYLES):
@@ -305,9 +305,9 @@ def game_plan_rig(tmp_path, monkeypatch, keys):
 
 
 def test_the_game_plan_names_the_opponents_coordinators_styles_not_the_files(tmp_path, monkeypatch):
-    from nfl4.extras import playbook_data as PD
-    from nfl4.extras.franchise.league import team_index
-    from nfl4.extras.playbooks import DEFAULT_TABLE
+    from cfb.extras import playbook_data as PD
+    from cfb.extras.franchise.league import team_index
+    from cfb.extras.playbooks import DEFAULT_TABLE
     rig = game_plan_rig(tmp_path, monkeypatch, [])
     league = rig.fstore.league
     division, place, _flag = league.schedule[0]
@@ -357,7 +357,7 @@ def test_an_empty_roster_place_at_the_stage_of_the_staff_is_damage():
 
 
 def test_f9_your_job_and_staff_says_he_was_fired_while_the_job_question_waits(tmp_path, monkeypatch):
-    from nfl4.extras.franchise import menus
+    from cfb.extras.franchise import menus
     lists = []
     real = menus._lines_picker
 

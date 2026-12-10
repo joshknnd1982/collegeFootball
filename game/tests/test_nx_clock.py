@@ -6,14 +6,14 @@ planned by hand: an unplanned, unused or wrongly sized draw fails).
 """
 import pytest
 
-from nfl4.extras import clock as C
-from nfl4.extras import rules_2026 as R
-from nfl4.extras import tuning as T
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game import outcome as O
-from nfl4.game.gamestate import GameState
-from nfl4.game.outcome import PlayOutcome
-from nfl4.game.rnd import GameRandom
+from cfb.extras import clock as C
+from cfb.extras import rules_2026 as R
+from cfb.extras import tuning as T
+from cfb.extras.state import ExtrasRecord
+from cfb.game import outcome as O
+from cfb.game.gamestate import GameState
+from cfb.game.outcome import PlayOutcome
+from cfb.game.rnd import GameRandom
 from randsources import ScriptedRandom, below_value
 
 

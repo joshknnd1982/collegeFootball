@@ -13,12 +13,12 @@ import os
 import pytest
 
 from filedamage import holding
-from nfl4.audio.library import SOUND_FILE_NOTICE
-from nfl4.data import customlists as cl
-from nfl4.data.customize import Customization, name_problem
+from cfb.audio.library import SOUND_FILE_NOTICE
+from cfb.data import customlists as cl
+from cfb.data.customize import Customization, name_problem
 from gamerig import Rig
-from nfl4.game.banter_markup import parse_markup
-from nfl4.game.line_player import MAX_LINE_SOUND_SECONDS, play_line
+from cfb.game.banter_markup import parse_markup
+from cfb.game.line_player import MAX_LINE_SOUND_SECONDS, play_line
 from randsources import ScriptedRandom
 from wavmaker import sine, write
 

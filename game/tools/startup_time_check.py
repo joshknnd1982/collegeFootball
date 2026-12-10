@@ -1,5 +1,5 @@
-"""Time from starting nfl4.exe to its window, its log's first line and the first speech command (playbook 7.4.3). Inspired by Jim Kitchen.
-Usage: <python with pywin32> startup_time_check.py <nfl4.exe> [runs]   (speech volume 0, sound volume 0)"""
+"""Time from starting cfb.exe to its window, its log's first line and the first speech command (playbook 7.4.3). Inspired by Jim Kitchen.
+Usage: <python with pywin32> startup_time_check.py <cfb.exe> [runs]   (speech volume 0, sound volume 0)"""
 import datetime
 import os
 import re
@@ -30,7 +30,7 @@ for i in range(runs):
     data = tempfile.mkdtemp(prefix="brain_start_")
     os.makedirs(data, exist_ok=True)
     open(os.path.join(data, "settings.txt"), "w").write("# Brain settings, format 1\nspeech_volume = 0\nsound_volume = 0\n")
-    env = dict(os.environ, NFL4_DATA_DIR=data, NFL4_DEBUG="1")
+    env = dict(os.environ, CFB_DATA_DIR=data, CFB_DEBUG="1")
     wall0 = datetime.datetime.now()
     t0 = time.perf_counter()
     proc = subprocess.Popen([exe], env=env, cwd=os.path.dirname(exe))
@@ -38,12 +38,12 @@ for i in range(runs):
     while time.perf_counter() - t0 < 20:
         if window_at is None and window_for(proc.pid):
             window_at = time.perf_counter() - t0
-        log = os.path.join(data, "logs", "nfl4.log")
+        log = os.path.join(data, "logs", "cfb.log")
         if os.path.exists(log) and "speak 'My Brain" in open(log, encoding="utf-8", errors="replace").read():
             break
         time.sleep(0.01)
     spoke_at = time.perf_counter() - t0
-    text = open(os.path.join(data, "logs", "nfl4.log"), encoding="utf-8", errors="replace").read().splitlines()
+    text = open(os.path.join(data, "logs", "cfb.log"), encoding="utf-8", errors="replace").read().splitlines()
     first = datetime.datetime.strptime(text[0][:23], "%Y-%m-%d %H:%M:%S,%f")
     starting = (first - wall0).total_seconds()
     subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)

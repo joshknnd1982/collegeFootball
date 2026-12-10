@@ -7,15 +7,15 @@ starts the list again for those left, the division winners seeded by the wild ca
 """
 from types import SimpleNamespace
 
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise.league import LeagueRecord, team_index
-from nfl4.extras.franchise.mode import FranchiseHooks
-from nfl4.game import tiebreak as TB
-from nfl4.game.league import League
-from nfl4.game.playoffs import TeamRef, real_end_of_regular_season, tiebreak_table
-from nfl4.extras import nx_texts as NX
-from nfl4.game.season_engine import CLASSIC_SEASON_HOOKS, SeasonEngine
-from nfl4.game.standings import Records, standings_speech
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise.league import LeagueRecord, team_index
+from cfb.extras.franchise.mode import FranchiseHooks
+from cfb.game import tiebreak as TB
+from cfb.game.league import League
+from cfb.game.playoffs import TeamRef, real_end_of_regular_season, tiebreak_table
+from cfb.extras import nx_texts as NX
+from cfb.game.season_engine import CLASSIC_SEASON_HOOKS, SeasonEngine
+from cfb.game.standings import Records, standings_speech
 
 R = TB.Ref
 

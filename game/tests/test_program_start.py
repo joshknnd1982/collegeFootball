@@ -3,20 +3,20 @@
 GAME_SPEC 3 steps 3 to 7 (CODE (lifted) Form_Load p_486990 0x486f9b to 0x4882de), rule 0.5.1 (the title), G-F1, G-S8, D-022
 item 4, D-006. Every expected list below was written from the lifted lines (the addresses are in game/program.py).
 """
-from nfl4.game import extra_texts as words
-from nfl4.game import help_texts as H
-from nfl4.game import program_texts as P
-from nfl4.game import prompt_texts as T
-from nfl4.game import texts
-from nfl4.speech.roles import ANNOUNCER
-from nfl4.speech.voices import VoiceInfo
+from cfb.game import extra_texts as words
+from cfb.game import help_texts as H
+from cfb.game import program_texts as P
+from cfb.game import prompt_texts as T
+from cfb.game import texts
+from cfb.speech.roles import ANNOUNCER
+from cfb.speech.voices import VoiceInfo
 from programrig import DOWN, ENTER, ESC, preset_season, program_rig, said, sound_events
 from seasonrig import RecordingStore
 
 EXIT_KEYS = [DOWN, DOWN, DOWN, ENTER]         # the main menu: choice 4, exit game
 INTRO, CROWD1, CROWD2 = "snd_foot0", "snd_foot1", "snd_foot2"
 SLOT_ONESHOT, SLOT_CROWD1, SLOT_CROWD2 = 0, 1, 2
-WEEK_1 = " This is week  1 of Josh Kennedy's N. F. L. football "      # Str$(1) is " 1": two spaces, as in the original
+WEEK_1 = " This is week  1 of Josh Kennedy's college football "      # Str$(1) is " 1": two spaces, as in the original
 
 
 class Catalog:
@@ -190,7 +190,7 @@ def test_a_new_season_asks_the_coach_the_team_makes_the_schedule_and_writes_week
 def test_a_season_that_continues_asks_nothing_and_goes_to_the_week_line(tmp_path):
     rig = program_rig(tmp_path, EXIT_KEYS, preset=preset_season(coach="Bob", team=(3, 2), gtp=5)).run()
     spoken = said(rig)
-    assert T.ENTER_COACH not in spoken and spoken[1] == " This is week  5 of Josh Kennedy's N. F. L. football "
+    assert T.ENTER_COACH not in spoken and spoken[1] == " This is week  5 of Josh Kennedy's college football "
 
 
 def test_the_log_is_opened_once_after_the_season_is_read_and_starts_with_the_title_line(tmp_path):
@@ -201,7 +201,7 @@ def test_the_log_is_opened_once_after_the_season_is_read_and_starts_with_the_tit
     assert rig.store.calls[:2] == ["load_season", ("open_log", True)]            # 0x48836a: no saved game and week 1: Output
     today = " Today's game is Bengals 0 and  0 verses the %s 0 and  0" % rig.game.opponent_team()
     assert lines == [texts.CAPTION, "",                                          # 0x488422, 0x48842f
-                     " This is week #1 of Josh Kennedy's N. F. L. football ",             # 0x4885c8 Print #3 (Trim$ number)
+                     " This is week #1 of Josh Kennedy's college football ",             # 0x4885c8 Print #3 (Trim$ number)
                      "", today, ""]                                              # 0x48981b, 0x48982b, 0x489845
 
 

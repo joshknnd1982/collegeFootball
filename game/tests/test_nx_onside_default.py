@@ -7,10 +7,10 @@ a choice of the player's own, remembered by `nx_onside_question_chosen`.
 """
 import pytest
 
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras.nfl_rules import is_nfl, rules_from_settings
-from nfl4.game.rules import NORMAL_KICKOFF
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras.nfl_rules import is_nfl, rules_from_settings
+from cfb.game.rules import NORMAL_KICKOFF
 from test_nx_onside import NO, QUESTION, game, texts
 
 ENTER = 13

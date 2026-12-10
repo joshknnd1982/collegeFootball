@@ -4,9 +4,9 @@ This is inspired by Jim Kitchen.
 NFL_FRANCHISE_DESIGN 10.5: a missing or bad value is its default (the settings file's own healing), the Rules menu's reset leaves
 them alone, and the defaults keep Classic the default of everything.
 """
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras.rules_menu import DEFAULTS, SWITCHES
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras.rules_menu import DEFAULTS, SWITCHES
 
 
 def test_the_defaults_keep_classic_the_default_of_the_kind_of_season():

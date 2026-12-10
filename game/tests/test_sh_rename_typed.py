@@ -8,8 +8,8 @@ quarterbacks' names of the Classic setup) are not changed.
 """
 from frrig import COACH_AND_TEAM, ENTER, F9, DOWN, WANT_FRANCHISE, franchise_rig, quit_policy, run_until, spoken
 
-from nfl4.extras.franchise import rename
-from nfl4.game import prompts as P
+from cfb.extras.franchise import rename
+from cfb.game import prompts as P
 
 INTO_ROSTER = [F9, DOWN, DOWN, DOWN, DOWN, ENTER, DOWN, DOWN, ENTER]     # F9, Franchise, your roster (as test_fr_rename.py)
 QUARTERBACK = [ENTER, DOWN, ENTER]                                     # issue 10: change his name after his place on the depth chart

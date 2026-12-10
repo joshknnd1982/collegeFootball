@@ -6,8 +6,8 @@ the lifted code does (pog 0x46326b..., finplay17 0x47e2f4..., superbowl 0x484a05
 import ast
 import collections
 
-from nfl4.game import season_texts as T
-from nfl4.game.season_engine import (out_of_the_playoffs, playoff_result, qualifier_line, super_bowl_sentence,
+from cfb.game import season_texts as T
+from cfb.game.season_engine import (out_of_the_playoffs, playoff_result, qualifier_line, super_bowl_sentence,
                                      week_result)
 from specfiles import original_strings, strings_table
 

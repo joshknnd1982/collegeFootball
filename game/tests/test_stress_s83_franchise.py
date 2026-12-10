@@ -13,12 +13,12 @@ from drrig import SURNAMES
 from frrig import COACH_AND_TEAM, WANT_FRANCHISE, enter_until, franchise_rig, run_until
 from test_fr_resume import RecordingFiles
 
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import signings as S
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.extras.franchise.league import SEASON, LeagueRecord, new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import signings as S
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.extras.franchise.league import SEASON, LeagueRecord, new_league
+from cfb.game.rnd import GameRandom
 
 TEAM = 5
 

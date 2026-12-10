@@ -11,9 +11,9 @@ import re
 
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.game import phrases as P
-from nfl4.game.pag import PlayWithdrawn
+from cfb.extras import nx_texts as X
+from cfb.game import phrases as P
+from cfb.game.pag import PlayWithdrawn
 from nflrig import RecordingRules, sim_game
 from pagrig import Draws
 from test_nx_tkey import drive, press_t_at, scene, script, texts

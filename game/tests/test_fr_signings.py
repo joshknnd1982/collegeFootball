@@ -11,17 +11,17 @@ import pytest
 from drrig import SURNAMES, at_stage, draft_league, full_league, offseason_rig
 from frrig import (COACH_AND_TEAM, DOWN, ENTER, ESC, F9, WANT_FRANCHISE, enter_until, franchise_rig, quit_policy, run_until, spoken)
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import aging
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import market as M
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import signings as S
-from nfl4.extras.franchise import trades as TR
-from nfl4.extras.franchise.league import OFFSEASON, SEASON, LeagueRecord, new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import aging
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import market as M
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import signings as S
+from cfb.extras.franchise import trades as TR
+from cfb.extras.franchise.league import OFFSEASON, SEASON, LeagueRecord, new_league
+from cfb.game.rnd import GameRandom
 
 TEAM = 5
 FREE_AGENTS = [F9] + [DOWN] * 4 + [ENTER] + [DOWN] * 8 + [ENTER]          # F9, Franchise, free agents (the 7th item)   # Q-088 (D-239): Quarterbacks after your depth chart
@@ -140,7 +140,7 @@ def test_a_signing_that_breaks_a_rule_is_refused_with_the_reason():
 
 
 def test_a_hurt_player_cannot_be_released_and_the_cap_holds(monkeypatch):
-    from nfl4.extras.franchise import injuries
+    from cfb.extras.franchise import injuries
     league = full()                                                                  # SR.5: a full 53, so a release is asked for
     S.ensure_pool(league, SURNAMES)
     old, new = quarterback(league), S.pool_of(league, "QB")[0]
@@ -158,7 +158,7 @@ def test_a_hurt_player_cannot_be_released_and_the_cap_holds(monkeypatch):
 
 
 def test_releasing_a_man_ends_his_open_trade_demand_and_the_question_about_him():
-    from nfl4.extras.franchise import people
+    from cfb.extras.franchise import people
     league = fresh()
     S.ensure_pool(league, SURNAMES)
     old, new = quarterback(league), S.pool_of(league, "QB")[0]
@@ -207,7 +207,7 @@ def test_f9_free_agents_in_the_offseason_says_the_market_is_closed_and_in_the_st
 
 
 def test_the_free_agents_cannot_be_signed_in_the_play_offs_inside_a_game_or_in_the_offseason():
-    from nfl4.extras.franchise import signings_flow
+    from cfb.extras.franchise import signings_flow
 
     class Idle:
         play_engine = None
@@ -288,7 +288,7 @@ def test_the_notices_are_told_once_in_their_week_with_the_news_and_not_again_on_
 # ----- what the independent review of SZ.8 found -----
 
 def test_a_released_player_has_no_team_so_the_market_that_signs_him_earns_nobody_a_compensatory_pick():
-    from nfl4.extras.franchise import comp
+    from cfb.extras.franchise import comp
     league = fresh()
     S.ensure_pool(league, SURNAMES)
     old, new = quarterback(league), S.pool_of(league, "QB")[0]
@@ -311,9 +311,9 @@ def test_a_released_player_has_no_team_so_the_market_that_signs_him_earns_nobody
 
 
 def test_the_start_up_menu_cannot_write_the_default_season_over_the_league(tmp_path):
-    from nfl4.extras.franchise.store import FranchiseStore
-    from nfl4.extras.franchise.files import MemoryFiles
-    from nfl4.game.season import SeasonState
+    from cfb.extras.franchise.store import FranchiseStore
+    from cfb.extras.franchise.files import MemoryFiles
+    from cfb.game.season import SeasonState
     league = fresh()
     league.team, league.gtp = 24, 1
     store = FranchiseStore(MemoryFiles())
@@ -329,7 +329,7 @@ def test_the_start_up_menu_cannot_write_the_default_season_over_the_league(tmp_p
 
 
 def test_free_agents_wait_until_the_week_is_prepared_so_the_results_of_the_week_before_do_not_let_an_unsettled_injury_through():
-    from nfl4.extras.franchise import signings_flow
+    from cfb.extras.franchise import signings_flow
 
     class Idle:
         play_engine = None
@@ -367,8 +367,8 @@ def test_in_the_offseason_only_the_offseasons_own_trades_stop_a_second_trade_of_
 
 
 def test_the_injury_report_of_a_bye_week_names_no_stand_in_because_nobody_plays(shipped_calendar):
-    from nfl4.extras.franchise import injury_flow, injuries
-    from nfl4.extras.franchise.history import Words
+    from cfb.extras.franchise import injury_flow, injuries
+    from cfb.extras.franchise.history import Words
     league = fresh(team=1)                                                              # the Bengals: their bye is week 6
     league.calendar = {"label": "x", "weeks": shipped_calendar.to_rows()}
     qb = quarterback(league, 1)
@@ -384,5 +384,5 @@ def test_the_injury_report_of_a_bye_week_names_no_stand_in_because_nobody_plays(
 
 @pytest.fixture(scope="module")
 def shipped_calendar():
-    from nfl4.extras.franchise import fixtures
+    from cfb.extras.franchise import fixtures
     return fixtures.load_file(fixtures.shipped_path(2026))

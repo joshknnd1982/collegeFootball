@@ -10,8 +10,8 @@ import random
 
 import pytest
 
-from nfl4.data.files.store import FileProgramStore
-from nfl4.game.season import SeasonState
+from cfb.data.files.store import FileProgramStore
+from cfb.game.season import SeasonState
 from seasonrig import RecordingStore
 from test_season_games import Season, check_regular_season
 
@@ -109,15 +109,15 @@ def test_every_write_of_the_engine_reaches_the_real_files_in_the_recorded_order(
     replay = FileProgramStore(str(tmp_path / "replay"), str(tmp_path / "replay" / "customize"))
     for kind, values in season.recording.events:
         if kind == "records":
-            from nfl4.game.standings import Records
+            from cfb.game.standings import Records
             replay.write_records(Records.from_file_values(values))
         elif kind == "gtp":
             replay.write_gtp(values)
         elif kind == "pairings":
-            from nfl4.game.playoffs import PlayoffState
+            from cfb.game.playoffs import PlayoffState
             replay.write_pairings(PlayoffState.pairings_from_values(values))
         elif kind == "byes":
-            from nfl4.game.playoffs import PlayoffState
+            from cfb.game.playoffs import PlayoffState
             replay.write_byes(PlayoffState.byes_from_values(values))
         else:
             raise AssertionError(kind)
@@ -131,7 +131,7 @@ def test_every_write_of_the_engine_reaches_the_real_files_in_the_recorded_order(
 
 def test_a_season_that_ends_leaves_nothing_but_the_previous_names(tmp_path):
     season = play_through_files(tmp_path, 3, policy="lose")
-    from nfl4.game.setup import COUNTS, Roster
+    from cfb.game.setup import COUNTS, Roster
     roster = Roster(*[[f"{h}{i}" for i in range(c)] for h, c in zip("rdkst", COUNTS)], quarterback="Unitas")
     assert season.real.write_player_names(roster)
     assert season.game.season.gtp == 0

@@ -16,13 +16,13 @@ from nflrig import nfl_engine_rig
 from pagrig import Draws, run_steps
 from test_se1_franchise_back_targets import franchise_state, real_league_at
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import real_names as R
-from nfl4.extras import subs as S
-from nfl4.extras import subs_flow as SF
-from nfl4.extras.franchise.injury_flow import game_returners
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.plays import catalog as C
+from cfb.extras import nx_texts as X
+from cfb.extras import real_names as R
+from cfb.extras import subs as S
+from cfb.extras import subs_flow as SF
+from cfb.extras.franchise.injury_flow import game_returners
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.plays import catalog as C
 
 ENTER, ESCAPE, UP, DOWN, HOME, END = 13, 27, 38, 40, 36, 35
 MENU_UNTIL = ("offense_chosen", "defense_chosen", "concede", "save_game")
@@ -285,7 +285,7 @@ def test_the_computer_does_not_rest_in_overtime_or_earlier_and_never_the_players
 
 
 def test_the_rest_is_saved_and_loaded(tmp_path):
-    from nfl4.extras.state import ExtrasRecord
+    from cfb.extras.state import ExtrasRecord
     record = ExtrasRecord()
     assert "computer_rest" not in record.to_json()
     record.computer_rest = True

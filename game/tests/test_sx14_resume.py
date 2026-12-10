@@ -11,9 +11,9 @@ import random
 
 import pytest
 
-from nfl4.data.files import savedgame
-from nfl4.game import resume
-from nfl4.game.rules import CLASSIC
+from cfb.data.files import savedgame
+from cfb.game import resume
+from cfb.game.rules import CLASSIC
 from nflrig import SimEngine, RecordingRules, QUARTERBACKS
 from pagrig import make_rig
 
@@ -113,8 +113,8 @@ def test_a_resume_part_that_cannot_be_used_leaves_the_game_to_go_on_from_the_sav
 
 
 def test_the_state_goes_to_plain_text_and_back_with_tuples_and_any_keys(tmp_path):
-    from nfl4.game.phrases import GroupedPhrases, PhraseHistory
-    from nfl4.game.setup import Roster
+    from cfb.game.phrases import GroupedPhrases, PhraseHistory
+    from cfb.game.setup import Roster
     value = {1: [PhraseHistory(4), (1, 2)], ("a", 3): Roster(["x"], [], [], [], [], quarterback="q", ratings={("Running Backs:", 1): 80}),
              "g": GroupedPhrases(4, 9, "hand-off")}
     value[1][0].enter(3)
@@ -127,7 +127,7 @@ def test_the_state_goes_to_plain_text_and_back_with_tuples_and_any_keys(tmp_path
 
 
 def test_a_franchise_rosters_ratings_fit_in_the_resume_part_and_a_too_large_one_is_left_out(tmp_path):
-    from nfl4.game.setup import Roster
+    from cfb.game.setup import Roster
     rig = make_rig(tmp_path, rng=random.Random(1), fast=True, vtrnt=2)
     engine = SimEngine(rig.game, new_rules("classic"), quarterback_names=lambda state: QUARTERBACKS)
     ratings = {("Running Backs:", n): 70 + n for n in range(1, 7)} | {("Receivers:", n): 60 + n for n in range(1, 7)}

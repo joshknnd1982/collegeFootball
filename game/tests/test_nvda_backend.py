@@ -9,8 +9,8 @@ import time
 
 import pytest
 
-import nfl4.speech.nvda as nvda_module
-from nfl4.speech.nvda import ERROR_CANCELLED, RPC_S_UNKNOWN_IF, NvdaBackend, estimated_seconds, has_words
+import cfb.speech.nvda as nvda_module
+from cfb.speech.nvda import ERROR_CANCELLED, RPC_S_UNKNOWN_IF, NvdaBackend, estimated_seconds, has_words
 
 
 class Func:

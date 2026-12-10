@@ -12,17 +12,17 @@ from nflrig import nfl_engine_rig
 from pagrig import Draws, run_steps
 from test_se1_franchise_back_targets import franchise_state, real_league_at
 
-from nfl4.data import debuglog
-from nfl4.extras import nx_texts as X
-from nfl4.extras import real_names as R
-from nfl4.extras import subs as S
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game import key_list
-from nfl4.game.rules import CLASSIC, MENU_REFRESH
-from nfl4.game.setup import Roster
+from cfb.data import debuglog
+from cfb.extras import nx_texts as X
+from cfb.extras import real_names as R
+from cfb.extras import subs as S
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import injuries as I
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.state import ExtrasRecord
+from cfb.game import key_list
+from cfb.game.rules import CLASSIC, MENU_REFRESH
+from cfb.game.setup import Roster
 
 ENTER, ESCAPE, UP, DOWN, HOME, END = 13, 27, 38, 40, 36, 35
 MENU_UNTIL = ("offense_chosen", "defense_chosen", "concede", "save_game")
@@ -355,7 +355,7 @@ def test_a_whole_franchise_game_with_the_backups_in_plays_to_the_end_with_one_ma
     from nflrig import RecordingRules, SimEngine
     from pagrig import make_rig
     from test_fr_injury_flow import OPP, TEAM, WORDS
-    from nfl4.extras.franchise import injury_flow as F
+    from cfb.extras.franchise import injury_flow as F
     league = real_league_at(3)
     rig = make_rig(tmp_path, rng=random.Random(seed), fast=True, vtrnt=2, gtp=3)
     checks, quarterbacks = [], []

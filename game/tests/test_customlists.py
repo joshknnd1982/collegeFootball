@@ -11,7 +11,7 @@ import sys
 import pytest
 
 from filedamage import BYTE_DAMAGES, apply, holding, read_only
-from nfl4.data import customlists as cl
+from cfb.data import customlists as cl
 
 GAME, KIND = "Test Game", "things"
 ENTRIES = [("A1", "one"), ("A2", "two"), ("A3", "three")]

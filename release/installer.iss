@@ -1,14 +1,14 @@
-; Inno Setup 6 script: NFL Football 4 by Josh Kennedy, inspired by Jim Kitchen (nfl4).
+; Inno Setup 6 script: College Football by Josh Kennedy, inspired by Jim Kitchen (cfb).
 ; Phase 10 (playbook 8.2); this file is nfl4's since S8.2 (a test installer). Compile (from anywhere):
 ;   "C:\Users\joshk\AppData\Local\Programs\Inno Setup 6\ISCC.exe" "<game folder>\release\installer.iss"
 ; Optional defines: /DAppVersion=0.9.0  /DBuild64=<dist\nfl4 folder>  /DBuild32=<dist\nfl4 folder>
-; Run game\tools\build.ps1 first so the build folders are fresh. Output: nfl4-setup-<version>.exe in this folder.
+; Run game\tools\build.ps1 first so the build folders are fresh. Output: cfb-setup-<version>.exe in this folder.
 ;
 ; Design decisions (DECISIONS.md, P10):
 ;  - One installer holds both builds and installs the one that fits the Windows (64-bit or 32-bit).
 ;  - Per-user install by default (no administrator rights); the player may choose all users in the first dialog.
 ;  - The program folder holds only program files. Settings, player sounds and logs live in
-;    %APPDATA%\Kitchensinc Revival\NFL Football 4; install, update and uninstall never touch them
+;    %APPDATA%\Kitchensinc Revival\College Football; install, update and uninstall never touch them
 ;    (the uninstaller asks, default keep).
 ;  - An update removes the old _internal folder first (stale library files), never assets\sounds' extras.
 ;  - Uninstall removes the WHOLE program folder: it stops a copy that is still running from that folder, deletes the
@@ -18,40 +18,40 @@
   #define AppVersion "0.9.0"
 #endif
 #ifndef Build64
-  #define Build64 "C:\Users\joshk\.kitchensinc-builds\nfl4\64\dist\nfl4"
+  #define Build64 "C:\Users\joshk\.kitchensinc-builds\cfb\64\dist\cfb"
 #endif
 #ifndef Build32
-  #define Build32 "C:\Users\joshk\.kitchensinc-builds\nfl4\32\dist\nfl4"
+  #define Build32 "C:\Users\joshk\.kitchensinc-builds\cfb\32\dist\cfb"
 #endif
 
 [Setup]
 ; Never change this GUID: it is how a newer version finds and replaces an older one.
-AppId={{BB3ABD62-0DFC-4990-955C-904410D53800}
-AppName=NFL Football 4
+AppId={{0DA46BC1-1AA2-48D3-9A10-EA3E87DCA28D}
+AppName=College Football
 AppVersion={#AppVersion}
-AppVerName=NFL Football 4 {#AppVersion}
+AppVerName=College Football {#AppVersion}
 AppPublisher=Josh Kennedy
 AppPublisherURL=https://github.com/joshknnd1982
 AppSupportURL=https://github.com/joshknnd1982
 AppUpdatesURL=https://github.com/joshknnd1982
 VersionInfoVersion={#AppVersion}
-VersionInfoDescription=NFL Football 4 by Josh Kennedy, inspired by Jim Kitchen (setup)
+VersionInfoDescription=College Football by Josh Kennedy, inspired by Jim Kitchen (setup)
 VersionInfoCopyright=Copyright (c) 2026 Josh Kennedy
-DefaultDirName={autopf}\NFL Football 4
-DefaultGroupName=NFL Football 4
+DefaultDirName={autopf}\College Football
+DefaultGroupName=College Football
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 OutputDir=.
-OutputBaseFilename=nfl4-setup-{#AppVersion}
+OutputBaseFilename=cfb-setup-{#AppVersion}
 Compression=lzma2/ultra64
 SolidCompression=yes
 LicenseFile=..\LICENSE
 InfoBeforeFile=installer_info.txt
-UninstallDisplayName=NFL Football 4
-UninstallDisplayIcon={app}\nfl4.exe
+UninstallDisplayName=College Football
+UninstallDisplayIcon={app}\cfb.exe
 CloseApplications=yes
 RestartApplications=no
 ShowLanguageDialog=no
@@ -74,16 +74,16 @@ Source: "{#Build32}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs
 [Icons]
 ; WorkingDir is a neutral folder, never the program folder: a process whose working directory is inside a folder keeps
 ; that folder locked ("folder in use") even when nothing shows in Task Manager (fixesforgames.md B-U1).
-Name: "{group}\NFL Football 4"; Filename: "{app}\nfl4.exe"; WorkingDir: "{userdocs}"
-Name: "{group}\NFL Football 4 read me"; Filename: "{app}\README.txt"
+Name: "{group}\College Football"; Filename: "{app}\cfb.exe"; WorkingDir: "{userdocs}"
+Name: "{group}\College Football read me"; Filename: "{app}\README.txt"
 ; Issue 5 (a tester, 2026-11-07: "A change log needs to be included with every release so we know what to test for"): what is new
 ; and how to test it, one Enter from the Start menu. Notepad opens it, because a .md file may have no program to open it.
-Name: "{group}\NFL Football 4 changelog, what is new"; Filename: "{win}\notepad.exe"; Parameters: """{app}\CHANGELOG.md"""; WorkingDir: "{userdocs}"
-Name: "{group}\Uninstall NFL Football 4"; Filename: "{uninstallexe}"; WorkingDir: "{userdocs}"
-Name: "{autodesktop}\NFL Football 4"; Filename: "{app}\nfl4.exe"; WorkingDir: "{userdocs}"; Tasks: desktopicon
+Name: "{group}\College Football changelog, what is new"; Filename: "{win}\notepad.exe"; Parameters: """{app}\CHANGELOG.md"""; WorkingDir: "{userdocs}"
+Name: "{group}\Uninstall College Football"; Filename: "{uninstallexe}"; WorkingDir: "{userdocs}"
+Name: "{autodesktop}\College Football"; Filename: "{app}\cfb.exe"; WorkingDir: "{userdocs}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\nfl4.exe"; Description: "Start NFL Football 4 now"; WorkingDir: "{userdocs}"; Flags: nowait postinstall skipifsilent runasoriginaluser
+Filename: "{app}\cfb.exe"; Description: "Start College Football now"; WorkingDir: "{userdocs}"; Flags: nowait postinstall skipifsilent runasoriginaluser
 
 [UninstallDelete]
 ; The whole program folder: nothing of the program is meant to stay in it (settings, own sounds and the log are in AppData).
@@ -159,13 +159,13 @@ begin
   if CurUninstallStep <> usPostUninstall then Exit;
   RemoveFolderWithRetries(ExpandConstant('{app}'));
   Vendor := ExpandConstant('{userappdata}\Kitchensinc Revival');
-  DataDir := Vendor + '\NFL Football 4';
+  DataDir := Vendor + '\College Football';
   if not DirExists(DataDir) then Exit;
   DoDelete := WantsDeleteUserData;
   if (not DoDelete) and (not UninstallSilent) then
-    DoDelete := MsgBox('Also delete your NFL Football 4 settings, your own sounds and the log?' + #13#10 + #13#10 +
+    DoDelete := MsgBox('Also delete your College Football settings, your own sounds and the log?' + #13#10 + #13#10 +
       'They are in ' + DataDir + #13#10 + #13#10 +
-      'Choose No to keep them (recommended if you may install NFL Football 4 again).',
+      'Choose No to keep them (recommended if you may install College Football again).',
       mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES;
   if DoDelete then
   begin

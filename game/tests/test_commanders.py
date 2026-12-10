@@ -6,10 +6,10 @@ tells a later T24 = Redskins is the player's own choice. The original's name sta
 """
 import os
 
-from nfl4.data import customize as C
-from nfl4.data.customize import TEAMS, Customization, migrate_team_names
-from nfl4.game import league as league_module
-from nfl4.game.league import League
+from cfb.data import customize as C
+from cfb.data.customize import TEAMS, Customization, migrate_team_names
+from cfb.game import league as league_module
+from cfb.game.league import League
 
 
 def folder_of(tmp_path):
@@ -20,7 +20,7 @@ def old_file_text(t24="Redskins"):
     """What a version before the rename wrote: the five notes, the 32 teams with the original's T24."""
     names = list(league_module.DEFAULT_TEAM_NAMES)
     names[23] = t24
-    lines = ["# NFL Football 4 teams, format 1."] + ["# " + note for note in C.TEAM_NOTES[:5]] + [""]
+    lines = ["# College Football teams, format 1."] + ["# " + note for note in C.TEAM_NOTES[:5]] + [""]
     lines += ["T%02d = %s" % (n, name) for n, name in enumerate(names, start=1)]
     return "\r\n".join(lines) + "\r\n"
 
@@ -91,7 +91,7 @@ def test_other_edits_of_the_older_file_stay_and_only_t24_changes(tmp_path):
 
 
 def test_a_file_without_the_old_notes_is_not_touched_even_when_it_says_redskins(tmp_path):
-    text = "# NFL Football 4 teams, format 1.\r\nT24 = Redskins\r\n"
+    text = "# College Football teams, format 1.\r\nT24 = Redskins\r\n"
     put(tmp_path, text)
     assert migrate_team_names(str(folder_of(tmp_path))) == ""
     assert teams_file(tmp_path) == text

@@ -2,10 +2,10 @@
 
 Runs the real setup file silently into a scratch folder (NOT AppData\\Local, which the Claude desktop app redirects),
 current-user mode, and checks: files and registry entry, the installed exe starts and exits, settings and player sounds
-survive an update over an older version (built here as 0.9.0), stale library files of the old version are removed,
+survive an update over an older version (built here as 0.0.1), stale library files of the old version are removed,
 a player's own file in assets\\sounds is kept, silent uninstall removes the program and keeps the settings, and
 uninstall with /DELETEUSERDATA=1 removes them. The delete test touches the REAL per-user folder
-(%APPDATA%\\Kitchensinc Revival\\NFL Football 4), so that folder is copied away first and put back at the end.
+(%APPDATA%\\Kitchensinc Revival\\College Football), so that folder is copied away first and put back at the end.
 Usage: python verify_installer.py <report file>     (any Python 3; run from anywhere)
 """
 import os
@@ -22,12 +22,12 @@ import logfiles              # the newest launch log (one file per launch, rule 
 GAME = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RELEASE = os.path.join(GAME, "release")
 import re
-VERSION = re.search(r'VERSION = "([^"]+)"', open(os.path.join(GAME, "game", "src", "nfl4", "__init__.py"), encoding="utf-8").read()).group(1)
-SETUP = os.path.join(RELEASE, f"nfl4-setup-{VERSION}.exe")
+VERSION = re.search(r'VERSION = "([^"]+)"', open(os.path.join(GAME, "game", "src", "cfb", "__init__.py"), encoding="utf-8").read()).group(1)
+SETUP = os.path.join(RELEASE, f"cfb-setup-{VERSION}.exe")
 ISCC = r"C:\Users\joshk\AppData\Local\Programs\Inno Setup 6\ISCC.exe"
-SCRATCH = os.path.join(os.path.expanduser("~"), ".kitchensinc-builds", "nfl4", "install-test")
+SCRATCH = os.path.join(os.path.expanduser("~"), ".kitchensinc-builds", "cfb", "install-test")
 APP = os.path.join(SCRATCH, "app")
-OLD_SETUP = os.path.join(SCRATCH, "nfl4-setup-0.9.0.exe")
+OLD_SETUP = os.path.join(SCRATCH, "cfb-setup-0.0.1.exe")
 DATA = os.path.join(os.environ["APPDATA"], "Kitchensinc Revival")
 DATA_BACKUP = os.path.join(SCRATCH, "appdata-backup")
 KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{BB3ABD62-0DFC-4990-955C-904410D53800}_is1"
@@ -80,7 +80,7 @@ def count(folder):
 
 def start_and_close(exe, data_dir, seconds=7):
     """Start the exe with a scratch data folder, wait, close its window politely, return the exit code."""
-    env = dict(os.environ, NFL4_DATA_DIR=data_dir)
+    env = dict(os.environ, CFB_DATA_DIR=data_dir)
     proc = subprocess.Popen([exe], env=env, cwd=os.path.dirname(exe))
     time.sleep(seconds)
     alive = proc.poll() is None
@@ -91,7 +91,7 @@ def start_and_close(exe, data_dir, seconds=7):
 def start_in_program_folder(exe, data_dir, seconds=7):
     """Start the exe with the PROGRAM FOLDER as its working directory (what an old shortcut or a double click in
     Explorer does), the situation that used to lock the folder; return the process."""
-    env = dict(os.environ, NFL4_DATA_DIR=data_dir)
+    env = dict(os.environ, CFB_DATA_DIR=data_dir)
     proc = subprocess.Popen([exe], env=env, cwd=os.path.dirname(exe))
     time.sleep(seconds)
     return proc
@@ -131,15 +131,15 @@ def main():
         shutil.copytree(DATA, DATA_BACKUP)
     check("setup file exists", os.path.exists(SETUP), f"{os.path.getsize(SETUP)} bytes")
 
-    # older version for the update test (same AppId, version 0.9.0, written beside the real one, not in release/)
-    build = run([ISCC, f"/DAppVersion=0.9.0", f"/O{SCRATCH}", os.path.join(RELEASE, "installer.iss")], timeout=600)
-    check("older setup 0.9.0 compiled for the update test", build.returncode == 0 and os.path.exists(OLD_SETUP))
+    # older version for the update test (same AppId, version 0.0.1, written beside the real one, not in release/)
+    build = run([ISCC, f"/DAppVersion=0.0.1", f"/O{SCRATCH}", os.path.join(RELEASE, "installer.iss")], timeout=600)
+    check("older setup 0.0.1 compiled for the update test", build.returncode == 0 and os.path.exists(OLD_SETUP))
 
     try:
         # 1. fresh install of the OLD version, plant stale and custom files
         result = install(OLD_SETUP, os.path.join(SCRATCH, "install_old.log"))
-        check("old version installs silently", result.returncode == 0 and os.path.exists(os.path.join(APP, "nfl4.exe")), result.returncode)
-        check("registry says 0.9.0", registry_version() == "0.9.0", registry_version())
+        check("old version installs silently", result.returncode == 0 and os.path.exists(os.path.join(APP, "cfb.exe")), result.returncode)
+        check("registry says 0.0.1", registry_version() == "0.0.1", registry_version())
         stale = os.path.join(APP, "_internal", "stale_from_old_version.dll")
         open(stale, "w").write("old")
         mine = os.path.join(APP, "assets", "sounds", "my_own_sound.wav")
@@ -147,7 +147,7 @@ def main():
 
         # 2. update over it with the real setup
         result = install(SETUP, os.path.join(SCRATCH, "install_new.log"))
-        check(f"{VERSION} installs over 0.9.0", result.returncode == 0, result.returncode)
+        check(f"{VERSION} installs over 0.0.1", result.returncode == 0, result.returncode)
         check(f"registry says {VERSION}", registry_version() == VERSION, registry_version())
         check("stale library file of the old version is removed", not os.path.exists(stale))
         check("a player's own file in assets\\sounds is kept", os.path.exists(mine))
@@ -156,31 +156,31 @@ def main():
               and all(os.path.exists(os.path.join(APP, "assets", "data", n)) for n in ("rosters.txt", "coaches.txt", "surnames.txt", "respellings.txt", "schedule_2026.txt"))
               and os.path.exists(os.path.join(APP, "LICENSE.txt")) and os.path.exists(os.path.join(APP, "THIRD_PARTY_NOTICES.txt")))
         check("README.txt and uninstaller installed", os.path.exists(os.path.join(APP, "README.txt")) and os.path.exists(os.path.join(APP, "unins000.exe")))
-        bits = "64-bit" if os.path.exists(os.path.join(APP, "_internal", "nfl4", "speech", "nvda_client", "x64")) else "32-bit"
+        bits = "64-bit" if os.path.exists(os.path.join(APP, "_internal", "cfb", "speech", "nvda_client", "x64")) else "32-bit"
         check("this 64-bit Windows got the 64-bit build", bits == "64-bit", bits)
-        start_menu = os.path.join(os.environ["APPDATA"], "Microsoft", "Windows", "Start Menu", "Programs", "NFL Football 4")
-        check("Start menu entries made", os.path.exists(os.path.join(start_menu, "NFL Football 4.lnk")) and os.path.exists(os.path.join(start_menu, "Uninstall NFL Football 4.lnk")))
+        start_menu = os.path.join(os.environ["APPDATA"], "Microsoft", "Windows", "Start Menu", "Programs", "College Football")
+        check("Start menu entries made", os.path.exists(os.path.join(start_menu, "College Football.lnk")) and os.path.exists(os.path.join(start_menu, "Uninstall College Football.lnk")))
         check("the changelog is installed and has its Start menu entry (issue 5)",
               os.path.exists(os.path.join(APP, "CHANGELOG.md"))
               and f"## {VERSION} (" in open(os.path.join(APP, "CHANGELOG.md"), encoding="utf-8").read()
-              and os.path.exists(os.path.join(start_menu, "NFL Football 4 changelog, what is new.lnk")))
+              and os.path.exists(os.path.join(start_menu, "College Football changelog, what is new.lnk")))
 
         # 3. the installed exe runs, with a fresh empty data folder: files are created
         fresh = os.path.join(SCRATCH, "fresh-data")
         shutil.rmtree(fresh, ignore_errors=True)
-        alive = start_and_close(os.path.join(APP, "nfl4.exe"), fresh)
+        alive = start_and_close(os.path.join(APP, "cfb.exe"), fresh)
         check("installed exe starts and keeps running", alive)
         check("a missing settings folder is recreated with sounds.txt and a log",
               os.path.exists(os.path.join(fresh, "sounds", "sounds.txt")) and bool(logfiles.launch_files(fresh)))
         log_text = logfiles.launch_text(fresh)
         check("no warnings or errors in the installed exe's log", " ERROR " not in log_text and "Traceback" not in log_text)
-        check(f"installed exe says version {VERSION}", f"NFL Football 4 {VERSION} starting" in log_text)
+        check(f"installed exe says version {VERSION}", f"College Football {VERSION} starting" in log_text)
 
         # 4. silent uninstall keeps settings
-        marker = os.path.join(DATA, "NFL Football 4", "settings.txt")
+        marker = os.path.join(DATA, "College Football", "settings.txt")
         os.makedirs(os.path.dirname(marker), exist_ok=True)
         if not os.path.exists(marker):
-            open(marker, "w").write("# NFL Football 4 settings, format 1\n")
+            open(marker, "w").write("# College Football settings, format 1\n")
         before = count(DATA)
         result = uninstall()
         wait_for(lambda: registry_version() is None and not os.path.exists(APP))
@@ -195,7 +195,7 @@ def main():
 
         # 5. closing the game must let go of its folder (owner bug 2026-10-13: "folder in use" until a restart)
         install(SETUP, os.path.join(SCRATCH, "install_again.log"))
-        exe = os.path.join(APP, "nfl4.exe")
+        exe = os.path.join(APP, "cfb.exe")
         proc = start_in_program_folder(exe, fresh)
         alive = proc.poll() is None
         needed = close_politely(proc)
@@ -220,9 +220,9 @@ def main():
         # 7. reinstall, uninstall with /DELETEUSERDATA=1 deletes the settings folder
         install(SETUP, os.path.join(SCRATCH, "install_final.log"))
         result = uninstall(["/DELETEUSERDATA=1"])
-        wait_for(lambda: registry_version() is None and not os.path.isdir(os.path.join(DATA, "NFL Football 4")))
+        wait_for(lambda: registry_version() is None and not os.path.isdir(os.path.join(DATA, "College Football")))
         check("uninstall with /DELETEUSERDATA=1 succeeds", result.returncode == 0, result.returncode)
-        check("settings folder deleted by it", not os.path.isdir(os.path.join(DATA, "NFL Football 4")))
+        check("settings folder deleted by it", not os.path.isdir(os.path.join(DATA, "College Football")))
     finally:
         if os.path.exists(os.path.join(APP, "unins000.exe")):
             uninstall()

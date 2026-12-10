@@ -17,17 +17,17 @@ from types import SimpleNamespace
 
 import pytest
 
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras import nx_texts as X
-from nfl4.extras import radio_calls as RC
-from nfl4.extras import rules_menu as RM
-from nfl4.extras.nfl_rules import rules_from_settings
-from nfl4.speech import lift as L
-from nfl4.speech.fake import FakeBackend
-from nfl4.speech.manager import SpeechManager
-from nfl4.speech.nvda import NvdaBackend
-from nfl4.speech.roles import ANNOUNCER
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras import nx_texts as X
+from cfb.extras import radio_calls as RC
+from cfb.extras import rules_menu as RM
+from cfb.extras.nfl_rules import rules_from_settings
+from cfb.speech import lift as L
+from cfb.speech.fake import FakeBackend
+from cfb.speech.manager import SpeechManager
+from cfb.speech.nvda import NvdaBackend
+from cfb.speech.roles import ANNOUNCER
 from nflrig import QUARTERBACKS, RecordingRules, SimEngine
 from pagrig import make_rig
 from programrig import DOWN, ENTER, ESC, said
@@ -113,7 +113,7 @@ def test_the_sentences_of_one_kind_share_one_pool_and_two_tacklers_fit_every_sac
 
 
 def test_the_excited_voice_off_lifts_nothing_and_a_change_applies_at_once(caplog):
-    with caplog.at_level("INFO", logger="nfl4.extras"):
+    with caplog.at_level("INFO", logger="cfb.extras"):
         c, settings = caller(excited=False)                 # the log names the setting when the game starts
         assert c.call(" TOUCH DOWN")[1] == 0 and c.call(" Smith sacks Brady")[1] == 0
         settings.game.nx_excited_voice = True

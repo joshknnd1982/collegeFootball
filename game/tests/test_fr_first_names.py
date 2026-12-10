@@ -14,15 +14,15 @@ from drrig import SURNAMES, draft_league, legacy_data
 from frrig import COACH_AND_TEAM, ENTER, WANT_FRANCHISE, franchise_rig, quit_policy, run_until, spoken
 from test_fr_signings import FREE_AGENTS, quarterback_of
 
-from nfl4.extras.franchise import aging
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import draft as DR
-from nfl4.extras.franchise import first_names as FN
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import signings as S
-from nfl4.extras.franchise.league import SEASON, LeagueRecord, new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras.franchise import aging
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import draft as DR
+from cfb.extras.franchise import first_names as FN
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import signings as S
+from cfb.extras.franchise.league import SEASON, LeagueRecord, new_league
+from cfb.game.rnd import GameRandom
 
 LID = "20260101-000000"
 TEAM = 5
@@ -134,7 +134,7 @@ def test_a_format_12_league_gets_first_names_once_and_the_players_own_team_keeps
     S.ensure_pool(league, SURNAMES)
     own_qb = quarterback_of(league)
     text = as_format_12(league)
-    with caplog.at_level(logging.INFO, logger="nfl4.extras"):
+    with caplog.at_level(logging.INFO, logger="cfb.extras"):
         loaded = LeagueRecord.from_json(text)
     assert any("got a first name (D-131)" in r.getMessage() for r in caplog.records)      # rule 0.15: the migration is in the log
     for pid, player in loaded.players.items():

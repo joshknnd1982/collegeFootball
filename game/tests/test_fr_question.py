@@ -6,7 +6,7 @@ question waits for a key that was not scripted.
 """
 from gamerig import Rig
 
-from nfl4.extras.franchise.question import FranchiseQuestion, ask_yes_no, wait_for_enter
+from cfb.extras.franchise.question import FranchiseQuestion, ask_yes_no, wait_for_enter
 
 ENTER, ESC, UP, DOWN, F1, F2, F8, PAGE_UP, PAGE_DOWN = 13, 27, 38, 40, 112, 113, 119, 33, 34
 ITEMS = ["classic season", "your franchise with the Bengals", "a new franchise"]

@@ -14,13 +14,13 @@ import pytest
 from frratings import rated_roster
 from frrig import (COACH_AND_TEAM, DOWN, ENTER, F9, WANT_FRANCHISE, enter_until, franchise_rig, quit_policy, run_until, spoken)
 from nflrig import sim_game
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import history
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise.league import team_index, team_ref
-from nfl4.game.names import NamePool, load_surnames
-from nfl4.game.rnd import GameRandom
-from nfl4.game.setup import Roster, adopt_opponent, adopt_roster, new_game_setup
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import history
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise.league import team_index, team_ref
+from cfb.game.names import NamePool, load_surnames
+from cfb.game.rnd import GameRandom
+from cfb.game.setup import Roster, adopt_opponent, adopt_roster, new_game_setup
 from randsources import ScriptedRandom, draws
 
 GAME = [ENTER, ENTER, ENTER]
@@ -145,7 +145,7 @@ def test_every_new_season_says_season_n_begins_and_then_the_teams_rating(tmp_pat
 def test_the_new_seasons_sums_and_rating_follow_the_ratings_at_the_end_of_the_offseason(tmp_path, monkeypatch, short):
     """No rating changes in the offseason yet (SX.8c brings that): a rating is raised at stage 6 here, so that the sums kept for
     the season and the spoken rating are seen to be taken then and not copied from the season before."""
-    from nfl4.extras.franchise import offseason
+    from cfb.extras.franchise import offseason
     seen = {}
     real = offseason.RUNNERS[D.STAGE_NEW_SEASON]
 
@@ -234,7 +234,7 @@ def test_the_strength_of_a_team_is_the_weighted_mean_of_its_34_ratings_and_the_r
 
 def league_roster_pair(seed=1):
     """Teams 1 and 2 of a new league as design 4.5 makes them (their names, their drawn ratings, their quarterbacks)."""
-    from nfl4.extras.franchise.league import new_league
+    from cfb.extras.franchise.league import new_league
     league_record = new_league(GameRandom(random.Random(seed)), NAMES, "Kim", 1, "20260101-000000")
     return league_record.roster_for_game(1), league_record.roster_for_game(2), league_record
 

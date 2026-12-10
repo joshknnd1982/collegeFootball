@@ -12,10 +12,10 @@ from dataclasses import fields
 
 import pytest
 
-from nfl4.data.files import savedgame
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game.gamestate import GameState
+from cfb.data.files import savedgame
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.state import ExtrasRecord
+from cfb.game.gamestate import GameState
 from nflrig import RecordingRules, SimEngine, sim_game
 from pagrig import make_rig
 from test_nx_pending_save import saved_at_the_prompt

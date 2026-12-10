@@ -4,9 +4,9 @@ Classic and a side that plays the original's plays keep the original's rule, wit
 import pytest
 
 import nflrig
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.plays import calling as K
-from nfl4.game.rules import CLASSIC
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.plays import calling as K
+from cfb.game.rules import CLASSIC
 
 MIN = 60
 
@@ -106,8 +106,8 @@ def test_the_computer_behind_late_goes_for_it_from_its_own_half(tmp_path):
 def test_whole_games_never_punt_behind_in_the_last_three_minutes(tmp_path):
     """Seeded games, both sides by the computer with their team playbooks: every fourth down of the fourth quarter follows the chart (a
     property of the rule, not of one seed's score)."""
-    from nfl4.extras.playbook_data import TEAM_STYLES
-    from nfl4.game.pag_kicks26 import to_goal
+    from cfb.extras.playbook_data import TEAM_STYLES
+    from cfb.game.pag_kicks26 import to_goal
     seen = []
 
     class Watched(nflrig.SimEngine):

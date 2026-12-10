@@ -11,14 +11,14 @@ import random
 import pytest
 
 from drrig import SURNAMES
-from nfl4.data import customize
-from nfl4.extras import real_names as R
-from nfl4.extras import roster_file as RF
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import practice as PR
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise.league import new_league
-from nfl4.game.rnd import GameRandom
+from cfb.data import customize
+from cfb.extras import real_names as R
+from cfb.extras import roster_file as RF
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import practice as PR
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise.league import new_league
+from cfb.game.rnd import GameRandom
 
 BEARS, STEELERS = 17, 4
 
@@ -135,7 +135,7 @@ def test_the_copy_0_16_2_shipped_is_refreshed_once(tmp_path):
     import hashlib
     import subprocess
     from pathlib import Path
-    game = Path(customize.__file__).resolve().parents[3]                          # game\src\nfl4\data -> game
+    game = Path(customize.__file__).resolve().parents[3]                          # game\src\cfb\data -> game
     try:
         old = subprocess.run(["git", "show", "4e652d0:game/assets/data/rosters.txt"], capture_output=True, cwd=str(game), check=False).stdout
     except OSError:

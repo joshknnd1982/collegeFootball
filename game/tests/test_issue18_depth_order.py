@@ -15,13 +15,13 @@ import html
 import re
 
 import test_rc_roster_live as RC
-from nfl4.data import customlists as cl
-from nfl4.extras import real_names as R
-from nfl4.extras import roster_file as RF
-from nfl4.extras import roster_live as L
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import roster_update as RU
-from nfl4.extras.franchise import rosters_flow as F
+from cfb.data import customlists as cl
+from cfb.extras import real_names as R
+from cfb.extras import roster_file as RF
+from cfb.extras import roster_live as L
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import roster_update as RU
+from cfb.extras.franchise import rosters_flow as F
 
 VIKINGS, RAIDERS = 20, 12
 CHART_QB = ["Kirk Cousins", "Kyler Murray", "Carson Wentz", "Max Brosmer"]

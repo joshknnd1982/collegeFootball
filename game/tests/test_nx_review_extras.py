@@ -4,18 +4,18 @@ NFL_EXTRAS_DESIGN 6, 12.1, 12.2, 12.3, CUSTOMIZABLE_CONTENT 13; PX SX.6). This i
 """
 import pytest
 
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.data.customlists import Problems
-from nfl4.extras import nx_texts as X
-from nfl4.extras import remarks as RM
-from nfl4.extras import review as RV
-from nfl4.extras.nfl_rules import NflRules, is_nfl, rules_from_settings
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game import outcome as O
-from nfl4.game.gamestate import GameState
-from nfl4.extras.classic_radio import ClassicRadioRules
-from nfl4.game.rules import CLASSIC, REVIEWED_FIELD
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.data.customlists import Problems
+from cfb.extras import nx_texts as X
+from cfb.extras import remarks as RM
+from cfb.extras import review as RV
+from cfb.extras.nfl_rules import NflRules, is_nfl, rules_from_settings
+from cfb.extras.state import ExtrasRecord
+from cfb.game import outcome as O
+from cfb.game.gamestate import GameState
+from cfb.extras.classic_radio import ClassicRadioRules
+from cfb.game.rules import CLASSIC, REVIEWED_FIELD
 from pagrig import Draws, run_steps
 from programrig import ENTER
 from test_nx_remarks import entries_of

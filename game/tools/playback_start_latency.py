@@ -1,10 +1,10 @@
-"""From the Enter key that starts playback to the first sound at the speakers, in a BUILT nfl4.exe. Inspired by Jim Kitchen.
+"""From the Enter key that starts playback to the first sound at the speakers, in a BUILT cfb.exe. Inspired by Jim Kitchen.
 
 Splits the wait into: key to the speech command, the spoken prompt itself (" Press the space bar to stop.", which the
 original also waited for), and what the game adds after the speech ends (rescan, decode, render, start) up to the
 first sound heard on the speakers (WASAPI loopback, package soundcard). Speech runs at volume 0 (silent but takes its
 real time); sounds are faint (volume 20). Needs a quiet PC.
-Usage: <python with soundcard, numpy, pywin32> playback_start_latency.py <nfl4.exe> <scratch folder> [runs] [speech output] ["setting = value;setting = value"]
+Usage: <python with soundcard, numpy, pywin32> playback_start_latency.py <cfb.exe> <scratch folder> [runs] [speech output] ["setting = value;setting = value"]
 """
 import datetime
 import os
@@ -51,8 +51,8 @@ for run in range(RUNS):
     os.makedirs(data, exist_ok=True)
     open(os.path.join(data, "settings.txt"), "w").write(
         f"# Brain settings, format 1\nspeech_volume = 0\nsound_volume = 20\nspeech_output = {OUTPUT}\n" + EXTRA)
-    log = os.path.join(data, "logs", "nfl4.log")
-    proc = subprocess.Popen([exe], env=dict(os.environ, NFL4_DATA_DIR=data, NFL4_DEBUG="1"), cwd=data)
+    log = os.path.join(data, "logs", "cfb.log")
+    proc = subprocess.Popen([exe], env=dict(os.environ, CFB_DATA_DIR=data, CFB_DEBUG="1"), cwd=data)
 
     def window():
         found = []

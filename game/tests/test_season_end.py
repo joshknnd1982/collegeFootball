@@ -4,7 +4,7 @@ The speech is worked out by hand from the lifted pog (0x4698e9 to 0x46f9f9) for 
 (BASE): the division winners, the wild cards, the pairings written to footbal4.dat, the four bye teams of footbal5.dat, and the
 three places the player's team can be (a wild card game, a bye, out). Strict draws; the bye's four simulated games are scripted.
 """
-from nfl4.game.playoffs import TeamRef
+from cfb.game.playoffs import TeamRef
 from pagrig import Draws
 from seasonrig import (BASE, BASE_BYES, BASE_PAIRINGS, ENTER, F1, F2, computer_game_draws, division_wins, records_of, run,
                        season_rig, texts)

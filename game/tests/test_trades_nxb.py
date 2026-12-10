@@ -12,13 +12,13 @@ import pytest
 from drrig import SURNAMES
 from frrig import COACH_AND_TEAM, DOWN, ENTER, ESC, F9, UP, WANT_FRANCHISE, franchise_rig, quit_policy, run_until, spoken
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import trades as TR
-from nfl4.extras.franchise.league import OFFSEASON, SEASON, new_league
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import trades as TR
+from cfb.extras.franchise.league import OFFSEASON, SEASON, new_league
+from cfb.game.rnd import GameRandom
 
 TRADES_MENU = [F9] + [DOWN] * 4 + [ENTER] + [DOWN] * 9 + [ENTER]      # F9, Franchise, trades (the 8th item)   # Q-088 (D-239): Quarterbacks after your depth chart
 ASK_A_TEAM = [DOWN, DOWN, ENTER]                                      # the 3rd item of the trades menu (NX-B5)
@@ -144,7 +144,7 @@ def test_the_team_then_the_position_then_the_player_then_whom_you_give_then_send
     team = rig.game.league.team(1, OTHER)
     assert any(X.text("NXX-39").strip() in t for t in text)                          # which team
     assert any(X.text("NXX-40", team=team).strip() in t for t in text)               # which position of the team
-    from nfl4.extras.franchise import positions as PS
+    from cfb.extras.franchise import positions as PS
     assert any(X.text("NXX-41", group=PS.word("QB"), team=team).strip() in t for t in text)       # D-214: the real position
     assert any(X.text("NXX-45", give=league.players[call["give"]].name, get=league.players[call["get"]].name).strip() in t for t in text)
 
@@ -162,7 +162,7 @@ def test_the_letters_find_the_team(tmp_path, monkeypatch):
 
 @pytest.fixture()
 def events(monkeypatch):
-    from nfl4.data import debuglog
+    from cfb.data import debuglog
     real, seen = debuglog.event, []
 
     def event(area, what, *rest, **fields):

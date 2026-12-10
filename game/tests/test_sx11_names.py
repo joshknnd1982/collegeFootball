@@ -10,14 +10,14 @@ import random
 import pytest
 
 from gamerig import Rig
-from nfl4.data import customlists as cl
-from nfl4.data.customize import COACHES, RESPELLINGS, ROSTERS, Customization
-from nfl4.extras import real_names as R
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise.league import new_league, team_index
-from nfl4.game.gamestate import GameState
-from nfl4.game.names import load_surnames
-from nfl4.game.rnd import GameRandom
+from cfb.data import customlists as cl
+from cfb.data.customize import COACHES, RESPELLINGS, ROSTERS, Customization
+from cfb.extras import real_names as R
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise.league import new_league, team_index
+from cfb.game.gamestate import GameState
+from cfb.game.names import load_surnames
+from cfb.game.rnd import GameRandom
 
 ENTER, DOWN, UP = 13, 40, 38
 
@@ -99,7 +99,7 @@ def test_the_set_up_has_a_real_player_in_every_place_but_the_back_places_the_tea
 
 
 def test_no_back_place_holds_a_player_of_another_position_and_the_draw_fills_the_rest():
-    from nfl4.game.setup import Roster
+    from cfb.game.setup import Roster
     real = R.defaults()
     positions = {}
     for roster in real.rosters:
@@ -127,7 +127,7 @@ def test_a_short_position_takes_the_players_left_over_and_a_team_with_no_player_
     entries = ["T01P01 = QB 1 Quinn Back", "T01P02 = K 2 Kay Icker", "T01P03 = P 3 Pat Punter"]
     names = real_names_with(roster=entries)
     fallback = R.Roster() if False else None
-    from nfl4.game.setup import Roster
+    from cfb.game.setup import Roster
     drawn = Roster(["d%d" % n for n in range(6)], ["r%d" % n for n in range(6)], ["f%d" % n for n in range(17)], ["s0", "s1"], ["k0", "k1"])
     roster = names.roster(1, drawn)
     assert roster.kickers == ["Kay Icker", "Pat Punter"]
@@ -189,8 +189,8 @@ def test_the_player_gets_the_three_files_and_a_missing_one_comes_back(tmp_path):
     assert (tmp_path / "rosters.txt").is_file() and c.snapshot.real_names.has_players(32)
 
 
-@pytest.mark.parametrize("damage", [b"", b"\x00\x01\x02" * 50, b"hello, this is not a list\n", b"# NFL Football 4 teams, format 1.\nT01 = Bengals\n",
-                                    b"# NFL Football 4 rosters, format 9.\nT01P01 = QB 9 Joe Burrow\n"])
+@pytest.mark.parametrize("damage", [b"", b"\x00\x01\x02" * 50, b"hello, this is not a list\n", b"# College Football teams, format 1.\nT01 = Bengals\n",
+                                    b"# College Football rosters, format 9.\nT01P01 = QB 9 Joe Burrow\n"])
 def test_a_damaged_file_is_copied_aside_and_made_again_from_the_built_in_names(tmp_path, damage):
     c = custom(tmp_path)
     (tmp_path / "rosters.txt").write_bytes(damage)
@@ -199,7 +199,7 @@ def test_a_damaged_file_is_copied_aside_and_made_again_from_the_built_in_names(t
     assert any("rosters.txt" in n and "damaged" in n for n in notices)
     assert any(name.startswith("rosters.txt.damaged") for name in os.listdir(tmp_path))
     assert c.snapshot.real_names.has_players(1) and len(c.snapshot.real_names.rosters[0]) > 30
-    assert (tmp_path / "rosters.txt").read_text(encoding="utf-8").startswith("# NFL Football 4 rosters, format 1")
+    assert (tmp_path / "rosters.txt").read_text(encoding="utf-8").startswith("# College Football rosters, format 1")
 
 
 def test_a_bad_line_keeps_the_built_in_value_and_is_counted_once_per_file(tmp_path):
@@ -277,7 +277,7 @@ def test_the_player_and_the_opponent_are_the_real_teams_and_the_draws_are_the_sa
 
 
 def test_a_footplay_file_the_player_has_is_the_players():
-    from nfl4.game.setup import Roster
+    from cfb.game.setup import Roster
     mine = Roster(["a%d" % n for n in range(6)], ["b%d" % n for n in range(6)], ["c%d" % n for n in range(17)], ["d0", "d1"], ["e0", "e1"])
     rig, setup = setup_of(True, own_names=mine)
     assert setup.rosters[1].names() == mine.names() and not setup.own_names_drawn
@@ -285,7 +285,7 @@ def test_a_footplay_file_the_player_has_is_the_players():
 
 
 def test_a_franchise_opponent_is_the_leagues_not_the_real_roster():
-    from nfl4.game.setup import Roster
+    from cfb.game.setup import Roster
     theirs = Roster(["x%d" % n for n in range(6)], ["y%d" % n for n in range(6)], ["z%d" % n for n in range(17)], ["u0", "u1"], ["v0", "v1"])
     rig, setup = setup_of(True, opponent_names=theirs)
     assert setup.rosters[2].names() == theirs.names()
@@ -303,7 +303,7 @@ def test_the_classic_rules_and_a_game_without_the_names_draw_the_original_surnam
 
 
 def test_pag_asks_for_the_real_names_only_with_the_nfl_rules():
-    from nfl4.game.pag import PlayEngine
+    from cfb.game.pag import PlayEngine
     rig = nfl_rig()
     assert PlayEngine(rig.game, rig.game.rules).real_names_in_use()
     classic = nfl_rig()
@@ -393,7 +393,7 @@ def make_league(real, seed=1, team=4):
 def test_a_new_leagues_players_and_coaches_are_the_real_ones_with_the_same_ratings_ages_and_draws():
     names = R.defaults()
     real, old = make_league(names), make_league(None)
-    from nfl4.extras import roster_model as RM
+    from cfb.extras import roster_model as RM
     for team in range(1, 33):                                                    # NX-D2/D3: the same drawn values, the best to the real starter
         # SR.5 (D-164): the view is made from the chart in the staff's order, so a drawn man is no longer pinned to his place index: every drawn
         # man the real team keeps (an empty back place's man is dropped) is the same ID of the same team with his drawn age
@@ -423,7 +423,7 @@ def test_a_new_leagues_players_and_coaches_are_the_real_ones_with_the_same_ratin
 
 
 def test_the_players_own_footplay_names_win_in_a_new_league():
-    from nfl4.game.setup import Roster
+    from cfb.game.setup import Roster
     mine = Roster(["a%d" % n for n in range(6)], ["b%d" % n for n in range(6)], ["c%d" % n for n in range(17)], ["d0", "d1"], ["e0", "e1"], "My Quarterback")
     rnd = GameRandom(random.Random(1))
     league = new_league(rnd, load_surnames(), "Kim", 4, "test", mine, None, R.defaults())

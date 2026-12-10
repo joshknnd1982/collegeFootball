@@ -13,10 +13,10 @@ import random
 
 import pytest
 
-from nfl4.data import customlists as cl
-from nfl4.data.customize import (ALWAYS_SPECS, DIVISIONS, SPECS, SURNAMES, TEAMS, Customization, name_problem, unique_variant)
-from nfl4.game import league as league_module
-from nfl4.game.names import POOL_SIZE, load_surnames
+from cfb.data import customlists as cl
+from cfb.data.customize import (ALWAYS_SPECS, DIVISIONS, SPECS, SURNAMES, TEAMS, Customization, name_problem, unique_variant)
+from cfb.game import league as league_module
+from cfb.game.names import POOL_SIZE, load_surnames
 from wavmaker import sine, write
 
 DEFAULT_TEAMS = league_module.DEFAULT_TEAM_NAMES
@@ -55,7 +55,7 @@ def test_a_first_start_makes_the_three_files_and_the_sounds_folder_and_says_noth
     assert sorted(n for n in os.listdir(folder_of(tmp_path))) == ["divisions.txt", "remarks.txt", "sounds", "surnames.txt", "teams.txt"]
     assert custom.take_notices() == [] and custom.snapshot.notices == []
     assert [text_of(tmp_path, spec.file_name).splitlines()[0] for spec in SPECS] == [
-        "# NFL Football 4 teams, format 1.", "# NFL Football 4 divisions, format 1.", "# NFL Football 4 surnames, format 1."]
+        "# College Football teams, format 1.", "# College Football divisions, format 1.", "# College Football surnames, format 1."]
     assert custom.snapshot.statuses == {spec.key: cl.CREATED for spec in ALWAYS_SPECS}
 
 
@@ -166,11 +166,11 @@ def test_random_edits_always_leave_32_different_team_names_and_8_different_divis
         folder = tmp_path / ("r%d" % round_)
         custom = Customization(str(folder / "customize"))
         path = folder / "customize" / "teams.txt"
-        lines = ["# NFL Football 4 teams, format 1."] + ["T%02d = %s" % (n, rng.choice(pool))
+        lines = ["# College Football teams, format 1."] + ["T%02d = %s" % (n, rng.choice(pool))
                                                          for n in rng.sample(range(1, 33), rng.randint(1, 32))]
         path.write_bytes("\r\n".join(lines).encode("utf-8"))
         dpath = folder / "customize" / "divisions.txt"
-        dlines = ["# NFL Football 4 divisions, format 1."] + ["D%d = %s" % (n, rng.choice(["A", "a", "North", "A. F. C. East."]))
+        dlines = ["# College Football divisions, format 1."] + ["D%d = %s" % (n, rng.choice(["A", "a", "North", "A. F. C. East."]))
                                                              for n in rng.sample(range(1, 9), rng.randint(1, 8))]
         dpath.write_bytes("\r\n".join(dlines).encode("utf-8"))
         custom.reload()
@@ -214,8 +214,8 @@ def test_surname_problems_keep_the_original_name_and_the_count_of_slots_never_ch
 
 
 def test_the_surname_pool_takes_the_renamed_names_and_keeps_used_slots_used(tmp_path):
-    from nfl4.game.names import NamePool
-    from nfl4.game.rnd import GameRandom
+    from cfb.game.names import NamePool
+    from cfb.game.rnd import GameRandom
     pool = NamePool(GameRandom(random.Random(1)))
     pool.slots[4] = ""                                              # a name already drawn
     new = list(load_surnames())
@@ -231,7 +231,7 @@ def test_the_surname_pool_takes_the_renamed_names_and_keeps_used_slots_used(tmp_
 def test_an_old_banter_txt_is_left_untouched_and_never_read_checked_or_reset(tmp_path):
     folder = folder_of(tmp_path)
     folder.mkdir()
-    old = b"# NFL Football 4 banter, format 1.\r\nB002 = my own line\r\nB143 = [sound crunch.wav]\r\n"
+    old = b"# College Football banter, format 1.\r\nB002 = my own line\r\nB143 = [sound crunch.wav]\r\n"
     (folder / "banter.txt").write_bytes(old)
     custom = make(tmp_path)
     assert custom.take_notices() == [] and all(spec.file_name != "banter.txt" for spec in custom.specs)
@@ -371,8 +371,8 @@ def test_check_names_the_sound_files_and_says_how_many_cannot_be_used(tmp_path):
 
 
 def test_check_looks_at_footplay_without_changing_it(tmp_path):
-    from nfl4.data.files.playernames import format_roster
-    from nfl4.game.setup import Roster
+    from cfb.data.files.playernames import format_roster
+    from cfb.game.setup import Roster
     custom = make(tmp_path)
     assert "footplay" not in custom.check()                                   # no such file yet
     names = [("N%d" % n) for n in range(1, 40)]
@@ -400,7 +400,7 @@ def test_every_problem_is_written_to_the_log_with_the_file_the_entry_and_the_rea
     make(tmp_path)
     edit(tmp_path, "teams.txt", "T05 = Bills", "T05 = a,b")
     append(tmp_path, "teams.txt", "nonsense line")
-    with caplog.at_level("WARNING", logger="nfl4.data"):
+    with caplog.at_level("WARNING", logger="cfb.data"):
         make(tmp_path)
     messages = [m for m in caplog.messages if m.startswith("teams.txt")]
     assert len(messages) == 2

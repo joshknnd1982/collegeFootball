@@ -9,7 +9,7 @@ does not exist.
 import re
 from pathlib import Path
 
-from nfl4.game import key_list as K
+from cfb.game import key_list as K
 
 CODE = Path(__file__).resolve().parent.parent
 GAME = CODE.parent
@@ -30,9 +30,12 @@ def test_the_readme_exists_with_lf_line_ends_and_the_attribution_and_the_notes()
                    "NCAA is a trademark of the National Collegiate Athletic Association",
                    "EA Sports College Football is a trademark of Electronic Arts", "High school recruits in the Dynasty will always be made-up",
                    "https://github.com/joshknnd1982", "Status: in development", "still plays as NFL Football 4",
-                   "](college-00-master-plan.md)", "](PLAYTEST_LIST.md)", "](nfl-baseline/)"):
+                   "](college-00-master-plan.md)", "](PLAYTEST_LIST.md)", "](nfl-baseline/)",
+                   "Welcome to Josh Kennedy's college football", "python -m cfb",
+                   "Kitchensinc Revival\\College Football", "never reads or writes that folder"):
         assert needed.lower() in text.lower(), needed
     assert "Status: released" not in text and "nfl-football-4-audio-game" not in text
+    assert "nfl4" not in text, "C0.2 (D-1002): the package is cfb; the README names no nfl4 command or path"
 
 
 def test_the_keys_block_is_what_the_generator_writes_and_has_every_key():
@@ -59,7 +62,9 @@ def test_the_front_of_the_repository_speaks_for_this_game_only():
                  GAME / ".github" / "ISSUE_TEMPLATE" / "bug_report.md"):
         text = path.read_bytes().decode("utf-8")
         assert "My Brain" not in text and "Brain" not in text, path.name
-    assert "NFL Football 4" in (GAME / "SOUNDS_NOTICE.txt").read_text(encoding="utf-8")
+    assert (GAME / "SOUNDS_NOTICE.txt").read_text(encoding="utf-8").startswith("College Football by Josh Kennedy, inspired by Jim Kitchen\n")  # C0.2
+    bug = (GAME / ".github" / "ISSUE_TEMPLATE" / "bug_report.md").read_text(encoding="utf-8")
+    assert "Something went wrong in College Football" in bug and "`cfb.exe --problem-report`" in bug and "nfl4" not in bug
     assert (GAME / "LICENSE").read_text(encoding="utf-8").startswith("MIT License\n\nCopyright (c) 2026 Josh Kennedy")
 
 
@@ -67,7 +72,7 @@ def test_no_text_a_reader_meets_calls_the_game_a_clone_or_a_new_version_of_jim_k
     """The owner, 2026-10-22: 'These games are my games now. They are loosely based on Jim Kitchen's games. They are not clones of Jim's games.'
     The files a player or a visitor reads, and the About of the game, say loosely inspired / loosely based; a code span
     is not a word of the text."""
-    from nfl4.game import extra_texts
+    from cfb.game import extra_texts
     files = [README, GAME / "CHANGELOG.md", GAME / "PLAYTEST_LIST.md", GAME / "SOUNDS_NOTICE.txt", GAME / "release" / "installer_info.txt",
              GAME / ".github" / "ISSUE_TEMPLATE" / "bug_report.md", CODE / "CUSTOMIZE.md", CODE / "README_if_something_goes_wrong.md",
              CODE / "README_nfl_rules_and_franchise.md", CODE / "THIRD_PARTY_NOTICES.txt", CODE / "PLAYS_GUIDE.md"]

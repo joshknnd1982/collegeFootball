@@ -10,14 +10,14 @@ import pytest
 from drrig import SURNAMES
 from frrig import COACH_AND_TEAM, DOWN, ENTER, ESC, F9, WANT_FRANCHISE, franchise_rig, quit_policy, run_until, spoken
 
-from nfl4.data import customlists as cl
-from nfl4.data.customize import FREE_AGENTS, Customization
-from nfl4.extras import real_names as R
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import signings as S
-from nfl4.extras.franchise.league import new_league
-from nfl4.game.rnd import GameRandom
+from cfb.data import customlists as cl
+from cfb.data.customize import FREE_AGENTS, Customization
+from cfb.extras import real_names as R
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import signings as S
+from cfb.extras.franchise.league import new_league
+from cfb.game.rnd import GameRandom
 
 FREE_AGENTS_MENU = [F9] + [DOWN] * 4 + [ENTER] + [DOWN] * 8 + [ENTER]     # F9, Franchise, free agents (the 7th item)   # Q-088 (D-239): Quarterbacks after your depth chart
 
@@ -40,7 +40,7 @@ def test_the_shipped_list_is_the_real_free_agents_of_2026_10_24_and_none_of_them
     assert "VERSION = season 2026, as of 2026-10-27" in R.shipped_text(R.FREE_AGENTS)     # SR.2: refreshed; D-177: 2026-10-26; D-185: 2026-10-27
     on_teams = {p.name.casefold() for team in range(1, 33) for p in real.rosters[team - 1]}
     assert not [a.name for a in agents if a.name.casefold() in on_teams]
-    from nfl4.extras import roster_model as RM
+    from cfb.extras import roster_model as RM
     assert all(R.name_problem(a.name) is None and a.pos in RM.MADDEN for a in agents)          # D-185: the 22 positions of a real roster
     assert any(a.name == "Tyreek Hill" and a.pos == "WR" and a.age == 32 for a in agents)
     groups = {RM.GROUP[a.pos] for a in agents}
@@ -52,7 +52,7 @@ def test_in_the_first_season_the_real_free_agents_join_the_pool_once_and_made_up
     record = league()
     made = S.ensure_pool(record, SURNAMES, real)
     pool = S.pool(record)
-    from nfl4.extras import roster_model as RM
+    from cfb.extras import roster_model as RM
     real_names = {real.spoken(a.name) for _i, a in real.free_agents if a.pos in S.REAL_GROUP or a.pos in RM.GROUP}     # D-185: the 22 positions
     assert real_names <= {p.name for p in pool}
     for position in D.ROSTER_ORDER:                                                   # SR.5: the 11 families (no RET; the line and the snapper)
@@ -104,7 +104,7 @@ def test_the_player_gets_the_file_and_his_lines_lay_over_the_list(tmp_path):
     assert c.snapshot.problem_count(FREE_AGENTS) == 1
 
 
-@pytest.mark.parametrize("damage", [b"", b"\x00\x01\x02" * 50, b"hello, this is not a list\n", b"# NFL Football 4 rosters, format 1.\nT01P01 = QB 9 Joe Burrow\n"])
+@pytest.mark.parametrize("damage", [b"", b"\x00\x01\x02" * 50, b"hello, this is not a list\n", b"# College Football rosters, format 1.\nT01P01 = QB 9 Joe Burrow\n"])
 def test_a_damaged_file_is_copied_aside_and_made_again(tmp_path, damage):
     c = custom(tmp_path)
     (tmp_path / "free_agents.txt").write_bytes(damage)

@@ -7,14 +7,14 @@ import random
 import pytest
 
 from drrig import SURNAMES, draft_league
-from nfl4.extras import roster_model as RM
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import first_names as FN
-from nfl4.extras.franchise import draft as DR
-from nfl4.extras.franchise.league import SEASON, LeagueError, LeagueRecord, Player
-from nfl4.game.rnd import GameRandom
+from cfb.extras import roster_model as RM
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import first_names as FN
+from cfb.extras.franchise import draft as DR
+from cfb.extras.franchise.league import SEASON, LeagueError, LeagueRecord, Player
+from cfb.game.rnd import GameRandom
 from randsources import ScriptedRandom, below_value, value_for
 
 

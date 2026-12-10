@@ -6,15 +6,15 @@ Every draw is planned on a strict scripted source; every expected number is work
 """
 import pytest
 
-from nfl4.extras import fouls_2026 as F
-from nfl4.extras import nx_texts as X
-from nfl4.extras import qb_runs as QB
-from nfl4.extras import tuning as T
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.penalty_flow import Flag
-from nfl4.game import outcome as O
-from nfl4.game.playtables import QB_DRAW, QB_KEEPER, QB_SNEAK
-from nfl4.game.rules import FOUL_BEFORE_SNAP, GO_ON, NEXT_DOWN
+from cfb.extras import fouls_2026 as F
+from cfb.extras import nx_texts as X
+from cfb.extras import qb_runs as QB
+from cfb.extras import tuning as T
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.penalty_flow import Flag
+from cfb.game import outcome as O
+from cfb.game.playtables import QB_DRAW, QB_KEEPER, QB_SNEAK
+from cfb.game.rules import FOUL_BEFORE_SNAP, GO_ON, NEXT_DOWN
 from nflrig import nfl_engine_rig
 from pagrig import Draws, run_steps
 from randsources import ScriptedRandom
@@ -266,6 +266,6 @@ def test_the_help_line_on_the_late_hit_needs_penalties_and_the_menu_line_says_of
 
 
 def test_the_classic_stub_takes_the_engines_arguments(tmp_path):
-    from nfl4.game.rules import CLASSIC
+    from cfb.game.rules import CLASSIC
     with pytest.raises(RuntimeError, match="Classic"):
         CLASSIC.qb_entry(object(), scramble=True)

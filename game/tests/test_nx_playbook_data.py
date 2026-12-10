@@ -5,10 +5,10 @@ Every expectation is worked out from the design or the research next to it, neve
 """
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import playbook_data as D
-from nfl4.extras import playbooks as PB
-from nfl4.game import league
+from cfb.extras import nx_texts as X
+from cfb.extras import playbook_data as D
+from cfb.extras import playbooks as PB
+from cfb.game import league
 from playbook_ev import dominating_play, offense_vector
 
 TABLE = PB.DEFAULT_TABLE

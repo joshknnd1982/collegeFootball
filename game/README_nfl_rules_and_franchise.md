@@ -2,7 +2,7 @@
 
 This section goes into the repository's README at P11 (S11.1). It is written for a player who uses a screen reader and the keyboard only.
 
-NFL Football 4 plays Jim Kitchen's game exactly as he made it when the Rules setting is Classic. With the setting "N. F. L. rules", the
+College Football plays Jim Kitchen's game exactly as he made it when the Rules setting is Classic. With the setting "N. F. L. rules", the
 default for a new player, the game adds seven features that follow the rules of the National Football League:
 
 - a real game clock of 15 minutes a quarter, with time outs for both teams and the two-minute warning;
@@ -52,7 +52,7 @@ default for a new player, the game adds seven features that follow the rules of 
 ### The Franchise
 
 Start a new season with the N. F. L. rules and answer "franchise" when the game asks which kind of season you wish to play. Your
-league is kept in the folder `franchise` inside `%APPDATA%\Kitchensinc Revival\NFL Football 4`: `league.sav` and a copy of the save
+league is kept in the folder `franchise` inside `%APPDATA%\Kitchensinc Revival\College Football`: `league.sav` and a copy of the save
 before it, `league.previous.sav`, and `history.txt`, which you can read in Notepad. If league.sav is ever damaged, the game uses the copy
 and tells you. F9, Franchise has your to-do list, the news, your roster, the league history, team ratings, the salary cap, free agents,
 trades, the injury report, injured reserve, the practice squad, your job and staff, the franchise settings, and the way back to a classic season. Injuries

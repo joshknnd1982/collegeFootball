@@ -11,11 +11,11 @@ import random
 import pytest
 
 from gamerig import Rig
-from nfl4.data.files import playernames as pn
-from nfl4.game import outcome as O
-from nfl4.game.gamestate import GameState, SavedGame, SideStats, own_half
-from nfl4.game.pag import PlayEngine
-from nfl4.speech.roles import ANNOUNCER, OPPONENT_PUNTER, OPPONENT_QUARTERBACK, OWN_PUNTER, OWN_QUARTERBACK
+from cfb.data.files import playernames as pn
+from cfb.game import outcome as O
+from cfb.game.gamestate import GameState, SavedGame, SideStats, own_half
+from cfb.game.pag import PlayEngine
+from cfb.speech.roles import ANNOUNCER, OPPONENT_PUNTER, OPPONENT_QUARTERBACK, OWN_PUNTER, OWN_QUARTERBACK
 from pagrig import Draws, QUARTERBACKS, engine_rig, make_rig, run_steps, texts
 from test_files_playernames import a_roster
 from test_pag_breaks import break_rig
@@ -136,7 +136,7 @@ def test_the_play_noise_of_the_kick_off_still_loops_when_the_run_out_question_is
 @pytest.mark.parametrize("field, size, count", [("snap_history", 6, 13), ("sack_history", 4, 6), ("throw_history", 4, 9),
                                                  ("incomplete_history", 6, 9), ("catch_history", 6, 9)])
 def test_each_phrase_history_has_the_length_of_the_spec_and_no_phrase_comes_back_inside_it(field, size, count):
-    from nfl4.game.rnd import GameRandom
+    from cfb.game.rnd import GameRandom
     history = getattr(GameState(), field)
     assert len(history.values) == size
     rnd = GameRandom(random.Random(size * 100 + count))

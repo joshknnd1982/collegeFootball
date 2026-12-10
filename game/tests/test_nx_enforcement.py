@@ -9,11 +9,11 @@ import random
 
 import pytest
 
-from nfl4.extras import fouls_2026 as F
-from nfl4.extras import nx_texts as X
-from nfl4.extras import penalties as PEN
-from nfl4.extras.penalties import Down, PlayFacts, Result
-from nfl4.game import outcome as O
+from cfb.extras import fouls_2026 as F
+from cfb.extras import nx_texts as X
+from cfb.extras import penalties as PEN
+from cfb.extras.penalties import Down, PlayFacts, Result
+from cfb.game import outcome as O
 
 AFD, LOSS, HALF, MORE = X.text("NXP-09"), X.text("NXP-10"), X.text("NXP-11"), X.text("NXP-14")
 

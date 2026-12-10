@@ -2,8 +2,8 @@
 import threading
 import time
 
-from nfl4.speech.fake import FakeBackend
-from nfl4.speech.manager import SpeechManager
+from cfb.speech.fake import FakeBackend
+from cfb.speech.manager import SpeechManager
 
 
 def make(mode="sapi", sapi_ok=True, nvda_ok=True):

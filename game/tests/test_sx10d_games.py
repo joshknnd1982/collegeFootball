@@ -10,8 +10,8 @@ import random
 
 import pytest
 
-from nfl4.extras import offense_flow as OF
-from nfl4.extras.plays import catalog as C
+from cfb.extras import offense_flow as OF
+from cfb.extras.plays import catalog as C
 import nflrig
 
 

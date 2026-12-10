@@ -9,10 +9,10 @@
 import pytest
 
 from frrig import COACH_AND_TEAM, WANT_FRANCHISE, enter_until, franchise_rig, quit_policy, run_until
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.game import save_texts as S
-from nfl4.game.keys import GameQuit
-from nfl4.game.save_menu import SaveUi
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.game import save_texts as S
+from cfb.game.keys import GameQuit
+from cfb.game.save_menu import SaveUi
 from programrig import ENTER, DOWN, UP, enter_policy, played, preset_season, program_rig, said
 from savesrig import EXIT, a_saved, games, menu_rig
 
@@ -70,7 +70,7 @@ def test_the_program_gives_the_engine_the_save_questions_and_the_automatic_save_
 
 
 def test_save_game_inside_the_program_asks_the_place_and_ends_or_goes_on(tmp_path):
-    from nfl4.game.pag import GameResult
+    from cfb.game.pag import GameResult
     rig = menu_rig(tmp_path, [ENTER, ENTER] + EXIT)
 
     def saves_then_ends(rig_):

@@ -7,8 +7,8 @@ import struct
 
 import pytest
 
-from nfl4.data.files import savedgame, variant
-from nfl4.game.gamestate import SavedGame, SideStats
+from cfb.data.files import savedgame, variant
+from cfb.game.gamestate import SavedGame, SideStats
 
 Damaged = variant.FileDamaged
 

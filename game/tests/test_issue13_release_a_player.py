@@ -11,16 +11,16 @@ import pytest
 from programrig import DOWN, ENTER, ESC
 from test_lineup_sr6 import Keys, Speech, franchise, real_league
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import real_names as R
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import injuries
-from nfl4.extras.franchise import real_roster
-from nfl4.extras.franchise import roster_flow
-from nfl4.extras.franchise import signings as S
-from nfl4.extras.franchise import signings_flow as SF
-from nfl4.game.keys import KEY_END as END
+from cfb.extras import nx_texts as X
+from cfb.extras import real_names as R
+from cfb.extras import tuning as T
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import injuries
+from cfb.extras.franchise import real_roster
+from cfb.extras.franchise import roster_flow
+from cfb.extras.franchise import signings as S
+from cfb.extras.franchise import signings_flow as SF
+from cfb.game.keys import KEY_END as END
 
 
 @pytest.fixture(autouse=True)
@@ -47,7 +47,7 @@ def section_of(game, store, key):
 
 def spare_position(league):
     """A position of the 22 whose family the team holds more of than its minimum (the Bears of this league: the defensive line), with two men or more."""
-    from nfl4.extras import roster_model as RM
+    from cfb.extras import roster_model as RM
     have = real_roster.counts_by_group(real_roster.members(league, league.team))
     return next(key for key in RM.MADDEN if have.get(RM.GROUP[key], 0) > T.FR_FAMILY_MIN.get(RM.GROUP[key], 0) and len(chart_of(league, key)) >= 2)
 
@@ -60,7 +60,7 @@ def lowest_releasable(league):
 # ----- the roster: "release him" is the last item of a man -----
 
 def test_release_him_is_the_last_item_of_a_man_of_the_53_and_the_others_keep_their_places(monkeypatch):
-    from nfl4.game import spoken_menu
+    from cfb.game import spoken_menu
     seen = []
     real = spoken_menu.SpokenMenu.__init__
 
@@ -158,7 +158,7 @@ def test_a_release_whose_dead_money_breaks_the_cap_is_refused():
 
 
 def test_no_release_during_a_game_in_the_offseason_or_before_the_week_is_prepared():
-    from nfl4.extras.franchise.league import OFFSEASON
+    from cfb.extras.franchise.league import OFFSEASON
     league = ready_league()
     game, store = franchise(league, playing=True)
     man = lowest_releasable(league)
@@ -181,7 +181,7 @@ def test_a_release_is_open_in_the_play_offs_too():
 def test_a_starter_he_chose_who_is_released_names_the_new_starter_once():
     league = ready_league()
     game, store = franchise(league)
-    from nfl4.extras import lineup as L
+    from cfb.extras import lineup as L
     key = spare_position(league)
     starter = chart_of(league, key)[0]
     league.depth = {"order": {key: [starter.id]}, "key": {}}
@@ -201,7 +201,7 @@ def test_the_free_agents_menu_has_release_a_player_as_its_fourth_item():
 
 
 def test_release_a_player_chooses_the_position_then_the_man():
-    from nfl4.extras.franchise import positions as PS
+    from cfb.extras.franchise import positions as PS
     league = ready_league()
     game, store = franchise(league)
     speech = Speech()
@@ -218,7 +218,7 @@ def test_release_a_player_chooses_the_position_then_the_man():
 
 def squad_league():
     """A new franchise has its real practice squad: its first man."""
-    from nfl4.extras.franchise import practice as P
+    from cfb.extras.franchise import practice as P
     league = ready_league()
     return league, P.squad(league, league.team)[0]
 
@@ -242,7 +242,7 @@ def test_escape_at_a_squad_release_says_you_did_not_release():
 
 def test_the_key_list_and_the_readme_name_release_him():
     from pathlib import Path
-    from nfl4.game import key_list
+    from cfb.game import key_list
     row = next(row for row in key_list.ROWS if row.id == "roster")
     assert "release him" in row.what
     game = Path(__file__).resolve().parents[1]
@@ -250,7 +250,7 @@ def test_the_key_list_and_the_readme_name_release_him():
 
 
 def test_a_release_and_a_refusal_are_logged(monkeypatch):
-    from nfl4.data import debuglog
+    from cfb.data import debuglog
     events = []
     monkeypatch.setattr(debuglog, "event", lambda area, name, *rest, **fields: events.append((name, fields)))
     league = ready_league()

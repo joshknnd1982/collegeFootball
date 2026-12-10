@@ -9,13 +9,13 @@ import types
 
 import pytest
 
-from nfl4.extras import choices as CH
-from nfl4.extras import nx_texts as X
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import model as M
-from nfl4.game.rules import CLASSIC, MENU_QUIET, MENU_REFRESH
-from nfl4.game import phrases as P
+from cfb.extras import choices as CH
+from cfb.extras import nx_texts as X
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import model as M
+from cfb.game.rules import CLASSIC, MENU_QUIET, MENU_REFRESH
+from cfb.game import phrases as P
 from nflrig import RecordingRules, nfl_engine_rig, sim_game
 from pagrig import Draws, run_steps
 

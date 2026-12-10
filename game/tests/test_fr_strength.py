@@ -11,17 +11,17 @@ from decimal import Decimal, getcontext
 
 import pytest
 
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise.league import SEASON, new_league
-from nfl4.extras.franchise.mode import FranchiseHooks
-from nfl4.extras.franchise.store import FranchiseStore
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.extras.franchise.strength import LeaguePlace
-from nfl4.game.names import load_surnames
-from nfl4.game.playoffs import ComputerGame, TeamRef, computer_game, score_of
-from nfl4.game.rnd import GameRandom
-from nfl4.game.season_engine import ClassicSeasonHooks, playoff_result
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise.league import SEASON, new_league
+from cfb.extras.franchise.mode import FranchiseHooks
+from cfb.extras.franchise.store import FranchiseStore
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.extras.franchise.strength import LeaguePlace
+from cfb.game.names import load_surnames
+from cfb.game.playoffs import ComputerGame, TeamRef, computer_game, score_of
+from cfb.game.rnd import GameRandom
+from cfb.game.season_engine import ClassicSeasonHooks, playoff_result
 from frratings import use_design_values
 from pagrig import Draws
 from randsources import ScriptedRandom

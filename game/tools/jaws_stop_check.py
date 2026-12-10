@@ -18,7 +18,7 @@ import soundcard as sc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "src"))
-from nfl4.speech.jaws import JawsBackend, _window_open  # noqa: E402
+from cfb.speech.jaws import JawsBackend, _window_open  # noqa: E402
 
 RATE, CHUNK, THRESHOLD = 48000, 240, 0.01
 LONG = ("This long sentence should be cut off by stop speech, so you should hear only the first words "

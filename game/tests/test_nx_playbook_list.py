@@ -11,14 +11,14 @@ import random
 import pytest
 
 from filedamage import BYTE_DAMAGES, apply, holding
-from nfl4.data import customlists as cl
-from nfl4.data.customize import Customization
-from nfl4.extras import nx_texts as X
-from nfl4.extras import playbook_data as D
-from nfl4.extras import playbook_list as PL
-from nfl4.extras import playbooks as PB
+from cfb.data import customlists as cl
+from cfb.data.customize import Customization
+from cfb.extras import nx_texts as X
+from cfb.extras import playbook_data as D
+from cfb.extras import playbook_list as PL
+from cfb.extras import playbooks as PB
 
-GAME = "NFL Football 4"
+GAME = "College Football"
 FILES = {"plays": "plays.txt", "styles": "styles.txt", "teamstyles": "team_styles.txt"}
 NOTES = {"plays": PL.PLAYS_NOTES, "styles": PL.STYLES_NOTES, "teamstyles": PL.TEAMS_NOTES}
 

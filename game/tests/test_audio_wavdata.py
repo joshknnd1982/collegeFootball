@@ -4,9 +4,9 @@ import wave
 
 import pytest
 
-from nfl4.audio import wavdata
-from nfl4.audio.wavdata import SoundLoadError, load_sound_file, parse_wav
-from nfl4.data import paths
+from cfb.audio import wavdata
+from cfb.audio.wavdata import SoundLoadError, load_sound_file, parse_wav
+from cfb.data import paths
 from wavmaker import floats, sine, wav_bytes, write
 
 DATA = os.path.join(os.path.dirname(__file__), "data")

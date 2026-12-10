@@ -9,15 +9,15 @@ from drrig import SURNAMES, offseason_rig
 from frrig import DOWN, ENTER, ESC, F9, spoken
 from test_fr_cut_flow import TEAM, at_cut, cut_league, run, staffs_releases
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import draft as DR
-from nfl4.extras.franchise import history, news
-from nfl4.extras.franchise.league import LeagueRecord, new_league
-from nfl4.extras.franchise.news_pools import DEFAULT_POOLS, PLACEHOLDERS
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import draft as DR
+from cfb.extras.franchise import history, news
+from cfb.extras.franchise.league import LeagueRecord, new_league
+from cfb.extras.franchise.news_pools import DEFAULT_POOLS, PLACEHOLDERS
+from cfb.game.rnd import GameRandom
 
 
 def overspend(league, team, salary=80):
@@ -242,7 +242,7 @@ def test_the_cap_pool_has_four_default_lines_that_use_only_its_placeholders_and_
 # ----- F9 -----
 
 def test_f9_has_the_salary_cap_item_with_the_players_numbers_his_rank_and_the_32_teams_by_cap_space(tmp_path, monkeypatch):
-    from nfl4.extras.franchise import menus
+    from cfb.extras.franchise import menus
     lists = []
     real = menus._lines_picker
 
@@ -265,7 +265,7 @@ def test_f9_has_the_salary_cap_item_with_the_players_numbers_his_rank_and_the_32
 
 
 def test_the_menu_of_the_franchise_lists_the_salary_cap_after_the_team_ratings(tmp_path, monkeypatch):
-    from nfl4.game import spoken_menu
+    from cfb.game import spoken_menu
     seen = []
     real = spoken_menu.SpokenMenu.__init__
 

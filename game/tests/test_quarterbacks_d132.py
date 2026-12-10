@@ -10,13 +10,13 @@ from frrig import COACH_AND_TEAM, WANT_FRANCHISE, franchise_rig, quit_policy, ru
 from programrig import DOWN, ENTER, ESC, said
 from test_functions import rig_for
 
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras import nx_texts as X
-from nfl4.extras import quarterbacks as Q
-from nfl4.extras import real_names as R
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import practice as P
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras import nx_texts as X
+from cfb.extras import quarterbacks as Q
+from cfb.extras import real_names as R
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import practice as P
 
 BENGALS, RAVENS = 1, 3
 F9 = 120

@@ -9,10 +9,10 @@ banter.txt and its pool are gone, so the Classic lists are three and Reload says
 import os
 import random
 
-from nfl4.data import customlists as cl
-from nfl4.data.customize import Customization
-from nfl4.game import extra_texts as words
-from nfl4.game.names import load_surnames
+from cfb.data import customlists as cl
+from cfb.data.customize import Customization
+from cfb.game import extra_texts as words
+from cfb.game.names import load_surnames
 from programrig import DOWN, ENTER, ESC, F1, UP, preset_season, program_rig, said
 
 TOP = "Customize. 5 items. Press F1 for help. "
@@ -76,7 +76,7 @@ def test_a_renamed_team_and_division_are_spoken_by_the_schedule_the_score_and_th
 
 def test_the_surnames_the_next_game_draws_come_from_the_players_file(tmp_path):
     rig = rig_for(tmp_path, [])
-    lines = ["# NFL Football 4 surnames, format 1."] + ["S%04d = Zed%d" % (n, n) for n in range(1, 1709)]
+    lines = ["# College Football surnames, format 1."] + ["S%04d = Zed%d" % (n, n) for n in range(1, 1709)]
     (rig.folder / "surnames.txt").write_bytes("\r\n".join(lines).encode("utf-8"))
     rig.custom.reload()
     rig.game.apply_customization()
@@ -90,7 +90,7 @@ def test_a_reload_keeps_the_names_already_drawn_and_never_draws_them_again(tmp_p
     first = rig.game.new_game_setup()
     kept = list(first.rosters[2].running_backs)
     drawn = set(first.rosters[2].running_backs + first.rosters[1].running_backs)
-    lines = ["# NFL Football 4 surnames, format 1."] + ["S%04d = Zed%d" % (n, n) for n in range(1, 1709)]
+    lines = ["# College Football surnames, format 1."] + ["S%04d = Zed%d" % (n, n) for n in range(1, 1709)]
     (rig.folder / "surnames.txt").write_bytes("\r\n".join(lines).encode("utf-8"))
     rig.custom.reload()
     rig.game.apply_customization()
@@ -102,10 +102,10 @@ def test_a_reload_keeps_the_names_already_drawn_and_never_draws_them_again(tmp_p
 
 
 def test_a_season_and_its_saved_files_hold_numbers_so_a_rename_never_breaks_them(tmp_path):
-    from nfl4.data.files.store import FileProgramStore
-    from nfl4.game.rnd import GameRandom
-    from nfl4.game.schedule import make_schedule
-    from nfl4.game.standings import Records
+    from cfb.data.files.store import FileProgramStore
+    from cfb.game.rnd import GameRandom
+    from cfb.game.schedule import make_schedule
+    from cfb.game.standings import Records
     data, folder = tmp_path / "data", tmp_path / "customize"
     store = FileProgramStore(str(data), str(folder))
     store.write_coach_and_team(3, 1, "Kim Lee")

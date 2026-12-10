@@ -4,8 +4,8 @@ types that is no real man's stays hidden. This is inspired by Jim Kitchen.
 """
 import pytest
 
-from nfl4.data import debuglog
-from nfl4.extras import real_names as R
+from cfb.data import debuglog
+from cfb.extras import real_names as R
 
 
 @pytest.fixture(autouse=True)

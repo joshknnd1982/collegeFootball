@@ -8,10 +8,10 @@ from drrig import at_stage, draft_league, offseason_rig
 from frrig import DOWN, ENTER, spoken
 from test_fr_resign_flow import contract_league
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import contracts as CT, data as D, resign as R, tags, trades
-from nfl4.extras.franchise.league import LeagueError, LeagueRecord, team_ref
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import contracts as CT, data as D, resign as R, tags, trades
+from cfb.extras.franchise.league import LeagueError, LeagueRecord, team_ref
 
 TEAM = 5
 BUYER = 9
@@ -101,7 +101,7 @@ def test_of_two_teams_the_one_that_values_him_most_makes_the_sheet():
     price, years = CT.market_contract(qb)
     salary = max(price, qb.salary)
     values = {t: tags.sheet_value(qb, salary, years, trades.situation(league.records, t)) for t in (BUYER, 12)}
-    from nfl4.extras.franchise.market import tie_key
+    from cfb.extras.franchise.market import tie_key
     best = min((BUYER, 12), key=lambda t: (-values[t], tie_key(t, qb.id)))
     assert tags.offer_sheet(league)[0] == best
 

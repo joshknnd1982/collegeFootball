@@ -11,10 +11,10 @@ from pathlib import Path
 
 import pytest
 
-from nfl4.data import customlists as cl
-from nfl4.extras import nx_texts as X
-from nfl4.extras import remarks as RM
-from nfl4.extras.remarks_retired import RETIRED
+from cfb.data import customlists as cl
+from cfb.extras import nx_texts as X
+from cfb.extras import remarks as RM
+from cfb.extras.remarks_retired import RETIRED
 
 SIZES = {"BN": 142, "ASK": 12, "CKO": 8, "CTD": 10, "CFG": 8, "CFM": 8, "CTV": 10, "CBG": 10, "CSK": 10, "CTC": 8, "CTS": 8, "CFD": 8,
          "CRZ": 8, "CPN": 8, "CHT": 8, "CFN": 8, "CFT": 6, "CTM": 8, "CQE": 8, "CTT": 8, "CBO": 8,
@@ -82,7 +82,7 @@ def test_the_style_guide_has_every_heading_of_the_template():
 # ----- the players who already have a remarks.txt (found in RS.1, fixesforgames B-P196) -----
 
 def entries_of(pairs):
-    return cl.parse_list(cl.render_list("NFL Football 4", "remarks", RM.NOTES, pairs), "NFL Football 4", "remarks").entries
+    return cl.parse_list(cl.render_list("College Football", "remarks", RM.NOTES, pairs), "College Football", "remarks").entries
 
 
 def test_an_old_file_that_still_holds_the_earlier_defaults_gets_the_new_lines():

@@ -9,11 +9,11 @@ from drrig import SURNAMES, at_stage, draft_league, offseason_rig, saved_league
 from frrig import spoken
 from test_fr_market_flow import END_ROUND, market_league, start_of
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import comp, contracts as CT, data as D, draft as DR, market as M
-from nfl4.extras.franchise.league import LeagueError, LeagueRecord
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import comp, contracts as CT, data as D, draft as DR, market as M
+from cfb.extras.franchise.league import LeagueError, LeagueRecord
+from cfb.game.rnd import GameRandom
 
 TEAM = 5
 
@@ -172,7 +172,7 @@ def test_a_free_agent_who_leaves_for_another_team_earns_his_old_team_a_pick_next
     """Team 2 cannot pay its own quarterback again (it is broke); team 7's quarterback place is empty: he signs with team 7 (or another team with the
     room), and team 2 gets a compensatory pick for next year's draft, written at the end of the stage and told."""
     def open_quarterback(league):
-        from nfl4.extras.franchise import resign
+        from cfb.extras.franchise import resign
         resign.let_go(league, league.player_at(7, 33))                    # team 7's place is empty (its own quarterback a free agent too)
         for player in league.players.values():
             if player.status == "free" and player.pos == "QB":

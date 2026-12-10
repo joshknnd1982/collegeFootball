@@ -9,9 +9,9 @@ import threading
 
 import pytest
 
-from nfl4.speech.fake import FakeBackend
-from nfl4.speech.jaws import JawsBackend, estimated_seconds
-from nfl4.speech.manager import SpeechManager
+from cfb.speech.fake import FakeBackend
+from cfb.speech.jaws import JawsBackend, estimated_seconds
+from cfb.speech.manager import SpeechManager
 
 
 class FakeJawsCom:
@@ -121,7 +121,7 @@ def test_arrowing_pattern_cuts_then_queues_the_next_item():
 def test_a_key_waiting_ends_the_wait_from_half_the_guess_on():
     """The owner, 2026-10-23: "with Jaws, speech is laggy when I press arrow and other keys". JAWS gives no end of speech; at a fast rate
     the guess is far too long. A key waiting ends the wait from EARLY_SHARE of the guess on, never before."""
-    from nfl4.speech import jaws as J
+    from cfb.speech import jaws as J
     backend, com, _, clock = make()
     waiting = [False]
     backend.key_waiting = lambda: waiting[0]
@@ -289,8 +289,8 @@ def test_real_com_object_with_jaws_not_running_is_quiet_and_calm():
 
 
 def test_jaws_output_is_saved_read_back_and_accepted_in_any_spelling():
-    from nfl4.data.settings import Settings
-    from nfl4.data.settingsfile import parse, render
+    from cfb.data.settings import Settings
+    from cfb.data.settingsfile import parse, render
     s = Settings.defaults()
     s.speech.mode = "jaws"
     back, problems = parse(render(s))
@@ -304,8 +304,8 @@ def test_jaws_output_is_saved_read_back_and_accepted_in_any_spelling():
 # ----- no "sounds start right away" setting in nfl4 (GAP_REGISTER G-S11, D-031 item 1; Brain had one in F3) -----
 
 def test_nfl4_has_no_sound_start_setting_the_original_wait_stays():
-    from nfl4.data.settings import Settings
-    from nfl4.data.settingsfile import parse, render
+    from cfb.data.settings import Settings
+    from cfb.data.settingsfile import parse, render
     s = Settings.defaults()
     assert not hasattr(s.audio, "start_early") and "sound_start" not in render(s)      # S7.2 removed the kit's field
     assert not hasattr(s.audio, "effects_volume") and not hasattr(s.audio, "pitch_spread")

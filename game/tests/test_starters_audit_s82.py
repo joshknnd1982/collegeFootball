@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from nfl4.extras import roster_file as RF
+from cfb.extras import roster_file as RF
 
 TOOL = Path(__file__).resolve().parent.parent / "tools" / "update_rosters.py"
 DATA = Path(__file__).resolve().parent.parent / "assets" / "data"
@@ -78,8 +78,8 @@ def test_three_receivers_and_two_corners_are_compared_as_sets(U):
 
 
 def test_a_quick_game_plays_the_files_order_and_its_first_quarterback_for_every_team():
-    from nfl4.extras import real_names as R
-    from nfl4.extras import roster_model as RM
+    from cfb.extras import real_names as R
+    from cfb.extras import roster_model as RM
     R.reset_defaults_cache()
     try:
         real = R.defaults()

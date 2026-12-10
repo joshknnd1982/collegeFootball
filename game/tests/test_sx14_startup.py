@@ -6,10 +6,10 @@ file to the backup, a restore brings it back; the save is kept until its game en
 """
 import pytest
 
-from nfl4.data.files.shelf import Entry
-from nfl4.game import program_texts as P
-from nfl4.game import prompt_texts as T
-from nfl4.game import save_texts as S
+from cfb.data.files.shelf import Entry
+from cfb.game import program_texts as P
+from cfb.game import prompt_texts as T
+from cfb.game import save_texts as S
 from programrig import said
 from savesrig import (DOWN, ENTER, EXIT, a_saved, games, menu_rig, played, run_until_a_key_is_missing, saved_game)
 
@@ -220,7 +220,7 @@ def test_a_loaded_game_that_is_saved_again_keeps_every_save(tmp_path):
 
 
 def test_the_window_closing_in_the_game_loses_no_save(tmp_path):
-    from nfl4.game.keys import GameQuit
+    from cfb.game.keys import GameQuit
 
     def closes(rig):
         raise GameQuit()
@@ -276,7 +276,7 @@ def test_with_no_key_pressed_nothing_is_loaded_deleted_or_replaced(tmp_path, nam
 # ----- the keys: F1 with its one help sentence (rule 0.17) and the key list (F5) -----
 
 def test_f1_in_the_start_up_menu_says_it_again_and_then_the_one_help_sentence(tmp_path):
-    from nfl4.game import extra_texts as words
+    from cfb.game import extra_texts as words
     rig = menu_rig(tmp_path, [112, ENTER], outcomes=[saved_game()])
     rig.keys.hint_enabled = True
     rig.store.shelf.write_slot(1, a_saved())
@@ -287,6 +287,6 @@ def test_f1_in_the_start_up_menu_says_it_again_and_then_the_one_help_sentence(tm
 
 
 def test_the_special_key_list_names_the_saved_game_questions_in_every_mode():
-    from nfl4.game import extra_texts as words
+    from cfb.game import extra_texts as words
     assert "Saved games." in words.KEYS_ADDED_F9 and "Save Game asks for one of three places" in words.KEYS_ADDED_F9
     assert words.KEYS_ADDED_F9.startswith(" F9. added functions")

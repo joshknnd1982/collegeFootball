@@ -1,4 +1,4 @@
-# NFL Football 4 respellings, format 1.
+# College Football respellings, format 1.
 # These tell the voice how to say a name or a part of a name. Each line is an ID, an equals sign, the written text, an arrow and what the voice speaks.
 # Example: R100 = Mac Jones => Mack Jones. A word is changed only as a whole word, inside a name; the longest written text goes first.
 # Write an ID = off to switch a line off. Add your own lines with new IDs. Delete the whole file to get the original lines back.

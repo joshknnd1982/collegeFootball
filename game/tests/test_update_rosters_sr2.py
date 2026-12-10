@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from nfl4.extras import roster_file as RF
+from cfb.extras import roster_file as RF
 
 TOOL = Path(__file__).resolve().parent.parent / "tools" / "update_rosters.py"
 spec = importlib.util.spec_from_file_location("update_rosters", TOOL)

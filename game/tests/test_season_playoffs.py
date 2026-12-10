@@ -7,8 +7,8 @@ after it is worked out by hand in the comments. Q46 and Q48 are NOT reproduced (
 """
 import pytest
 
-from nfl4.game.playoffs import TeamRef
-from nfl4.game.season_engine import SeasonStateError
+from cfb.game.playoffs import TeamRef
+from cfb.game.season_engine import SeasonStateError
 from pagrig import Draws, sounds_played
 from seasonrig import BASE_BYES, BASE_PAIRINGS, ENTER, F1, computer_game_draws, refs, run, season_rig, texts
 

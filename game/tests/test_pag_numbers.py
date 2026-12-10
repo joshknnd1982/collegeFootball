@@ -13,8 +13,8 @@ import random
 import pytest
 
 import oleauto
-from nfl4.game.rnd import GameRandom
-from nfl4.game.vbnum import int_of, single
+from cfb.game.rnd import GameRandom
+from cfb.game.vbnum import int_of, single
 
 pytestmark = pytest.mark.skipif(not oleauto.available(), reason="the automation library is Windows only")
 

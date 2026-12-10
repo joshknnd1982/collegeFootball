@@ -10,8 +10,8 @@ import random
 
 import pytest
 
-from nfl4.game.league import DIVISIONS, PLACES, League
-from nfl4.game.playoffs import AFC_DIVISIONS, PlayoffState, TeamRef
+from cfb.game.league import DIVISIONS, PLACES, League
+from cfb.game.playoffs import AFC_DIVISIONS, PlayoffState, TeamRef
 from seasonrig import enter_policy, season_rig, texts
 
 LEAGUE = League()

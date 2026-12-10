@@ -8,15 +8,15 @@ and text is worked out from the rule next to it, never from a run of the game (B
 """
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import qb_runs as QB
-from nfl4.extras import tuning as T
-from nfl4.extras.clock import live_time
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.game import outcome as O
-from nfl4.game import phrases as P
-from nfl4.game.playtables import DEFENSE_MATCH, QB_DRAW, QB_KEEPER, QB_SNEAK
-from nfl4.speech.roles import ANNOUNCER
+from cfb.extras import nx_texts as X
+from cfb.extras import qb_runs as QB
+from cfb.extras import tuning as T
+from cfb.extras.clock import live_time
+from cfb.extras.nfl_rules import NflRules
+from cfb.game import outcome as O
+from cfb.game import phrases as P
+from cfb.game.playtables import DEFENSE_MATCH, QB_DRAW, QB_KEEPER, QB_SNEAK
+from cfb.speech.roles import ANNOUNCER
 from nflrig import nfl_engine_rig
 from pagrig import Draws, run_steps, sounds_played
 from randsources import ScriptedRandom
@@ -150,7 +150,7 @@ def test_the_pool_line_is_play_by_play_said_with_comments_off_and_kept_for_the_r
 
 def test_a_pool_with_every_line_switched_off_falls_back_to_the_default_lines(tmp_path):
     """The play-by-play always has its sentence (CUSTOMIZABLE_CONTENT 13 L13): the player's pool is empty, the defaults speak."""
-    from nfl4.extras import remarks
+    from cfb.extras import remarks
     rig = rig_for(tmp_path, QB_KEEPER, 5)
     rig.game.remark_pools = remarks.RemarkPools({pool: () if pool == "QB" else lines
                                                  for pool, lines in remarks.DEFAULT_REMARKS.items()})
@@ -161,7 +161,7 @@ def test_a_pool_with_every_line_switched_off_falls_back_to_the_default_lines(tmp
 
 
 def test_a_commentary_pool_with_every_line_switched_off_stays_silent():
-    from nfl4.extras import remarks
+    from cfb.extras import remarks
     assert remarks.PLAY_BY_PLAY_POOLS == {"QB"} and not remarks.PLAY_BY_PLAY_POOLS & remarks.COMMENTARY_POOLS
 
 

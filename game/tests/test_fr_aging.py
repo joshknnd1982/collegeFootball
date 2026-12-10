@@ -12,18 +12,18 @@ import pytest
 
 from drrig import full_league
 from frrig import enter_until, franchise_rig, run_until, spoken
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import aging, resign
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import first_names as FN
-from nfl4.extras.franchise import offseason
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.extras.franchise.league import OFFSEASON, LeagueRecord, new_league, team_ref
-from nfl4.extras.franchise.store import FranchiseStore
-from nfl4.game.names import load_surnames
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import aging, resign
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import first_names as FN
+from cfb.extras.franchise import offseason
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.extras.franchise.league import OFFSEASON, LeagueRecord, new_league, team_ref
+from cfb.extras.franchise.store import FranchiseStore
+from cfb.game.names import load_surnames
+from cfb.game.rnd import GameRandom
 from randsources import ScriptedRandom, below_value
 
 
@@ -412,7 +412,7 @@ class Veterans:
         for player in league.players.values():
             if player.team == league.team:
                 player.age = 22
-        from nfl4.extras import roster_file as RF
+        from cfb.extras import roster_file as RF
         for place in (0, 7, 33):
             player = league.player_at(league.team, place)
             player.age, player.seasons = 39, 16 + place
@@ -422,7 +422,7 @@ class Veterans:
 
 
 def test_stage_two_names_the_players_of_your_team_who_retire_and_the_league_count_and_the_stars(tmp_path):
-    from nfl4.extras import roster_file as RF
+    from cfb.extras import roster_file as RF
     veterans = Veterans()
     rig = stage_rig(tmp_path, veterans)
     text = spoken(rig)

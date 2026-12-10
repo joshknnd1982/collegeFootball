@@ -7,11 +7,11 @@ mode; while the player types a name they stay themselves, so typing is not distu
 """
 from gamerig import Rig
 
-from nfl4.data import debuglog
-from nfl4.extras.franchise.question import FranchiseQuestion
-from nfl4.game import key_list as K
-from nfl4.game.keys import (ALTERNATIVE_KEYS, KEY_END, KEY_HOME, KEY_PAGE_DOWN, KEY_PAGE_UP, KeyInput, MODIFIER_KEYS, WINDOWS_KEYS)
-from nfl4.game.spoken_menu import ListPicker
+from cfb.data import debuglog
+from cfb.extras.franchise.question import FranchiseQuestion
+from cfb.game import key_list as K
+from cfb.game.keys import (ALTERNATIVE_KEYS, KEY_END, KEY_HOME, KEY_PAGE_DOWN, KEY_PAGE_UP, KeyInput, MODIFIER_KEYS, WINDOWS_KEYS)
+from cfb.game.spoken_menu import ListPicker
 
 OPEN_BRACKET, CLOSE_BRACKET, SEMICOLON, APOSTROPHE = 219, 221, 186, 222
 ENTER = 13

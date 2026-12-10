@@ -8,7 +8,7 @@ import os
 
 import pytest
 
-from nfl4.data import debuglog, paths
+from cfb.data import debuglog, paths
 
 # whole files, and single tests of other files, that read the shipped wav files
 NEEDS_SHIPPED_FILES = {"test_audio_engine.py", "test_audio_mixer.py", "test_audio_realdevice.py",
@@ -38,6 +38,21 @@ def pytest_collection_modifyitems(config, items):
 
 
 @pytest.fixture(autouse=True)
+def no_real_player_folder(monkeypatch, request, tmp_path_factory):
+    """D-1025 (College Football C0.2): no test writes into a real per-user folder. A test that starts and closes the debug log writes the
+    launch's state file into paths.log_dir() first (data/debuglog.py, _write_state); without an override that is the player's own folder,
+    and the NFL game's real logs folder got such a file from this suite while the package was still nfl4. Every test that does not set
+    CFB_DATA_DIR itself gets a folder of its own under the session's temporary folder (made only when the code makes it); a test that
+    needs the real default removes the variable with monkeypatch.delenv, as test_settings_file does. Defined before close_the_debug_log,
+    so the variable is still set while that fixture closes the log."""
+    if not os.environ.get("CFB_DATA_DIR"):
+        import hashlib
+        name = hashlib.sha1(request.node.nodeid.encode("utf-8")).hexdigest()[:16]
+        monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path_factory.getbasetemp() / "cfb-player-folders" / name))
+    yield
+
+
+@pytest.fixture(autouse=True)
 def close_the_debug_log():
     """A test that starts the whole program (app.main) leaves its debug log open, as the entry point's finish() closes it
     in real life. Closing it after the test keeps its files and thread out of the next test (data/debuglog.py)."""
@@ -49,8 +64,8 @@ def close_the_debug_log():
 def no_player_calendars(monkeypatch):
     """D-128: the Franchise reads the player's own schedule_<year>.txt from his customize folder first. A test never reads the real player's folder
     (a calendar the owner downloaded would change what a later season plays); a test of the download points it at its own folder."""
-    from nfl4.extras.franchise import fixtures
-    monkeypatch.setattr(fixtures, "player_folder", lambda: os.path.join(os.sep, "nfl4-tests-no-player-calendars"))
+    from cfb.extras.franchise import fixtures
+    monkeypatch.setattr(fixtures, "player_folder", lambda: os.path.join(os.sep, "cfb-tests-no-player-calendars"))
     yield
 
 

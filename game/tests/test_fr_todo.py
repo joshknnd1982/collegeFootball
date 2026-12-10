@@ -12,12 +12,12 @@ import random
 import pytest
 
 from drrig import SURNAMES
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import todo
-from nfl4.extras.franchise.league import LeagueError, new_league
-from nfl4.extras.playbook_data import BOOK_KEYS, STYLES
-from nfl4.game.rnd import GameRandom
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import todo
+from cfb.extras.franchise.league import LeagueError, new_league
+from cfb.extras.playbook_data import BOOK_KEYS, STYLES
+from cfb.game.rnd import GameRandom
 
 STYLE_KEYS = {s.key for s in STYLES}
 TEAM = 5
@@ -294,7 +294,7 @@ def good_items():
 def test_a_list_of_well_formed_items_passes_the_check_and_the_league_round_trips_with_it():
     league, extra, plan = good_items()
     todo.check_items(league, whole)
-    from nfl4.extras.franchise.league import LeagueRecord
+    from cfb.extras.franchise.league import LeagueRecord
     again = LeagueRecord.from_json(league.to_json())
     assert again.todo == league.todo
 

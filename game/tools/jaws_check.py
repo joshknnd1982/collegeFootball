@@ -1,7 +1,7 @@
 """Check Brain's JAWS backend against a RUNNING JAWS. This is inspired by Jim Kitchen.
 
 Start JAWS first, then run (from the game folder; the 32-bit environment checks the 32-bit registration):
-  C:\\Users\\joshk\\.kitchensinc-venvs\\nfl4-64\\Scripts\\python.exe tools\\jaws_check.py <report file>
+  C:\\Users\\joshk\\.kitchensinc-venvs\\cfb-64\\Scripts\\python.exe tools\\jaws_check.py <report file>
 JAWS SPEAKS during this check, about 15 seconds: a short sentence, a second one queued after it,
 a long sentence that is cut off half-way by StopSpeech, and one flushed sentence. The report lists what each call
 returned and how long it took. Listen for: the first two sentences in order, the long one stopping, nothing left over.
@@ -14,7 +14,7 @@ import time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
 
-from nfl4.speech.jaws import JawsBackend, _window_open, estimated_seconds  # noqa: E402
+from cfb.speech.jaws import JawsBackend, _window_open, estimated_seconds  # noqa: E402
 
 
 def timed(label, call, lines):

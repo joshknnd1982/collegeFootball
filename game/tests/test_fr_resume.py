@@ -9,12 +9,12 @@ play-offs, for six ways a season can go, and requires the season to end with one
 import pytest
 
 from frrig import (COACH_AND_TEAM, DOWN, ENTER, ESC, F9, WANT_FRANCHISE, enter_until, franchise_rig, quit_policy, run_until, spoken)
-from nfl4.extras import nx_texts as X
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import history as fr_history
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.extras.franchise.league import LeagueRecord, new_league
-from nfl4.extras.franchise.store import FranchiseStore
+from cfb.extras import nx_texts as X
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import history as fr_history
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.extras.franchise.league import LeagueRecord, new_league
+from cfb.extras.franchise.store import FranchiseStore
 from programrig import preset_season
 
 QUESTION = X.text("NXF-01", coach="coach")
@@ -151,7 +151,7 @@ def test_the_kind_of_season_is_not_changed_until_the_league_exists(tmp_path):
 
 
 def test_f9_has_no_franchise_item_while_a_new_franchise_is_being_made(tmp_path, monkeypatch):
-    from nfl4.game import spoken_menu
+    from cfb.game import spoken_menu
     seen = []
     real = spoken_menu.SpokenMenu.__init__
 
@@ -192,7 +192,7 @@ def test_a_change_of_the_rules_does_not_ask_for_a_switch_when_the_franchise_cann
     assert not rig.game.program.switch_requested
     # no restart of the week (a restart would say the week line a second time AND again after the hand-back): the line is said at the
     # start and once more by the F1 that the F9 menu hands back, which repeats the whole announcement (Q5, D-025 a)
-    assert spoken(rig).count(" This is week  3 of Josh Kennedy's N. F. L. football ") == 2
+    assert spoken(rig).count(" This is week  3 of Josh Kennedy's college football ") == 2
 
 
 def test_the_rules_item_says_the_franchise_uses_the_nfl_rules_only_while_they_are_on_and_after_a_stop(tmp_path):
@@ -209,8 +209,8 @@ def test_the_rules_item_says_the_franchise_uses_the_nfl_rules_only_while_they_ar
 # ----- the classic file footplay.txt is only read (finding 8) -----
 
 def test_naming_a_new_league_reads_footplay_txt_without_repairing_or_copying_it(tmp_path):
-    from nfl4.data.files.store import FileProgramStore
-    from nfl4.extras.franchise.mode import own_names
+    from cfb.data.files.store import FileProgramStore
+    from cfb.extras.franchise.mode import own_names
     data = tmp_path / "data"
     custom = data / "customize"
     custom.mkdir(parents=True)

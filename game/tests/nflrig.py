@@ -12,8 +12,8 @@
 import random
 
 from gamerig import Rig
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.game.pag import PlayEngine
+from cfb.extras.nfl_rules import NflRules
+from cfb.game.pag import PlayEngine
 from pagrig import PolicyKeys, make_rig, named_roster
 from randsources import ScriptedRandom
 
@@ -23,8 +23,8 @@ QUARTERBACKS = ("Starr", "Unitas")
 def feature_help(rules, key):
     """Rules.extra_help(key) without the lines SX.10b2 generates from the master key list (and without F7's added football words): the
     lines of the features themselves, as the tests of each feature read them."""
-    from nfl4.extras.plays import descriptions
-    from nfl4.game import key_list
+    from cfb.extras.plays import descriptions
+    from cfb.game import key_list
     lines = rules.extra_help(key)
     generated = key_list.help_lines(key, "nfl", rules.help_features)
     cut = len(generated) if key != "118" else len(descriptions.F7_WORD_ROWS)

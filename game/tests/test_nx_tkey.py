@@ -11,15 +11,15 @@ from pathlib import Path
 
 import pytest
 
-from nfl4.data import debuglog
-from nfl4.extras import fouls_2026 as F
-from nfl4.extras import nx_texts as X
-from nfl4.extras import penalties as PEN
-from nfl4.extras import penalty_flow as PF
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.game import phrases as P
-from nfl4.game.pag import PlayWithdrawn
-from nfl4.game.rules import TIMEOUT_GRANTED
+from cfb.data import debuglog
+from cfb.extras import fouls_2026 as F
+from cfb.extras import nx_texts as X
+from cfb.extras import penalties as PEN
+from cfb.extras import penalty_flow as PF
+from cfb.extras.nfl_rules import NflRules
+from cfb.game import phrases as P
+from cfb.game.pag import PlayWithdrawn
+from cfb.game.rules import TIMEOUT_GRANTED
 from nflrig import nfl_engine_rig
 from pagrig import Draws, engine_rig
 from randsources import ScriptedRandom
@@ -521,7 +521,7 @@ def test_t_after_the_kick_off_is_made_is_kept(tmp_path):
 
 
 def test_t_after_the_onside_kick_is_made_is_kept(tmp_path):
-    from nfl4.extras import tuning as T
+    from cfb.extras import tuning as T
     rules = NflRules(timeouts_on=True, auto_sides=(2,), onside_on=True, onside_always=True)
     rig = scene(tmp_path, rules=rules, wisoff=2, defense=1, half=1, yard_line=0, quarter=4,
                 extras=dict(left=400, pending=0, running=False, kick_from=35))

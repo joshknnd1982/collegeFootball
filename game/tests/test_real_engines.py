@@ -8,11 +8,11 @@ import time
 
 import pytest
 
-from nfl4.game.texts import TITLE_SPOKEN
-from nfl4.speech.nvda import NvdaBackend, dll_path
-from nfl4.speech.roles import ANNOUNCER, ROLES
-from nfl4.speech.sapi5 import RoleVoice, SapiBackend
-from nfl4.speech.voices import VoiceCatalog
+from cfb.game.texts import TITLE_SPOKEN
+from cfb.speech.nvda import NvdaBackend, dll_path
+from cfb.speech.roles import ANNOUNCER, ROLES
+from cfb.speech.sapi5 import RoleVoice, SapiBackend
+from cfb.speech.voices import VoiceCatalog
 
 win32com = pytest.importorskip("win32com.client")
 
@@ -99,7 +99,7 @@ def test_nvda_dll_for_this_bitness_loads_without_speaking():
 
 @pytest.mark.sapi
 def test_a_voice_saved_in_settings_txt_comes_back_and_a_missing_one_falls_back(silent_sapi, tmp_path):
-    from nfl4.data.settingsfile import VOICE_MISSING_NOTICE, SettingsStore
+    from cfb.data.settingsfile import VOICE_MISSING_NOTICE, SettingsStore
     _, first = silent_sapi
     voices = VoiceCatalog()
     voices.load_async()
@@ -208,7 +208,7 @@ def test_five_speakers_with_real_voices_speak_in_order_silently_and_report_their
 
 @pytest.mark.sapi
 def test_every_real_voice_has_an_engine_and_the_engine_list_covers_them_all():
-    from nfl4.speech.voices import enumerate_voices, group_by_engine
+    from cfb.speech.voices import enumerate_voices, group_by_engine
     voices, broken = enumerate_voices()
     if not voices:
         pytest.skip("no SAPI 5 voices here")

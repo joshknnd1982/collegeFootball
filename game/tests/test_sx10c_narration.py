@@ -10,15 +10,15 @@ import random
 
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import offense_flow as OF
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import model as M
-from nfl4.game import outcome as O
-from nfl4.game import phrases as P
-from nfl4.game.pag_catalog import run_entry
-from nfl4.game.playtables import RUNS
+from cfb.extras import nx_texts as X
+from cfb.extras import offense_flow as OF
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import model as M
+from cfb.game import outcome as O
+from cfb.game import phrases as P
+from cfb.game.pag_catalog import run_entry
+from cfb.game.playtables import RUNS
 from nflrig import nfl_engine_rig
 
 START = dict(wisoff=1, defense=2, half=2, yard_line=30, down=1, to_go=10, quarter=1)

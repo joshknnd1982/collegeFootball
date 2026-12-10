@@ -8,9 +8,9 @@ import ast
 import collections
 import importlib.util
 
-from nfl4.game import help_texts as H
-from nfl4.game import prompt_texts as T
-from nfl4.speech.roles import F11_NAMES
+from cfb.game import help_texts as H
+from cfb.game import prompt_texts as T
+from cfb.speech.roles import F11_NAMES
 from specfiles import GAME_ROOT, need, original_strings, strings_table
 
 

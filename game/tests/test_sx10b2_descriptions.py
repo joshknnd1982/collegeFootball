@@ -10,18 +10,18 @@ import re
 
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import playbooks as PB
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import descriptions as DS
-from nfl4.extras.plays import play_menus as P
-from nfl4.extras.review import CHALLENGE_ACTION
-from nfl4.game import help_texts as H
-from nfl4.game import menus
-from nfl4.game import phrases as PH
-from nfl4.game.rules import CLASSIC, ClassicRules
-from nfl4.game.setup import DEFENSE_ITEMS, OFFENSE_ITEMS
+from cfb.extras import nx_texts as X
+from cfb.extras import playbooks as PB
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import descriptions as DS
+from cfb.extras.plays import play_menus as P
+from cfb.extras.review import CHALLENGE_ACTION
+from cfb.game import help_texts as H
+from cfb.game import menus
+from cfb.game import phrases as PH
+from cfb.game.rules import CLASSIC, ClassicRules
+from cfb.game.setup import DEFENSE_ITEMS, OFFENSE_ITEMS
 from nflrig import nfl_engine_rig
 from pagrig import Draws, run_steps
 

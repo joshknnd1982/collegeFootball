@@ -17,10 +17,10 @@ import pytest
 from nflrig import nfl_engine_rig
 from pagrig import Draws, run_steps
 
-from nfl4.data import debuglog
-from nfl4.extras import nx_texts as X
-from nfl4.extras import subs as S
-from nfl4.extras.nfl_rules import NflRules
+from cfb.data import debuglog
+from cfb.extras import nx_texts as X
+from cfb.extras import subs as S
+from cfb.extras.nfl_rules import NflRules
 
 ENTER, ESCAPE, END = 13, 27, 35
 MENU_UNTIL = ("offense_chosen", "defense_chosen", "concede", "save_game")
@@ -73,7 +73,7 @@ def test_every_kick_team_is_a_package_with_its_own_spoken_name(tmp_path):
 
 
 def test_a_kick_package_is_saved_and_loaded():
-    from nfl4.extras.state import ExtrasRecord
+    from cfb.extras.state import ExtrasRecord
     record = ExtrasRecord()
     record.subs = S.new_record()
     S.add_package(record.subs, "K:punt_return", 29, "Back3")

@@ -6,7 +6,7 @@ plays it, so stopping speech never waits for SAPI's audio output.
 import threading
 import time
 
-from nfl4.speech.sapi5 import CHUNK_FROM_CHARS, SVSF_PURGE_BEFORE_SPEAK, SapiBackend, split_chunks
+from cfb.speech.sapi5 import CHUNK_FROM_CHARS, SVSF_PURGE_BEFORE_SPEAK, SapiBackend, split_chunks
 
 from test_sapi_backend import TOKENS, FakeTokenObject, FakeVoice
 
@@ -336,7 +336,7 @@ def test_choosing_another_voice_probes_it_again():
 
 # ----- texts a voice cannot say: other ways to write them -----
 
-from nfl4.speech.sapi5 import ascii_fold, speech_variants  # noqa: E402
+from cfb.speech.sapi5 import ascii_fold, speech_variants  # noqa: E402
 
 
 def test_variants_put_a_comma_between_adjacent_numbers():

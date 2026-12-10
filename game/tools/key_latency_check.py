@@ -14,7 +14,7 @@ import threading
 import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
-os.environ["NFL4_DATA_DIR"] = sys.argv[1]
+os.environ["CFB_DATA_DIR"] = sys.argv[1]
 os.makedirs(sys.argv[1], exist_ok=True)
 VOICE = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] != "first" else ""
 INTERVAL = float(sys.argv[3]) if len(sys.argv) > 3 else 0.15
@@ -23,11 +23,11 @@ with open(os.path.join(sys.argv[1], "settings.txt"), "w", encoding="utf-8") as h
     if VOICE:
         handle.write(f"speech_voice = {VOICE}\n")
 
-import nfl4.app as app  # noqa: E402
-from nfl4.audio import output as audio_output  # noqa: E402
-from nfl4.audio.engine import SystemBeeper  # noqa: E402
-from nfl4.game.keys import KeyInput  # noqa: E402
-from nfl4.speech.sapi5 import SapiBackend  # noqa: E402
+import cfb.app as app  # noqa: E402
+from cfb.audio import output as audio_output  # noqa: E402
+from cfb.audio.engine import SystemBeeper  # noqa: E402
+from cfb.game.keys import KeyInput  # noqa: E402
+from cfb.speech.sapi5 import SapiBackend  # noqa: E402
 
 ESC, DOWN, UP, F2 = 27, 40, 38, 113
 ENTER = 13
@@ -90,7 +90,7 @@ class SilentOutput(audio_output.PygameOutput):
 SystemBeeper.beep = lambda self: True
 app.KeyInput = Typist
 audio_output.PygameOutput = SilentOutput
-import nfl4.audio.engine as engine  # noqa: E402
+import cfb.audio.engine as engine  # noqa: E402
 engine.PygameOutput = SilentOutput
 app.main()
 

@@ -7,14 +7,14 @@ the next start reads it back and deletes it. S7.5, D-024 items 4 and 5, D-025 d,
 from savesrig import read_saved
 import random
 
-from nfl4.data.files import playernames, savedgame
-from nfl4.data.files.store import FileProgramStore
-from nfl4.game import program_texts, prompt_texts
-from nfl4.game.gamestate import SavedGame
-from nfl4.game.rnd import GameRandom
-from nfl4.game.schedule import make_schedule
-from nfl4.game.setup import COUNTS
-from nfl4.game.standings import Records
+from cfb.data.files import playernames, savedgame
+from cfb.data.files.store import FileProgramStore
+from cfb.game import program_texts, prompt_texts
+from cfb.game.gamestate import SavedGame
+from cfb.game.rnd import GameRandom
+from cfb.game.schedule import make_schedule
+from cfb.game.setup import COUNTS
+from cfb.game.standings import Records
 from pagrig import Draws, engine_rig, make_rig, play, run_steps, texts
 
 ENTER, UP = 13, 38
@@ -161,7 +161,7 @@ def test_a_whole_saved_game_survives_the_file_and_is_loaded_by_pag(tmp_path):
     store.write_gtp(3)
     store.write_records(Records())
     stats_game = SavedGame(2, 1, 1, 3, 12, [31, 32, 33, 34, 35], 71.5, {}, 40, 2, 6, "Namath", 1)
-    from nfl4.game.gamestate import SideStats
+    from cfb.game.gamestate import SideStats
     stats_game.stats = {1: SideStats(score=10), 2: SideStats(score=3)}
     assert store.save_game(stats_game)
     again = make(tmp_path)

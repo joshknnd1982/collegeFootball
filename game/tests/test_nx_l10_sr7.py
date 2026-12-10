@@ -9,8 +9,8 @@ import re
 
 import pytest
 
-from nfl4.extras import real_names as R
-from nfl4.extras import roster_file as RF
+from cfb.extras import real_names as R
+from cfb.extras import roster_file as RF
 
 PAIRS = [(t, 33 - t) for t in range(1, 17)]                       # T01 against T32, T02 against T31, ... every team once
 EMPTY = re.compile(r"\bNone\b|, ,|\bto \.|\bby \.|  [,.]")

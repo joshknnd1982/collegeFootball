@@ -9,11 +9,11 @@ import random
 import pytest
 from drrig import SURNAMES, draft_league, legacy_data
 
-from nfl4.extras.franchise import data as D, draft as DR, market as M, undrafted as UD
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.extras.franchise.league import LeagueError, LeagueRecord
-from nfl4.extras.franchise.store import FranchiseStore
-from nfl4.game.rnd import GameRandom
+from cfb.extras.franchise import data as D, draft as DR, market as M, undrafted as UD
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.extras.franchise.league import LeagueError, LeagueRecord
+from cfb.extras.franchise.store import FranchiseStore
+from cfb.game.rnd import GameRandom
 
 TEAM = 5
 
@@ -76,7 +76,7 @@ def test_a_format_7_file_loads_by_the_migration_and_is_saved_as_format_8():
 def test_a_format_7_market_in_progress_keeps_its_offers_and_gets_no_moves():
     league = draft_league(seed=4, team=TEAM, stage_no=D.STAGE_FREE_AGENCY)
     free = league.player_at(9, 3)
-    from nfl4.extras.franchise import resign
+    from cfb.extras.franchise import resign
     resign.let_go(league, free)
     league.market = M.begin()
     league.market["offers"] = [[free.id, 50]]

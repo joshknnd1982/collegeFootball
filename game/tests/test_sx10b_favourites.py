@@ -2,9 +2,9 @@
 inspired by Jim Kitchen."""
 import os
 
-from nfl4.data import customlists as cl
-from nfl4.extras.plays import favourites as F
-from nfl4.extras.plays import play_menus as P
+from cfb.data import customlists as cl
+from cfb.extras.plays import favourites as F
+from cfb.extras.plays import play_menus as P
 
 
 def path_of(folder):
@@ -14,7 +14,7 @@ def path_of(folder):
 def test_a_missing_file_is_made_empty_and_read_as_no_favourites(tmp_path):
     offense, defense, load, problems = F.read(str(tmp_path))
     assert (offense, defense) == ((), ()) and load.status == cl.CREATED and problems.count == 0
-    assert open(path_of(tmp_path), encoding="utf-8").read().startswith("# NFL Football 4 favourite plays, format 1.")
+    assert open(path_of(tmp_path), encoding="utf-8").read().startswith("# College Football favourite plays, format 1.")
 
 
 def test_what_is_written_is_read_back_in_its_order(tmp_path):
@@ -30,7 +30,7 @@ def test_what_is_written_is_read_back_in_its_order(tmp_path):
 def test_bad_lines_are_problems_and_left_out_never_the_whole_file(tmp_path):
     os.makedirs(os.path.dirname(path_of(tmp_path)))
     with open(path_of(tmp_path), "w", encoding="utf-8") as handle:
-        handle.write("# NFL Football 4 favourite plays, format 1.\n"
+        handle.write("# College Football favourite plays, format 1.\n"
                      "OF01 = O027\nOF02 = D017\nOF03 = O999\nOF11 = O001\nOF01 = O002\nOF04 = O027\n"
                      "DF02 = D011\nXX01 = O001\nnot a line\nDF01 = d017\n")
     offense, defense, load, problems = F.read(str(tmp_path))

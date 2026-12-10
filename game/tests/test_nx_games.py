@@ -10,9 +10,9 @@ import statistics
 
 import pytest
 
-from nfl4.extras import tuning as T
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.timeouts import count_for
+from cfb.extras import tuning as T
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.timeouts import count_for
 from nflrig import RecordingRules, sim_game
 from pagrig import make_rig, play
 

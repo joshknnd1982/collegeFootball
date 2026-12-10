@@ -11,12 +11,12 @@ import time
 
 import pytest
 
-from nfl4.audio.engine import Audio
-from nfl4.audio.library import SoundLibrary, shipped_sounds_dir
-from nfl4.audio.output import (CHANNELS, EXTRA_SLOT, SLOT_COUNT, SLOT_CROWD2, SLOT_NOISE, SLOT_ONESHOT, SLOT_TACKLE,
+from cfb.audio.engine import Audio
+from cfb.audio.library import SoundLibrary, shipped_sounds_dir
+from cfb.audio.output import (CHANNELS, EXTRA_SLOT, SLOT_COUNT, SLOT_CROWD2, SLOT_NOISE, SLOT_ONESHOT, SLOT_TACKLE,
                                OutputError, PygameOutput, split_gain)
-from nfl4.audio.render import MIX_RATE, level_gain
-from nfl4.data.settings import AudioSettings
+from cfb.audio.render import MIX_RATE, level_gain
+from cfb.data.settings import AudioSettings
 
 pytestmark = pytest.mark.mixer
 

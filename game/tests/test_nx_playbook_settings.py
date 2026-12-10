@@ -3,16 +3,16 @@
 """
 import pytest
 
-from nfl4.data import settingsfile
-from nfl4.data.settings import Settings
-from nfl4.extras import nx_texts as X
-from nfl4.extras import playbook_data as D
-from nfl4.extras import rules_menu as RM
-from nfl4.extras.nfl_rules import NflRules, is_nfl, rules_from_settings
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game.gamestate import GameState
-from nfl4.extras.classic_radio import ClassicRadioRules
-from nfl4.game.rules import CLASSIC
+from cfb.data import settingsfile
+from cfb.data.settings import Settings
+from cfb.extras import nx_texts as X
+from cfb.extras import playbook_data as D
+from cfb.extras import rules_menu as RM
+from cfb.extras.nfl_rules import NflRules, is_nfl, rules_from_settings
+from cfb.extras.state import ExtrasRecord
+from cfb.game.gamestate import GameState
+from cfb.extras.classic_radio import ClassicRadioRules
+from cfb.game.rules import CLASSIC
 from nflrig import nfl_engine_rig
 from test_nx_save import a_record, a_save
 from test_nx_settings import LEFT, NEXT_GAME, rules_menu

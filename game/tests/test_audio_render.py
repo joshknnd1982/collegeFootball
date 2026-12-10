@@ -6,10 +6,10 @@ from array import array
 
 import pytest
 
-from nfl4.audio.render import (MIX_RATE, channel_peak, frames_of, level_gain, output_frames, pan_gains,
+from cfb.audio.render import (MIX_RATE, channel_peak, frames_of, level_gain, output_frames, pan_gains,
                                 render_stereo, resample, usable_frequency)
-from nfl4.audio.wavdata import load_sound_file
-from nfl4.data import paths
+from cfb.audio.wavdata import load_sound_file
+from cfb.data import paths
 from wavmaker import floats, sampled, sine
 
 SHIPPED = os.path.join(paths.program_dir(), "assets", "sounds")

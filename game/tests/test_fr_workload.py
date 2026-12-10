@@ -10,19 +10,19 @@ from drrig import SURNAMES
 from frratings import rated_roster, state_with
 from test_fr_injury_flow import TEAM, OPP, WORDS, Counting, Rigged, exposed, league_at, play
 
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import injury_flow as F
-from nfl4.extras.franchise import people as P
-from nfl4.extras.franchise import ratings as R
-from nfl4.extras.franchise import workload as W
-from nfl4.extras.franchise.league import LeagueError, LeagueRecord
-from nfl4.extras.playbooks import PlaybookModifiers
-from nfl4.extras.state import check_game_injuries
-from nfl4.game import outcome as O
-from nfl4.game.playtables import NEUTRAL, RETURN_SHORTEST
-from nfl4.game.rules import CLASSIC
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import injury_flow as F
+from cfb.extras.franchise import people as P
+from cfb.extras.franchise import ratings as R
+from cfb.extras.franchise import workload as W
+from cfb.extras.franchise.league import LeagueError, LeagueRecord
+from cfb.extras.playbooks import PlaybookModifiers
+from cfb.extras.state import check_game_injuries
+from cfb.game import outcome as O
+from cfb.game.playtables import NEUTRAL, RETURN_SHORTEST
+from cfb.game.rules import CLASSIC
 
 
 class Script:
@@ -91,7 +91,7 @@ def test_without_ratings_the_nfl_rules_draw_by_the_usage_shares_and_classic_draw
     Classic keeps rnd(6)."""
     from nflrig import RecordingRules
     from pagrig import named_roster
-    from nfl4.extras import tuning as TU
+    from cfb.extras import tuning as TU
     rules = RecordingRules()
     s = state_with(named_roster(""), named_roster("O"), offense_play=1)
     rules.modifiers.bind(s)
@@ -249,7 +249,7 @@ def test_the_weeks_draws_add_the_expected_carries_of_the_teams_the_engine_did_no
 
 
 def GameRandomFromSeed(seed):
-    from nfl4.game.rnd import GameRandom
+    from cfb.game.rnd import GameRandom
     return GameRandom(random.Random(seed))
 
 
@@ -343,8 +343,8 @@ def test_the_workload_draw_hurts_the_heavy_back_who_carried(tmp_path, monkeypatc
 
 
 def test_a_played_games_rosters_keep_the_morale_at_the_kick_off_and_after_an_injury():
-    from nfl4.extras.state import ExtrasRecord
-    from nfl4.game.gamestate import GameState
+    from cfb.extras.state import ExtrasRecord
+    from cfb.game.gamestate import GameState
     league = league_at(3)
     back = back_of(league)
     P.set_morale(league, back.id, T.FR_MORALE_MAX)

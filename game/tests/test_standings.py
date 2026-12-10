@@ -8,9 +8,9 @@ import random
 import pytest
 
 from gamerig import Rig
-from nfl4.game.league import DIVISIONS, PLACES, League
-from nfl4.game.standings import Records, standings_order, standings_speech
-from nfl4.speech.roles import ANNOUNCER
+from cfb.game.league import DIVISIONS, PLACES, League
+from cfb.game.standings import Records, standings_order, standings_speech
+from cfb.speech.roles import ANNOUNCER
 from specfiles import original_strings
 
 

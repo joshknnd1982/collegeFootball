@@ -10,19 +10,19 @@ import random
 
 import pytest
 
-from nfl4.extras import defense_flow as DF
-from nfl4.extras import nx_texts as X
-from nfl4.extras import playbooks as PB
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.plays import calling as K
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import descriptions as DS
-from nfl4.extras.plays import personnel
-from nfl4.extras.plays import play_menus as PM
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game import menus
-from nfl4.game import phrases as P
-from nfl4.game.rules import CLASSIC
+from cfb.extras import defense_flow as DF
+from cfb.extras import nx_texts as X
+from cfb.extras import playbooks as PB
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.plays import calling as K
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import descriptions as DS
+from cfb.extras.plays import personnel
+from cfb.extras.plays import play_menus as PM
+from cfb.extras.state import ExtrasRecord
+from cfb.game import menus
+from cfb.game import phrases as P
+from cfb.game.rules import CLASSIC
 from nflrig import nfl_engine_rig
 from pagrig import Draws, run_steps
 
@@ -122,7 +122,7 @@ def test_enter_on_one_of_the_six_calls_is_the_styles_pick_said_before_the_snap(t
     rig = rig_for(tmp_path, answers=["4", ENTER])
     s, books = rig.engine.s, rig.rules.books
     family = [c for g in PM.family_groups("D", 4) for c in PM.concepts_of(g, rig.rules.defense.context(s)) if c.side == "D"]
-    from nfl4.extras.playbook_flow import blitz_family_sends_five
+    from cfb.extras.playbook_flow import blitz_family_sends_five
     family = blitz_family_sends_five(family)                      # 2026-10-23: Enter on Blitz draws among the calls that send five or more
     weights = K.defense_weights(family, "pressure", books.own_plays("pressure", "D"), books.call_situation(s))
     assert {i for i, _w in weights} <= {c.id for c in family} and len(weights) > 5
@@ -278,7 +278,7 @@ def test_a_kick_or_a_try_is_never_played_by_the_defenses_model(tmp_path):
 
 
 def test_the_call_becomes_again_and_the_menu_is_at_its_top_after_the_play(tmp_path):
-    from nfl4.game.outcome import PlayOutcome
+    from cfb.game.outcome import PlayOutcome
     rig = rig_for(tmp_path)
     flow = rig.rules.defense
     flow.called = "D017"

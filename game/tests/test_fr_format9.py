@@ -8,12 +8,12 @@ import json
 import pytest
 from drrig import draft_league, legacy_data
 
-from nfl4.extras.franchise import contracts as CT
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import people as P
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.extras.franchise.league import SEASON, LeagueError, LeagueRecord
-from nfl4.extras.franchise.store import FranchiseStore
+from cfb.extras.franchise import contracts as CT
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import people as P
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.extras.franchise.league import SEASON, LeagueError, LeagueRecord
+from cfb.extras.franchise.store import FranchiseStore
 
 TEAM = 5
 

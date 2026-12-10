@@ -11,7 +11,7 @@ import re
 
 import pytest
 
-from nfl4.extras.nfl_rules import NflRules
+from cfb.extras.nfl_rules import NflRules
 from pagrig import Draws, engine_rig, make_rig
 from randsources import ScriptedRandom
 

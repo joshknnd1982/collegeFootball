@@ -4,11 +4,11 @@ GAP_REGISTER G-S1, G-S4, G-S6, G-S7; D-031 items 1 and 3; GAME_SPEC 9.1 and 9.2.
 """
 import threading
 
-from nfl4.data.settings import SpeechSettings
-from nfl4.speech import speaker_voices
-from nfl4.speech.fake import FakeBackend
-from nfl4.speech.manager import SpeechManager
-from nfl4.speech.roles import (ANNOUNCER, F11_NAMES, F12_NAMES, OPPONENT_PUNTER, OPPONENT_QUARTERBACK, OWN_PUNTER,
+from cfb.data.settings import SpeechSettings
+from cfb.speech import speaker_voices
+from cfb.speech.fake import FakeBackend
+from cfb.speech.manager import SpeechManager
+from cfb.speech.roles import (ANNOUNCER, F11_NAMES, F12_NAMES, OPPONENT_PUNTER, OPPONENT_QUARTERBACK, OWN_PUNTER,
                                OWN_QUARTERBACK, ROLES, VOLUME_ORDER, player_role, pronoun)
 
 

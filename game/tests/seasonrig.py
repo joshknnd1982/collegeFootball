@@ -11,9 +11,9 @@ strict scripted draws. This is inspired by Jim Kitchen.
 import random
 
 from gamerig import Rig
-from nfl4.game.league import DIVISIONS, PLACES
-from nfl4.game.playoffs import TeamRef
-from nfl4.game.standings import Records
+from cfb.game.league import DIVISIONS, PLACES
+from cfb.game.playoffs import TeamRef
+from cfb.game.standings import Records
 from pagrig import Draws, PolicyKeys, enter_policy, sounds_played, texts
 from randsources import ScriptedRandom
 

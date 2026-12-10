@@ -17,12 +17,12 @@ import random
 import pytest
 
 from drrig import SURNAMES, full_league
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import mode as M
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import staff, weekly
-from nfl4.extras.franchise.league import SEASON, LeagueError
-from nfl4.game.rnd import GameRandom
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import mode as M
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import staff, weekly
+from cfb.extras.franchise.league import SEASON, LeagueError
+from cfb.game.rnd import GameRandom
 
 WEEK = 6
 QB_TEAM, RB_TEAM, OWN = 10, 13, 23                               # as in his league: the Chargers' quarterbacks, the Colts' backs, he the Giants

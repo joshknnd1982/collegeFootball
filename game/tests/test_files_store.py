@@ -11,15 +11,15 @@ import sys
 
 import pytest
 
-from nfl4.data.files import pairingsfile, playernames, variant, weekfile
-from nfl4.data.files.store import (LOCKED, NAMES_REPAIRED, NAMES_REPLACED, SAVED_DAMAGED, SEASON_DAMAGED, UNWRITABLE,
+from cfb.data.files import pairingsfile, playernames, variant, weekfile
+from cfb.data.files.store import (LOCKED, NAMES_REPAIRED, NAMES_REPLACED, SAVED_DAMAGED, SEASON_DAMAGED, UNWRITABLE,
                                    FileProgramStore)
-from nfl4.game.playoffs import TeamRef
-from nfl4.game.rnd import GameRandom
-from nfl4.game.schedule import make_schedule
-from nfl4.game.season import SeasonState
-from nfl4.game.setup import COUNTS, Roster
-from nfl4.game.standings import Records
+from cfb.game.playoffs import TeamRef
+from cfb.game.rnd import GameRandom
+from cfb.game.schedule import make_schedule
+from cfb.game.season import SeasonState
+from cfb.game.setup import COUNTS, Roster
+from cfb.game.standings import Records
 from seasonrig import BASE_BYES, BASE_PAIRINGS, BASE, records_of
 from test_files_savedgame import a_game
 
@@ -451,14 +451,14 @@ def test_the_log_goes_to_footballlog_txt_in_the_data_folder(tmp_path):
     store = make(tmp_path)
     store.log_line("not yet open")
     store.open_log(True)
-    store.log_line("NFL Football 4")
+    store.log_line("College Football")
     store.close()
-    assert data(tmp_path, "footballlog.txt").read_bytes() == b"NFL Football 4\r\n"
+    assert data(tmp_path, "footballlog.txt").read_bytes() == b"College Football\r\n"
     store = make(tmp_path)
     store.open_log(False)
     store.log_line("second run")
     store.close()
-    assert data(tmp_path, "footballlog.txt").read_bytes() == b"NFL Football 4\r\nsecond run\r\n"
+    assert data(tmp_path, "footballlog.txt").read_bytes() == b"College Football\r\nsecond run\r\n"
 
 
 # ----- fuzz -----
@@ -524,7 +524,7 @@ def test_a_season_that_cannot_be_read_for_another_reason_is_not_damage_and_keeps
     store = a_season_on_disk(tmp_path, gtp=3)
     store.save_game(a_game())
     names = a_names_file(tmp_path)
-    from nfl4.data.files import store as store_module
+    from cfb.data.files import store as store_module
     real = store_module.read_bytes
 
     def broken(path, *args, **kwargs):
@@ -546,14 +546,14 @@ def test_a_season_that_cannot_be_read_for_another_reason_is_not_damage_and_keeps
 
 
 def coachteam_of(tmp_path):
-    from nfl4.data.files import coachteam
+    from cfb.data.files import coachteam
     return coachteam.decode(data(tmp_path, "footbal1.dat").read_bytes()).coach
 
 
 def test_a_names_file_that_cannot_be_opened_is_never_written_over_that_run(tmp_path, monkeypatch):
     names = a_names_file(tmp_path)
-    from nfl4.data.files import store as store_module
-    from nfl4.data.healing import FileInUse
+    from cfb.data.files import store as store_module
+    from cfb.data.healing import FileInUse
     path = tmp_path / "data" / "customize" / "footplay.txt"
     before = path.read_bytes()
     monkeypatch.setattr(store_module, "read_player_text", lambda p: (_ for _ in ()).throw(FileInUse("locked")))

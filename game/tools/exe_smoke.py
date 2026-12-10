@@ -1,4 +1,4 @@
-"""Smoke test of a BUILT nfl4.exe (P9 S9.2). Inspired by Jim Kitchen.
+"""Smoke test of a BUILT cfb.exe (P9 S9.2). Inspired by Jim Kitchen.
 
 Starts the exe with ITS OWN PROGRAM FOLDER as the working directory (what a double click in Explorer or an old shortcut
 does, and what used to lock the folder) and a scratch data folder, speech volume 0 and sound volume 2 percent
@@ -6,16 +6,16 @@ does, and what used to lock the folder) and a scratch data folder, speech volume
   1. it starts and speaks the welcome and the first prompt (log at debug level),
   2. a sound plays: the speakers' loopback capture is louder during playback than before it,
   3. the right NVDA DLL file is in the bundle (PE machine type matches the build),
-  4. it exits cleanly when its window is closed (exit code 0, "NFL Football 4 closed" in the log, no WARNING or ERROR lines), within 2 seconds of its
+  4. it exits cleanly when its window is closed (exit code 0, "College Football closed" in the log, no WARNING or ERROR lines), within 2 seconds of its
      last log line (no lingering process), and then nothing holds its program folder (the folder can be renamed: fixesforgames.md B-U2),
   5. which modules the process loaded (pygame, SDL), to see the bundle is complete.
 NVDA mode is not exercised here (it would speak through the owner's screen reader).
   6. (rules 0.15 and 0.16) the debug log: the launch log begins with the startup report, which has every required item with a value or
      "n/a (reason)", the welcome sentence is spoken once (`welcome_spoken`), the LAST line of the log is `closed`, and the problem
-     report (`nfl4.exe --problem-report`) makes a zip with the listed members.
+     report (`cfb.exe --problem-report`) makes a zip with the listed members.
 The sound check listens to the intro sound (foot0), which plays while the game starts; the game is closed by its window's close button
 (WM_CLOSE), the way a player or an uninstaller closes it; no key is typed, so no game is begun.
-Usage: <python with soundcard, numpy, pywin32> exe_smoke.py <path to nfl4.exe> <bits 32|64> <scratch folder> [sound volume in dB, -34 default, -50 = a control run] [sapi|nvda|jaws|auto]
+Usage: <python with soundcard, numpy, pywin32> exe_smoke.py <path to cfb.exe> <bits 32|64> <scratch folder> [sound volume in dB, -34 default, -50 = a control run] [sapi|nvda|jaws|auto]
 """
 import os
 import shutil
@@ -62,7 +62,7 @@ sounds_dir = os.path.join(scratch, "sounds")
 os.makedirs(sounds_dir, exist_ok=True)
 shutil.copyfile(os.path.join(os.path.dirname(exe), "assets", "sounds", "foot0.wav"), os.path.join(sounds_dir, "music.wav"))
 with open(os.path.join(scratch, "settings.txt"), "w", encoding="utf-8") as handle:
-    handle.write("# NFL Football 4 settings, format 1\n" + "".join(f"volume_{role} = 0\n" for role in (
+    handle.write("# College Football settings, format 1\n" + "".join(f"volume_{role} = 0\n" for role in (
         "announcer", "own_quarterback", "own_punter", "opponent_quarterback", "opponent_punter")) +
         f"sound_volume = {SOUND_VOLUME}\nspeech_output = {OUTPUT}\nspeech_output_chosen = yes\n")      # SZ.4: no screen reader question in the smoke run
 results = []
@@ -95,7 +95,7 @@ for _ in range(150):                       # wait up to 15 s for a quiet second 
 baseline = max(p for _, p in peaks[-45:]) if peaks else 0.0
 
 # ----- start the exe and find its window ------------------------------------------------------
-env = dict(os.environ, NFL4_DATA_DIR=scratch, NFL4_DEBUG="1")
+env = dict(os.environ, CFB_DATA_DIR=scratch, CFB_DEBUG="1")
 started = time.perf_counter()
 proc = subprocess.Popen([exe], cwd=os.path.dirname(exe), env=env)     # the program folder as working directory, on purpose
 
@@ -136,9 +136,9 @@ for _ in range(300):
         break
     time.sleep(0.1)
 text = log_text()
-WELCOME = "Welcome to Josh Kennedy's N. F. L. football, loosely inspired by Jim Kitchen's original games."
+WELCOME = "Welcome to Josh Kennedy's college football, loosely inspired by Jim Kitchen's original games."
 check("speaks the welcome sentence once", text.count(" welcome_spoken ") == 1 and WELCOME in text)
-check("the window title is the caption", "NFL Football 4 by Josh Kennedy, inspired by Jim Kitchen" in text)
+check("the window title is the caption", "College Football by Josh Kennedy, inspired by Jim Kitchen" in text)
 check("speaks the first prompt", FIRST_PROMPT in text)
 check("the start plays the player's music.wav, not the original's music (NX-M1)",
       'loop_start sound="music music.wav"' in text and "file=foot0.wav" not in text)
@@ -191,11 +191,11 @@ except OSError as exc:
     print("  cannot rename the program folder:", exc)
 check("nothing holds the program folder after exit (it can be renamed)", renamed)
 text = log_text()
-check("closes through its own exit path", "NFL Football 4 closed" in text)
+check("closes through its own exit path", "College Football closed" in text)
 lines = text.splitlines()
 check("the launch log begins with the startup report", bool(lines) and lines[0].startswith("==== startup report"))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
-from nfl4.data.sysreport import REQUIRED_KEYS   # noqa: E402  (the list of items the report must hold)
+from cfb.data.sysreport import REQUIRED_KEYS   # noqa: E402  (the list of items the report must hold)
 header = lines[:lines.index("==== end of startup report ====")] if "==== end of startup report ====" in lines else []
 held = {l.split(" = ", 1)[0]: l.split(" = ", 1)[1] for l in header if " = " in l}
 missing = [k for k in REQUIRED_KEYS if not held.get(k, "").strip()]
@@ -225,7 +225,7 @@ spoken = [l.split("speak ", 1)[1] for l in text.splitlines() if "speak " in l]
 print("  spoken:", *[s[:60] for s in spoken[:8]], sep="\n    ")
 
 # ----- bundled NVDA DLL: file present and the right architecture ----------------------------------
-dll = os.path.join(os.path.dirname(exe), "_internal", "nfl4", "speech", "nvda_client",
+dll = os.path.join(os.path.dirname(exe), "_internal", "cfb", "speech", "nvda_client",
                    "x64" if bits == 64 else "x86", "nvdaControllerClient.dll")
 machine = None
 if os.path.exists(dll):
@@ -239,7 +239,7 @@ try:
     import pefile
     flags = pefile.PE(exe, fast_load=True).OPTIONAL_HEADER.DllCharacteristics
     # Control Flow Guard kills the process (0xC0000409) when a voice that emulates a CPU runs generated code (SmoothTalker)
-    check("Control Flow Guard flag is off in nfl4.exe (voices that emulate a CPU)", not flags & 0x4000, hex(flags))
+    check("Control Flow Guard flag is off in cfb.exe (voices that emulate a CPU)", not flags & 0x4000, hex(flags))
 except ImportError:
     print("SKIP Control Flow Guard check (pefile not installed in this environment)")
 sounds = os.path.join(os.path.dirname(exe), "assets", "sounds")

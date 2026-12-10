@@ -5,7 +5,7 @@ GAME_SPEC 15 (the doubled spaces of Str$, GAP_REGISTER G-S3), 5.3 and D-039 (the
 import math
 import struct
 
-from nfl4.game.vbnum import int_of, rtrim, single, str_, trim
+from cfb.game.vbnum import int_of, rtrim, single, str_, trim
 
 
 def test_str_puts_a_space_before_a_number_that_is_not_negative_and_a_minus_before_a_negative_one():

@@ -7,7 +7,7 @@ import hashlib
 import os
 import re
 
-from nfl4.extras.franchise import fixtures
+from cfb.extras.franchise import fixtures
 
 FOLDER = os.path.join(os.path.dirname(__file__), "..", "..", "calendars")
 

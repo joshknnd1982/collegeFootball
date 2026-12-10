@@ -11,15 +11,15 @@ from frrig import (COACH_AND_TEAM, DOWN, ENTER, ESC, F1, F9, WANT_FRANCHISE, fra
 from nflrig import RecordingRules, SimEngine
 from pagrig import make_rig
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import history
-from nfl4.extras.franchise import injuries as I
-from nfl4.extras.franchise import injury_flow as F
-from nfl4.extras.franchise.league import new_league
-from nfl4.extras.state import ExtrasRecord
-from nfl4.game.rnd import GameRandom
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import history
+from cfb.extras.franchise import injuries as I
+from cfb.extras.franchise import injury_flow as F
+from cfb.extras.franchise.league import new_league
+from cfb.extras.state import ExtrasRecord
+from cfb.game.rnd import GameRandom
 
 TEAM, OPP = 5, 9
 WORDS = history.Words(lambda team: "Team%d" % team)
@@ -93,7 +93,7 @@ def play(tmp_path, seed, league, week, component=True):
 
 def exposed(game, engine):
     """The plays that can hurt a player (INJ-3), counted from the engine's records by their kinds (not by the code under test)."""
-    from nfl4.game import outcome as O
+    from cfb.game import outcome as O
     kinds = (O.RUN, O.PASS_COMPLETE, O.SACK, O.KICKOFF_RETURN)
     return sum(1 for outcome in engine.outcomes if outcome.kind in kinds and outcome.then is None and not outcome.two_point_try)
 
@@ -170,8 +170,8 @@ def test_a_tackler_hurt_on_a_play_is_a_player_of_the_defense(tmp_path, monkeypat
 
 
 def test_the_tackler_hurt_is_the_defenses_man_named_first():
-    from nfl4.game import outcome as O
-    from nfl4.game.outcome import PlayOutcome
+    from cfb.game import outcome as O
+    from cfb.game.outcome import PlayOutcome
     league = league_at(3)
     script = [0, 0, 0, 0, 0, 0]                                  # the play's draw hits, the tackler, then IJA for 1 game, offset 0, the announcer's line
     rnd = Rigged(script)
@@ -246,8 +246,8 @@ def test_the_snaps_hook_reaches_the_games_injuries_at_every_snap(tmp_path, monke
 
 
 def test_a_kick_off_return_hurts_the_returner_of_the_state_not_the_last_snaps_carrier():
-    from nfl4.game import outcome as O
-    from nfl4.game.outcome import PlayOutcome
+    from cfb.game import outcome as O
+    from cfb.game.outcome import PlayOutcome
     league = league_at(3)
     game = F.GameInjuries(league, TEAM, OPP, 3, False, GameRandom(random.Random(1)), SURNAMES, WORDS)
 
@@ -282,9 +282,9 @@ def test_a_loaded_games_injuries_are_used_only_when_the_league_would_take_them()
 
 
 def test_the_result_of_the_players_game_brings_its_injuries_into_the_league(monkeypatch):
-    from nfl4.extras.franchise.mode import FranchiseHooks
-    from nfl4.extras.franchise.league import team_ref
-    from nfl4.game.playoffs import TeamRef
+    from cfb.extras.franchise.mode import FranchiseHooks
+    from cfb.extras.franchise.league import team_ref
+    from cfb.game.playoffs import TeamRef
     league = league_at(3)
     calls = []
 
@@ -306,8 +306,8 @@ def test_the_result_of_the_players_game_brings_its_injuries_into_the_league(monk
 
 
 def test_the_computers_games_lean_by_the_teams_as_their_injuries_leave_them():
-    from nfl4.extras.franchise.mode import FranchiseHooks
-    from nfl4.extras.franchise.strength import LeaguePlace
+    from cfb.extras.franchise.mode import FranchiseHooks
+    from cfb.extras.franchise.strength import LeaguePlace
     league = league_at(3)
     qb = league.player_at(2, D.PLACES_OF["QB"][0])
     I.injure(league, qb.id, "IJA", 5, 0, 2)                     # hurt in week 2: out in week 3
@@ -323,14 +323,14 @@ def test_the_computers_games_lean_by_the_teams_as_their_injuries_leave_them():
 
 
 def test_the_players_game_is_left_out_of_the_weeks_game_draws():
-    from nfl4.extras.franchise import weekly
+    from cfb.extras.franchise import weekly
     league = league_at(4)
     league.results = [[0, 3, 1, 2, 21, 7], [0, 3, OPP, TEAM, 24, 10], [0, 2, TEAM, 7, 3, 0]]
     assert weekly.played_teams(league, 3) == (OPP, TEAM) and weekly.played_teams(league, 2) == (TEAM, 7) and weekly.played_teams(league, 1) == ()
 
 
 def test_the_kick_off_returns_two_tacklers_are_two_men(tmp_path, monkeypatch):
-    from nfl4.extras.nfl_rules import NflRules
+    from cfb.extras.nfl_rules import NflRules
     league = league_at(3)
     for p in league.group_of(OPP, "LB")[:4] + league.group_of(TEAM, "LB")[:4]:
         I.injure(league, p.id, "IJA", 6, 0, 2)                 # out: their places are played by the fifth linebacker
@@ -351,7 +351,7 @@ def test_the_kick_off_returns_two_tacklers_are_two_men(tmp_path, monkeypatch):
 
 def test_the_rules_object_keeps_the_kick_off_returns_tacklers_two_men():
     from types import SimpleNamespace
-    from nfl4.extras.nfl_rules import NflRules
+    from cfb.extras.nfl_rules import NflRules
     league = league_at(3)
     lb = league.group_of(OPP, "LB")
     I.injure(league, lb[0].id, "IJA", 5, 0, 2)                 # defense 7 is played by the man of defense 8
@@ -439,7 +439,7 @@ def test_a_franchise_week_draws_the_injuries_and_a_classic_week_does_not(tmp_pat
 # ----- a franchise's week on the program rig -----
 
 def _whole(value, low, high, what):
-    from nfl4.extras.franchise.league import LeagueError
+    from cfb.extras.franchise.league import LeagueError
     if isinstance(value, bool) or not isinstance(value, int) or not low <= value <= high:
         raise LeagueError("%s is %r" % (what, value))
 

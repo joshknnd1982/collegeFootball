@@ -7,13 +7,13 @@ import pytest
 from drrig import at_stage, draft_league, offseason_rig
 from frrig import (COACH_AND_TEAM, DOWN, ENTER, ESC, F9, WANT_FRANCHISE, franchise_rig, quit_policy, run_until, spoken)
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import tuning as T
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import trade_flow
-from nfl4.extras.franchise import trades as TR
-from nfl4.extras.franchise.league import LeagueRecord
-from nfl4.extras.franchise.store import FranchiseStore
+from cfb.extras import nx_texts as X
+from cfb.extras import tuning as T
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import trade_flow
+from cfb.extras.franchise import trades as TR
+from cfb.extras.franchise.league import LeagueRecord
+from cfb.extras.franchise.store import FranchiseStore
 
 GAME = [ENTER, ENTER, ENTER]                                  # a regular week: the menu's play game, the results, the standings
 TRADES_MENU = [F9] + [DOWN] * 4 + [ENTER] + [DOWN] * 9 + [ENTER]      # F9, Franchise, trades (the 8th item)   # Q-088 (D-239): Quarterbacks after your depth chart
@@ -140,7 +140,7 @@ def test_an_offer_that_can_no_longer_be_made_is_called_off(tmp_path, monkeypatch
 def test_the_weeks_trades_are_looked_for_with_the_records_of_the_weeks_played(tmp_path, monkeypatch):
     seen = []
     offer_in_week(monkeypatch, week=99, seen=seen)
-    from nfl4.extras.franchise import injuries
+    from cfb.extras.franchise import injuries
     monkeypatch.setattr(injuries, "to_ask", lambda league, week: [])         # SX.8k: no injury question takes a key of the script
     run(tmp_path, GAME + GAME + GAME)
     assert [week for week, _r, _l in seen] == [1, 2, 3, 4]
@@ -304,10 +304,10 @@ def test_the_weekly_preparation_makes_the_real_searchs_trades_and_offers_the_pla
     import random
     from types import SimpleNamespace
     from drrig import SURNAMES
-    from nfl4.extras.franchise import contracts as CT
-    from nfl4.extras.franchise import history, weekly
-    from nfl4.extras.franchise.league import SEASON, new_league
-    from nfl4.game.rnd import GameRandom
+    from cfb.extras.franchise import contracts as CT
+    from cfb.extras.franchise import history, weekly
+    from cfb.extras.franchise.league import SEASON, new_league
+    from cfb.game.rnd import GameRandom
     monkeypatch.setattr(T, "FR_TRADE_WEEK_MAX", 2)
     monkeypatch.setattr(T, "FR_INJ_PRACTICE", (T.FR_INJ_PRACTICE[0], 0))       # SX.8k: the week's injury draws are made but hurt nobody (a hurt player is not traded)
     monkeypatch.setattr(T, "FR_INJ_GAME", (T.FR_INJ_GAME[0], 0))

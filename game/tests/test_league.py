@@ -6,7 +6,7 @@ import re
 
 import pytest
 
-from nfl4.game.league import DEFAULT_DIVISION_NAMES, DEFAULT_TEAM_NAMES, DIVISIONS, ORIGINAL_T24_NAME, PLACES, TEAM_COUNT, League
+from cfb.game.league import DEFAULT_DIVISION_NAMES, DEFAULT_TEAM_NAMES, DIVISIONS, ORIGINAL_T24_NAME, PLACES, TEAM_COUNT, League
 from specfiles import LIFT, need, original_strings, spec_team_lists, strings_of_class
 
 # Q-026 (the owner, 2026-10-22): the one default that is not the original's. The spec and the string table keep the original's "Redskins"; the game says

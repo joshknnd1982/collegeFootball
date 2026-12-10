@@ -8,17 +8,17 @@ the tail of NflRules (Challenge, Time Out, Save Game) after them. With the Class
 """
 import pytest
 
-from nfl4.extras import nx_texts as X
-from nfl4.extras import offense_flow as OF
-from nfl4.extras import playbooks as PB
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.extras.plays import calling as K
-from nfl4.extras.plays import catalog as C
-from nfl4.extras.plays import descriptions as DS
-from nfl4.extras.plays import play_menus as PM
-from nfl4.game import menus
-from nfl4.game import phrases as P
-from nfl4.game.rules import CLASSIC, MENU_QUIET
+from cfb.extras import nx_texts as X
+from cfb.extras import offense_flow as OF
+from cfb.extras import playbooks as PB
+from cfb.extras.nfl_rules import NflRules
+from cfb.extras.plays import calling as K
+from cfb.extras.plays import catalog as C
+from cfb.extras.plays import descriptions as DS
+from cfb.extras.plays import play_menus as PM
+from cfb.game import menus
+from cfb.game import phrases as P
+from cfb.game.rules import CLASSIC, MENU_QUIET
 from nflrig import nfl_engine_rig
 from pagrig import Draws, run_steps
 
@@ -242,7 +242,7 @@ def test_a_played_catalog_call_becomes_again_and_the_menu_is_at_its_top(tmp_path
     rig = rig_for(tmp_path)
     flow = rig.rules.offense
     flow.called = "O027"
-    from nfl4.game.outcome import PlayOutcome
+    from cfb.game.outcome import PlayOutcome
     outcome = PlayOutcome("pass complete", 1, 4, 5)
     flow.menus._open("og06", PM.TOP)
     flow.finish(rig.engine.s, outcome)

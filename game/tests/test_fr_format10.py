@@ -9,10 +9,10 @@ import pytest
 from drrig import draft_league, legacy_data
 from test_fr_format9 import TEAM, through_store
 
-from nfl4.extras.franchise import data as D
-from nfl4.extras.franchise import honors as H
-from nfl4.extras.franchise import workload as W
-from nfl4.extras.franchise.league import OFFSEASON, SEASON, LeagueError, LeagueRecord
+from cfb.extras.franchise import data as D
+from cfb.extras.franchise import honors as H
+from cfb.extras.franchise import workload as W
+from cfb.extras.franchise.league import OFFSEASON, SEASON, LeagueError, LeagueRecord
 
 
 def as_format_9(league):

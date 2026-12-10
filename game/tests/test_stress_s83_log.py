@@ -16,10 +16,10 @@ import zipfile
 
 import pytest
 
-import nfl4.app as app
-import nfl4.ui.window as window_module
-from nfl4.data import debuglog, problem_report
-from nfl4.game import texts
+import cfb.app as app
+import cfb.ui.window as window_module
+from cfb.data import debuglog, problem_report
+from cfb.game import texts
 from test_app_startup import Made, closing_after
 from test_debuglog import begin, leaks, written
 
@@ -29,7 +29,7 @@ SYSTEM = dict(system_kwargs=dict(args=[], settings=None))
 
 def big_log(path, megabytes, user=USER):
     """A log of about `megabytes` MB whose every line holds a path with the account name, the way a bad day's log looks."""
-    line = ("12:00:00.000 +0.001 DEBUG game file abc123 read path=C:\\Users\\%s\\AppData\\Roaming\\NFL Football 4\\footbal1.dat "
+    line = ("12:00:00.000 +0.001 DEBUG game file abc123 read path=C:\\Users\\%s\\AppData\\Roaming\\College Football\\footbal1.dat "
             "chars=%d result=ok ms=0.4 mail=%s@example.com\n")
     with open(path, "w", encoding="utf-8") as handle:
         written_bytes, n = 0, 0
@@ -44,7 +44,7 @@ def big_log(path, megabytes, user=USER):
 def data(tmp_path, monkeypatch):
     folder = tmp_path / "data"
     folder.mkdir()
-    monkeypatch.setenv("NFL4_DATA_DIR", str(folder))
+    monkeypatch.setenv("CFB_DATA_DIR", str(folder))
     monkeypatch.setattr(problem_report, "log_folders", lambda: [str(folder / "logs")])
     (folder / "logs").mkdir()
     return folder
@@ -52,8 +52,8 @@ def data(tmp_path, monkeypatch):
 
 def test_three_launches_at_their_cap_make_a_report_in_time_with_the_account_name_nowhere(data, tmp_path):
     for n in range(3):
-        big_log(data / "logs" / ("nfl4-202610%02d-100000.log" % (n + 1)), 5)
-        big_log(data / "logs" / ("nfl4-202610%02d-100000-b.log" % (n + 1)), 5)
+        big_log(data / "logs" / ("cfb-202610%02d-100000.log" % (n + 1)), 5)
+        big_log(data / "logs" / ("cfb-202610%02d-100000-b.log" % (n + 1)), 5)
     started = time.monotonic()
     path = problem_report.make(False, str(tmp_path / "out"), **SYSTEM)
     seconds = time.monotonic() - started
@@ -70,7 +70,7 @@ def test_three_launches_at_their_cap_make_a_report_in_time_with_the_account_name
 def test_a_destination_that_fills_up_in_the_middle_raises_one_clean_error_and_leaves_no_half_zip(data, tmp_path, monkeypatch):
     import zipfile as zf
     for n in range(3):
-        big_log(data / "logs" / ("nfl4-202610%02d-100000.log" % (n + 1)), 1)
+        big_log(data / "logs" / ("cfb-202610%02d-100000.log" % (n + 1)), 1)
     real = zf.ZipFile.writestr
     calls = {"n": 0}
 
@@ -97,18 +97,18 @@ def test_a_destination_that_is_a_file_raises_an_error_and_the_command_line_says_
 
 def test_logs_that_are_folders_binary_junk_or_not_text_are_skipped_or_read_and_the_report_is_still_made(data, tmp_path):
     logs = data / "logs"
-    (logs / "nfl4-20261001-100000.log").mkdir()
-    (logs / "nfl4-20261002-100000.log").write_bytes(bytes(range(256)) * 400)
-    (logs / "nfl4-20261003-100000.log").write_bytes(("C:\\Users\\%s\\x \u00fcn\u00ef\n" % USER).encode("utf-16"))
-    (logs / "nfl4-20261004-100000.log").write_bytes(b"")
-    (logs / "nfl4-crash.log").mkdir()
+    (logs / "cfb-20261001-100000.log").mkdir()
+    (logs / "cfb-20261002-100000.log").write_bytes(bytes(range(256)) * 400)
+    (logs / "cfb-20261003-100000.log").write_bytes(("C:\\Users\\%s\\x \u00fcn\u00ef\n" % USER).encode("utf-16"))
+    (logs / "cfb-20261004-100000.log").write_bytes(b"")
+    (logs / "cfb-crash.log").mkdir()
     path = problem_report.make(False, str(tmp_path / "out"), **SYSTEM)
     names = problem_report.listing(path)
     assert "README.txt" in names and "system.txt" in names and "customization.txt" in names
 
 
 def test_the_report_made_while_the_program_writes_its_log_holds_what_was_written_so_far(tmp_path, monkeypatch):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.setenv("CFB_DATA_DIR", str(tmp_path / "data"))
     logs = tmp_path / "data" / "logs"
     path = begin(logs)
     monkeypatch.setattr(problem_report, "log_folders", lambda: [str(logs)])
@@ -138,7 +138,7 @@ def test_every_place_for_the_report_failing_ends_in_the_temp_folder(tmp_path, mo
     blocker = tmp_path / "blocker"
     blocker.write_text("file")
     monkeypatch.setattr(problem_report.os.path, "expanduser", lambda p: str(blocker))
-    monkeypatch.setenv("NFL4_DATA_DIR", str(blocker / "data"))
+    monkeypatch.setenv("CFB_DATA_DIR", str(blocker / "data"))
     monkeypatch.setenv("TEMP", str(tmp_path))
     assert problem_report.desktop_folder() == str(tmp_path)
 
@@ -149,7 +149,7 @@ pytestmark_window = pytest.mark.window
 
 
 def start(folder, monkeypatch, seconds=1.0):
-    monkeypatch.setenv("NFL4_DATA_DIR", str(folder))
+    monkeypatch.setenv("CFB_DATA_DIR", str(folder))
     monkeypatch.setenv("SDL_AUDIODRIVER", "dummy")
     monkeypatch.setattr(window_module.GameWindow, "show", lambda self: False)
     made = Made()
@@ -159,7 +159,7 @@ def start(folder, monkeypatch, seconds=1.0):
 
 
 def settings(folder):
-    (folder / "settings.txt").write_text("# NFL Football 4 settings, format 1\n", encoding="utf-8")
+    (folder / "settings.txt").write_text("# College Football settings, format 1\n", encoding="utf-8")
     (folder / "sounds").mkdir(exist_ok=True)
     from wavmaker import sine, write
     write(folder / "sounds" / "foot0.wav", sine(400, 0.05, 11025), rate=11025)
@@ -175,7 +175,7 @@ def test_the_program_with_a_file_where_its_logs_folder_belongs_starts_plays_and_
     code, made = start(folder, monkeypatch)
     assert code == 0 and texts.TITLE_SPOKEN in made.sapi.spoken()[:3]
     debuglog.flush(debuglog.REPORT_WAIT_SECONDS + 10)
-    assert list((tmp_path / "tmp" / "nfl4-logs").glob("nfl4-2*.log")), "the fall back to the temp folder wrote nothing"
+    assert list((tmp_path / "tmp" / "cfb-logs").glob("cfb-2*.log")), "the fall back to the temp folder wrote nothing"
 
 
 @pytest.mark.window
@@ -198,14 +198,14 @@ def test_the_program_with_ten_old_logs_one_of_them_locked_starts_and_keeps_the_n
     logs = folder / "logs"
     logs.mkdir(parents=True)
     settings(folder)
-    old = [logs / ("nfl4-2026010%d-000000.log" % n) for n in range(1, 10)] + [logs / "nfl4-20251231-000000.log"]
+    old = [logs / ("cfb-2026010%d-000000.log" % n) for n in range(1, 10)] + [logs / "cfb-20251231-000000.log"]
     for f in old:
         f.write_text("old")
     with filedamage.holding(old[-1]):                 # the oldest, which is the one to delete
         code, made = start(folder, monkeypatch)
     assert code == 0 and texts.TITLE_SPOKEN in made.sapi.spoken()[:3]
     debuglog.flush(debuglog.REPORT_WAIT_SECONDS + 10)
-    assert len(list(logs.glob("nfl4-2*.log"))) <= 11
+    assert len(list(logs.glob("cfb-2*.log"))) <= 11
 
 
 # ----- a long session -----
@@ -236,12 +236,12 @@ def test_the_new_lines_with_paths_and_typed_names_are_redacted(tmp_path):
     path = begin(tmp_path / "logs")
     home = "C:\\Users\\%s" % USER
     debuglog.event("franchise", "calendar_missing", logging.INFO, season=2, year=2027, path=home + "\\AppData\\Local\\Programs\\NFL\\assets\\data\\schedule_2027.txt")
-    debuglog.event("file", "teams_renamed", path=home + "\\AppData\\Roaming\\NFL Football 4\\customize\\teams.txt", t24="Commanders")
+    debuglog.event("file", "teams_renamed", path=home + "\\AppData\\Roaming\\College Football\\customize\\teams.txt", t24="Commanders")
     debuglog.event("setting", "commentator_typed", typed="Jos\u00e9 " + USER, kept="Jose")
     debuglog.event("app", "screen_reader_found", logging.INFO, engine="NVDA", mode="auto")
     debuglog.event("app", "voice_list_skipped", logging.INFO, reason="the player chose the screen reader")
     debuglog.event("menu", "key", key="w", likely="Two Man", percent=22)
-    logging.getLogger("nfl4.extras").info("first names: %d made-up players of franchise %s got a first name (D-131)", 1100, "20260101-000000")
+    logging.getLogger("cfb.extras").info("first names: %d made-up players of franchise %s got a first name (D-131)", 1100, "20260101-000000")
     text = written(path)
     assert not leaks(text, USER) and f"{USER}@" not in text
     for name in ("calendar_missing", "teams_renamed", "commentator_typed", "screen_reader_found", "voice_list_skipped", "got a first name"):

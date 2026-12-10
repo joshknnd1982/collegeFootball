@@ -15,9 +15,9 @@ import random
 
 from programrig import DOWN, ENTER, F1, F5, F9, ESC, UP, program_rig, said, enter_policy  # noqa: F401 (re-exported)
 
-from nfl4.extras.franchise.files import MemoryFiles
-from nfl4.extras.franchise.store import FranchiseStore
-from nfl4.game.pag import GameResult
+from cfb.extras.franchise.files import MemoryFiles
+from cfb.extras.franchise.store import FranchiseStore
+from cfb.game.pag import GameResult
 
 COACH_AND_TEAM = ["k", "i", "m", ENTER, ENTER, ENTER, ENTER]          # kim, yes; the first team (the Bengals), yes
 WANT_FRANCHISE = [DOWN, ENTER]
@@ -41,7 +41,7 @@ def market_aware(policy, holder):
     Up, Up, Enter are pressed instead, which end a round without an offer (Enter alone would open the first free agent's menu and place an offer again and again).
     A policy that raises (the window closes) or presses another key is left as it is."""
     import itertools
-    from nfl4.extras.franchise import data as D
+    from cfb.extras.franchise import data as D
     cycle = itertools.cycle(MARKET_ANSWER)
 
     def wrapped(keys):
@@ -127,7 +127,7 @@ def franchise_rig(tmp_path, answers=(), policy=enter_policy, files=None, kind=No
 def enter_until(predicate, limit=20000):
     """A policy: Enter at every wait until `predicate()` is true, then the window closes (GameQuit). The predicate is asked only
     at a wait for a key; a state that never shows at a wait would run for ever, so after `limit` waits the test fails (B-T46)."""
-    from nfl4.game.keys import GameQuit
+    from cfb.game.keys import GameQuit
     asked = [0]
 
     def policy(keys):
@@ -142,13 +142,13 @@ def enter_until(predicate, limit=20000):
 
 def quit_policy(keys):
     """The window closes as soon as the scripted keys are used up."""
-    from nfl4.game.keys import GameQuit
+    from cfb.game.keys import GameQuit
     raise GameQuit()
 
 
 def run_until(rig):
     """Run the program until its policy closes the window."""
-    from nfl4.game.keys import GameQuit
+    from cfb.game.keys import GameQuit
     try:
         rig.run()
     except GameQuit:

@@ -6,7 +6,7 @@ the lists are said by the engine that is left, and the league stays whole. JAWS 
 tests/test_speech_manager.py and tests/test_sapi_backend.py.
 """
 from frrig import COACH_AND_TEAM, DOWN, ENTER, ESC, F9, WANT_FRANCHISE, enter_until, franchise_rig, quit_policy, run_until
-from nfl4.extras.franchise import data as D
+from cfb.extras.franchise import data as D
 
 INTO_FRANCHISE = [F9, DOWN, DOWN, DOWN, DOWN, ENTER]
 TWO = [DOWN, DOWN]                                   # past the to do list and the news to the roster
@@ -37,7 +37,7 @@ def test_nvda_closing_in_the_middle_of_the_roster_goes_on_with_sapi_and_every_pl
     run_until(rig)
     league = rig.fstore.league
     # SR.5: every man of the roster (the families' lists hold the men of the return places too)
-    from nfl4.extras.franchise import real_roster as RR
+    from cfb.extras.franchise import real_roster as RR
     names = [player.name for player in RR.members(league, league.team)]
     assert len(names) == sum(GROUP_SIZES)
     heard = " ".join(texts(rig.nvda) + texts(rig.sapi))

@@ -7,10 +7,10 @@ full flag; a seeded source checks what must hold for every season.
 import random
 from collections import Counter
 
-from nfl4.game.league import DIVISIONS, PLACES
-from nfl4.game.rnd import GameRandom
-from nfl4.game.schedule import WEEKS, ScheduleEntry, make_schedule
-from nfl4.game.season import SeasonState
+from cfb.game.league import DIVISIONS, PLACES
+from cfb.game.rnd import GameRandom
+from cfb.game.schedule import WEEKS, ScheduleEntry, make_schedule
+from cfb.game.season import SeasonState
 from randsources import ScriptedRandom, StuckRandom, draws
 
 # The player's team is division 1, place 1. Each pair is rnd(n) = k, in the order the lifted procedure draws them.

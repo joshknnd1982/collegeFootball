@@ -6,12 +6,12 @@ waits. What a label says was written down from game/extra_texts.py, not from the
 """
 import pytest
 
-from nfl4.audio.restore import REMOVED_FOLDER
-from nfl4.data.settings import Settings
-from nfl4.game import extra_texts as words
-from nfl4.game.keys import GameQuit
-from nfl4.game.options import Options
-from nfl4.speech.voices import VoiceInfo
+from cfb.audio.restore import REMOVED_FOLDER
+from cfb.data.settings import Settings
+from cfb.game import extra_texts as words
+from cfb.game.keys import GameQuit
+from cfb.game.options import Options
+from cfb.speech.voices import VoiceInfo
 from programrig import DOWN, ENTER, ESC, F1, F9, UP, preset_season, program_rig, said
 from wavmaker import sine, write
 
@@ -77,8 +77,8 @@ def test_f9_opens_the_menu_with_its_title_its_size_and_the_first_item_and_escape
 
 def test_up_and_down_move_through_the_five_items_and_wrap(tmp_path):
     rig = rig_for(tmp_path, [DOWN, DOWN, DOWN, DOWN, DOWN, UP, UP, END, HOME, ESC])
-    assert run_f9(rig) == [TOP + "Speech settings.", "Sounds.", words.CUSTOMIZE_ITEM, RULES, "About NFL Football 4.",
-                           "Speech settings.", "About NFL Football 4.", RULES, "About NFL Football 4.",
+    assert run_f9(rig) == [TOP + "Speech settings.", "Sounds.", words.CUSTOMIZE_ITEM, RULES, "About College Football.",
+                           "Speech settings.", "About College Football.", RULES, "About College Football.",
                            "Speech settings."]
 
 
@@ -122,10 +122,10 @@ def test_closing_the_window_in_the_menu_unwinds_the_game(tmp_path):
 def test_about_reads_the_attribution_and_the_note_about_the_author(tmp_path):
     rig = rig_for(tmp_path, [DOWN, DOWN, DOWN, DOWN, ENTER, ESC, ESC])
     spoken = run_f9(rig)
-    assert spoken[:5] == [TOP + "Speech settings.", "Sounds.", words.CUSTOMIZE_ITEM, RULES, "About NFL Football 4."]
+    assert spoken[:5] == [TOP + "Speech settings.", "Sounds.", words.CUSTOMIZE_ITEM, RULES, "About College Football."]
     text = " ".join(spoken[5:])
-    assert "About NFL Football 4." in spoken and "inspired by Jim Kitchen" in text and "He died in 2015" in text
-    assert spoken[-1] == "About NFL Football 4."                         # back in the menu: the item again
+    assert "About College Football." in spoken and "inspired by Jim Kitchen" in text and "He died in 2015" in text
+    assert spoken[-1] == "About College Football."                         # back in the menu: the item again
 
 
 # ----- speech settings -----
@@ -260,7 +260,7 @@ def test_the_sounds_menu_lists_its_nine_items(tmp_path):
 
 
 def test_with_the_players_commercials_folder_the_menu_has_the_commercials_items_and_the_setting_cycles_and_is_saved(tmp_path):
-    from nfl4.game.commercials import Commercials
+    from cfb.game.commercials import Commercials
     rig = rig_for(tmp_path, [])
     rig.sounds.commercials = Commercials(str(tmp_path / "commercials"))
     spoken = sounds_menu(rig, [DOWN] * 9 + [ENTER, RIGHT, LEFT, LEFT, DOWN])
@@ -344,7 +344,7 @@ def test_reload_says_how_many_sounds_it_found(tmp_path):
 
 def test_check_counts_the_problems_and_the_details_go_to_the_log(tmp_path, caplog):
     rig = rig_for(tmp_path, [])
-    caplog.set_level("INFO", logger="nfl4.game")
+    caplog.set_level("INFO", logger="cfb.game")
     assert sounds_menu(rig, [DOWN, DOWN, DOWN, ENTER])[6] == words.checked(0)
     rig = rig_for(tmp_path, [])
     (tmp_path / "sounds" / "foot12.wav").write_bytes(b"RIFF not a sound")

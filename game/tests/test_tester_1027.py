@@ -15,21 +15,21 @@ from types import SimpleNamespace
 
 import pytest
 
-from nfl4.extras import lineup as L
-from nfl4.extras import nfl_surnames
-from nfl4.extras import nx_texts as X
-from nfl4.extras import quarterbacks as Q
-from nfl4.extras import real_names as R
-from nfl4.extras import roster_model as RM
-from nfl4.extras.franchise import history
-from nfl4.extras.franchise import practice as P
-from nfl4.extras.franchise import practice_flow as PF
-from nfl4.extras.franchise import real_roster as RR
-from nfl4.extras.franchise import signings as S
-from nfl4.extras.franchise.league import SEASON, LeagueRecord, new_league
-from nfl4.game import key_list
-from nfl4.game.keys import KEY_DOWN, KEY_ENTER, KEY_ESCAPE, KEY_F1
-from nfl4.game.rnd import GameRandom
+from cfb.extras import lineup as L
+from cfb.extras import nfl_surnames
+from cfb.extras import nx_texts as X
+from cfb.extras import quarterbacks as Q
+from cfb.extras import real_names as R
+from cfb.extras import roster_model as RM
+from cfb.extras.franchise import history
+from cfb.extras.franchise import practice as P
+from cfb.extras.franchise import practice_flow as PF
+from cfb.extras.franchise import real_roster as RR
+from cfb.extras.franchise import signings as S
+from cfb.extras.franchise.league import SEASON, LeagueRecord, new_league
+from cfb.game import key_list
+from cfb.game.keys import KEY_DOWN, KEY_ENTER, KEY_ESCAPE, KEY_F1
+from cfb.game.rnd import GameRandom
 
 BEARS = 17
 ENTER, ESC, DOWN, F1 = KEY_ENTER, KEY_ESCAPE, KEY_DOWN, KEY_F1
@@ -267,7 +267,7 @@ def test_the_add_flow_speaks_the_position_the_man_the_release_and_the_confirmati
 
 def test_the_practice_squad_menu_has_the_rules_item_and_the_free_agents_menu_the_add():
     import inspect
-    from nfl4.extras.franchise import signings_flow
+    from cfb.extras.franchise import signings_flow
     assert "NXJ-P28" in inspect.getsource(signings_flow.free_agents_menu) and "add_flow" in inspect.getsource(signings_flow.free_agents_menu)
     rules = X.text("NXJ-P33") + X.text("NXJ-P34") + X.text("NXJ-P35")
     assert "16 players" in rules and "17th" in rules and "6 of them may be veterans" in rules and "3 times" in rules and "2 a game" in rules

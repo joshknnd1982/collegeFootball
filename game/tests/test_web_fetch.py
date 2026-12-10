@@ -5,9 +5,9 @@ test_calendar_download_d128.py tests everything the game does with an answer). A
 """
 import pytest
 
-from nfl4.data import web
+from cfb.data import web
 
-README = "https://raw.githubusercontent.com/joshknnd1982/nfl-football-4-audio-game/master/README.md"
+README = "https://raw.githubusercontent.com/joshknnd1982/collegeFootball/master/README.md"
 
 
 def reachable() -> bool:
@@ -34,7 +34,7 @@ def test_the_games_own_readme_is_fetched_and_a_missing_file_is_404():
     if not reachable():
         pytest.skip("GitHub cannot be reached from this computer now")
     status, body = web.fetch(README)
-    assert status == 200 and body.startswith(b"# NFL Football 4")
+    assert status == 200 and body.startswith(b"# College Football")
     status, _ = web.fetch(README.replace("README.md", "no-such-file-d128.txt"))
     assert status == 404
 

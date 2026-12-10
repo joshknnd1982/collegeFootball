@@ -8,8 +8,8 @@ play noise was never left looping. The numbers of the calibration (10,000 games)
 """
 import pytest
 
-from nfl4.extras.nfl_rules import NflRules
-from nfl4.game import outcome as O
+from cfb.extras.nfl_rules import NflRules
+from cfb.game import outcome as O
 from nflrig import RecordingRules, sim_game
 
 SEEDS = range(1, 13)
