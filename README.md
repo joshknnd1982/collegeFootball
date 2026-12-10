@@ -1,38 +1,34 @@
-# NFL Football 4
+# College Football
 
-An audio-only American football game for blind players, by Josh Kennedy, inspired by Jim Kitchen. It is Josh Kennedy's own game, loosely based on Jim Kitchen's games; it is not a clone or a copy of them. You play with the keyboard. The game tells you everything in speech and sound, through your screen reader or the Windows voices. There are no pictures.
+An audio-only college football game for blind players, by Josh Kennedy, inspired by Jim Kitchen. It is Josh Kennedy's own game, loosely based on Jim Kitchen's games; it is not a clone or a copy of them. You play with the keyboard. The game tells you everything in speech and sound, through your screen reader or the Windows voices. There are no pictures, no video and no graphics: a blank window only receives the keys.
 
-**Status: released.** The full releases and the test installers (pre-releases, for testers) can be downloaded from the [Releases page](https://github.com/joshknnd1982/nfl-football-4-audio-game/releases); the newest is at the top, and the newest full release is marked Latest. Each full release has an installer and a portable zip. The game can also be run and built from the source in this repository.
+**Status: in development.** There is no build of College Football yet. It is being made from NFL Football 4, Josh Kennedy's NFL game, and today the program in this repository still plays as NFL Football 4: the same menus, teams and rules. The work toward college football is done step by step, and every step is pushed here. Test installers will be published on the [Releases page](https://github.com/joshknnd1982/collegeFootball/releases) as pre-releases, for testers.
 
-**What has changed:** [CHANGELOG.md](CHANGELOG.md) lists every change, newest version first, with how to test each one; the older versions are linked at its end. Each release on GitHub carries its own version's part of it as its notes, and the whole changelog of that version as a file you can download beside the installer. Once installed, the Start menu's "NFL Football 4 changelog, what is new" opens it.
+**What has changed:** [CHANGELOG.md](CHANGELOG.md) lists every change, newest first, with how to test each one. Each release on GitHub will carry its own version's part of it as its notes.
+
+## What College Football will be
+
+- **College rules** in place of the NFL's: the college clock, overtime, kicking, penalties, targeting and replay, from the NCAA football rule book, each rule researched and tested.
+- **The real college teams**: the schools of the Football Bowl Subdivision and the Football Championship Subdivision first, with their conferences, players and head coaches, so you type no names; the other levels later.
+- **College plays**: the option, run-pass options, tempo and the rest of the college game, each play with a plain description for people who do not know football.
+- **A Dynasty**: your school from season to season, with standings, polls, bowls and the playoff, recruiting, transfers, players who grow and graduate, and your coach's career.
+- **A college radio broadcast** with a made-up crew, modelled on real college radio broadcasts.
+- **The way you play stays like Jim Kitchen's games**: short spoken menus, the same function keys, the same pace and sounds.
+
+The features of EA Sports College Football 27 are the measure of what such a game can have; as many of them as work by ear are planned, in the game's own plain words. The plan is in the files at the top of this repository:
+
+- [college.md](college.md): the maintainer's objective and his rules for this game.
+- [college-00-master-plan.md](college-00-master-plan.md): start here: how each rule is carried out, the decisions, the phases.
+- [college-02-rules-ncaa-vs-nfl.md](college-02-rules-ncaa-vs-nfl.md): the college rules that differ from the NFL's.
+- [college-03-teams-and-data.md](college-03-teams-and-data.md): the teams, the conferences and where the data comes from.
+- [college-04-features-cfb27.md](college-04-features-cfb27.md): the features, each with a verdict.
+- [college-06-dynasty-mode.md](college-06-dynasty-mode.md): the Dynasty.
+- [college-07-phases-and-sessions.md](college-07-phases-and-sessions.md): the phases and sessions, in order.
+- [college-08-open-questions-and-risks.md](college-08-open-questions-and-risks.md): what is still open.
 
 ## Inspired by Jim Kitchen
 
-This is inspired by Jim Kitchen. Jim Kitchen was blind from birth and made many free games for the blind community. He died in 2015. This game is loosely based on his "NFL football version 4", and it has grown well beyond it. It is new code, written from a description of how his program behaves, and it contains none of his program code. It plays his original sound files (see "Sounds and rights" below).
-
-## Two ways to play
-
-- **Classic** plays the way Jim Kitchen's game played, so that anyone who knew it feels at home: the same menus, keys, plays, pace and sounds.
-- **The radio broadcast**, in both: every play is called like an exciting radio call ("Caught by Seals!", "Third and 4!", "Touchdown, Bengals!"; at least ten wordings for every kind of play result; F9, Rules, Play calls brings back the original's plain words), the announcer's voice rises with the play, higher, faster and a little louder from a first down to a touchdown, with the game's own voices and with NVDA (F9, Rules, Excited voice turns it off or on), and with the comments on (F8) a made-up radio crew talks around the plays, in a radio format modelled on real NFL radio broadcasts: Walt Kessler (play-by-play), Gus Delgado (color analyst) and Nora Banks (sideline reporter, at the big moments and named every time she speaks) of the Gridiron Radio Network, each in a voice of their own, with names you may change (F9, Rules, Broadcast crew) and as much talk as you want (F9, Rules, How much the crew talks: a little, some, a lot or the most). The original game's jokes are gone from every mode. How the broadcast works and how to control it: [game/README_nfl_rules_and_franchise.md](game/README_nfl_rules_and_franchise.md), "The radio broadcast".
-- **N. F. L. rules** is the default for a new player. The way you play stays like the original (short spoken menus, the same function keys), and the game adds the real National Football League:
-  - a real game clock of 15 minutes a quarter, time outs and the two-minute warning;
-  - penalties you may accept or decline, onside kicks, quarterback runs, replay challenges and the replay official's reviews;
-  - every real NFL play, grouped into lists you reach with Right and M, each with a plain description (D) for people who do not know football, and a W key that says which play the playbook would most likely pick;
-  - playbooks in seven styles, for your team and for the computer's;
-  - the real head coaches and players of the 32 teams, so you type no names, and a list of every team's quarterbacks where you choose who starts (Quarterbacks, in F9, Rules and in F9, Franchise);
-  - stadium sounds and a referee who announces over a microphone;
-  - a Franchise: a league of 32 teams that lasts from season to season, with the real 2026 schedule and bye weeks, the NFL's 14-team play-offs, ratings, aging, the draft, contracts and the salary cap, free agency, trades from free agency to the deadline, practice squads (you may elevate a squad player for one game in place of a hurt player: F9, Franchise, practice squad, or the injury report's "who starts for"), injuries, coaches and history.
-
-Choose the rules in the game: press F9, then Rules. The full description is in [game/README_nfl_rules_and_franchise.md](game/README_nfl_rules_and_franchise.md).
-
-## Getting the latest NFL calendar
-
-A franchise plays the real 2026 NFL schedule in its first season. The NFL releases each season's schedule in the spring; when it does, the maintainer publishes it in this repository as `calendars/schedule_<year>.txt` (for example [calendars/schedule_2026.txt](calendars/schedule_2026.txt)).
-
-- **From the game:** press F9, then Franchise, then the last item, "get the latest calendar". The game asks this repository for the newest calendar after the newest one it has, checks that it is a whole NFL calendar (18 weeks, 17 games and one bye for every team), saves it in your customize folder and tells you in one sentence what it got, or why not (no connection, nothing newer yet, a damaged file). It goes on the internet only when you choose this item, never by itself. Escape stops it.
-- **By hand:** download the file `schedule_<year>.txt` from the [calendars](calendars) folder and put it in your customize folder, `%APPDATA%\Kitchensinc Revival\NFL Football 4\customize` (F9, Customize, open the folder). Keep its name.
-
-Your franchise plays a year's calendar from the season of that year (a season already begun keeps its calendar). Until a newer calendar is there, a later season plays the newest calendar the game has with the teams relabeled, so every team meets other opponents. The file's format is explained at its top and in [game/CUSTOMIZE.md](game/CUSTOMIZE.md).
+This is inspired by Jim Kitchen. Jim Kitchen was blind from birth and made many free games for the blind community. He died in 2015. NFL Football 4, which this game is made from, is loosely based on his "NFL football version 4", and it has grown well beyond it. It is new code, written from a description of how his program behaves, and it contains none of his program code. It plays his original sound files (see "Sounds and rights" below).
 
 ## Requirements
 
@@ -40,11 +36,11 @@ Your franchise plays a year's calendar from the season of that year (a season al
 - A screen reader (NVDA or JAWS) or the Windows speech voices (SAPI 5), and speakers or headphones.
 - To run it from source: Python 3.14. The libraries are listed in [game/requirements.txt](game/requirements.txt).
 
-Speech output is automatic: NVDA when it runs, else JAWS, else the game's own Windows voices. When a screen reader runs and you have not chosen yet, the game asks once whether to speak through it. The maintainer plays it with NVDA. The Windows voices (SAPI 5) are covered by automatic tests. JAWS support is built and tested against a stand-in; it has not yet been checked with the real JAWS in the built game.
+Speech output is automatic: NVDA when it runs, else JAWS, else the game's own Windows voices. When a screen reader runs and you have not chosen yet, the game asks once whether to speak through it.
 
 ## Run it from source
 
-In a Command Prompt or PowerShell:
+In a Command Prompt or PowerShell (the program's own name changes from `nfl4` to College Football's in the next step of the work; this list will say so):
 
 1. `cd game`
 2. `py -3.14 -m venv .venv`
@@ -54,21 +50,18 @@ In a Command Prompt or PowerShell:
 
 The game opens a small window that receives the keys, and speaks its welcome.
 
-## Changing the speech, the volume and the sounds
-
-- F9 opens the added functions: the speech settings (engine, voice, rate, pitch, volume), the sounds, the names and the commentary, the rules, the Franchise and the about text.
-- F11 adjusts the volumes of the voices and the sounds. F12 changes the voices. The Control key adjusts the rate of speech.
-- Your settings, saved games, own sounds, customization files and logs are in `%APPDATA%\Kitchensinc Revival\NFL Football 4`. The program folder holds only program files.
-- You can change team names, division names, surnames and the lines of the radio broadcast, add lines of your own, add sounds to the numbered families of sounds the game draws among, and replace the stadium, referee and whistle sounds with your own files. [game/CUSTOMIZE.md](game/CUSTOMIZE.md) says how.
-
 ## Documents
 
+These describe the program as it is today, which is still NFL Football 4; each will be rewritten for college football as its part of the game changes.
+
 - [game/README_keys.md](game/README_keys.md): every key, as below.
-- [game/README_nfl_rules_and_franchise.md](game/README_nfl_rules_and_franchise.md): the N. F. L. rules, the Franchise, saved games, the real names, and the radio broadcast (the crew, what they say and when, how to turn them off, how much they talk, their names and voices).
+- [game/README_nfl_rules_and_franchise.md](game/README_nfl_rules_and_franchise.md): the rules, the Franchise, saved games, the real names, and the radio broadcast.
 - [game/PLAYS_GUIDE.md](game/PLAYS_GUIDE.md): every play with a short plain description.
 - [game/CUSTOMIZE.md](game/CUSTOMIZE.md): names, commentary and sounds.
 - [game/README_if_something_goes_wrong.md](game/README_if_something_goes_wrong.md): problem reports.
+- [PLAYTEST_LIST.md](PLAYTEST_LIST.md): what the maintainer listens for in each test build.
 - [spec/](spec/): the specification, the decisions and the research the game is built from.
+- [nfl-baseline/](nfl-baseline/): NFL Football 4's own records and its whole changelog, as they stood when this game was started.
 
 <!-- keys:start -->
 ## Keys
@@ -124,32 +117,34 @@ Every key the game handles, where it works and what it does. This list is made f
 
 ## If something goes wrong
 
-NFL Football 4 writes down what it does, so that a problem on your computer can be found and fixed. The log stays on your computer. The game never sends it anywhere: you decide whether to send a file.
+The game writes down what it does, so that a problem on your computer can be found and fixed. The log stays on your computer. The game never sends it anywhere: you decide whether to send a file.
 
 1. In the game press F9, choose Speech settings, press Down until you hear "Save a problem report", then press Enter.
 2. Choose "Save the report without my saved games" (or the second item if the problem has to do with a saved game and you are happy to send it too).
 3. The game says where the zip file is, usually on your Desktop.
-4. If the game does not start at all, run `nfl4.exe --problem-report` (or `python -m nfl4 --problem-report` from source). It makes the same zip without opening the game.
+4. If the game does not start at all, run `python -m nfl4 --problem-report` from source. It makes the same zip without opening the game.
 5. Open a new issue in this repository, say in a few words what happened and what you pressed, which screen reader and version you use, and attach the zip.
 
 The report holds the newest logs, a description of your Windows, voices and sound device, your settings and the names of your customization files. It does not hold your Windows account name (it is replaced by `<user>`), your computer name, e-mail addresses, passwords or the text you type. More in [game/README_if_something_goes_wrong.md](game/README_if_something_goes_wrong.md).
 
+Questions about how the game should behave are asked on this repository's issues, so that players and testers can answer them; anyone who plays the game may answer.
+
 ## Sounds and rights
 
 - The 26 sound files `foot0.wav` to `foot25.wav` in `game/assets/sounds` are Jim Kitchen's original wav files from his game "NFL football version 4", copied unchanged (each checked by its SHA-256 fingerprint against the original). The maintainer, Josh Kennedy, says that Jim Kitchen gave him permission to use the wav files of his games, but the original e-mail is lost, so that permission cannot be shown to anyone. The files are included on the maintainer's own responsibility. If a rights holder asks for them to be removed, they will be removed.
-- The 18 stadium, crowd and whistle sounds in `game/assets/sounds_nx` are generated by this project's own code. They are new work under the MIT license.
+- The stadium, crowd and whistle sounds in `game/assets/sounds_nx` are generated by this project's own code. They are new work under the MIT license.
 - The program code, tests and documents are new and under the MIT license (file `LICENSE`). The license does not cover Jim Kitchen's wav files. Third-party parts keep their own licenses: see [game/THIRD_PARTY_NOTICES.txt](game/THIRD_PARTY_NOTICES.txt) and [SOUNDS_NOTICE.txt](SOUNDS_NOTICE.txt).
 
-## Names, trademarks and the NFL
+## Names and trademarks
 
-- The names of the real teams, head coaches and players are facts (names, positions, numbers), used descriptively, from the teams' public websites (the coaches on 2026-10-22, the rosters, practice squads and reserve lists on 2026-10-26), compared with the roster, depth chart and snap count data of [nflverse](https://github.com/nflverse/nflverse-data) (licensed CC BY 4.0) and with Sleeper's player feed; where nflverse's and Sleeper's depth charts agree on a starter, or the snap counts show who plays, they decide the starters, because a team's own page can be days behind. The last names that the game's made-up players take with the N. F. L. rules (nfl_surnames.txt) are the last names of the players of nflverse's public players table (CC BY 4.0) and of the rosters, used as facts; no made-up player is given the full name of a real player. This project is not made, endorsed or supported by any team or by the National Football League, and uses no ratings, photographs or logos. The sources and their terms are in [spec/NFL_NAMES_RESEARCH.md](spec/NFL_NAMES_RESEARCH.md) and [spec/NFL_ROSTERS_LIVE_RESEARCH.md](spec/NFL_ROSTERS_LIVE_RESEARCH.md). The 2026 schedule is described in [spec/NFL_SCHEDULE_RESEARCH.md](spec/NFL_SCHEDULE_RESEARCH.md).
-- The playbooks and the Franchise are inspired by the playbooks and franchise ideas of Madden NFL. Madden NFL is a trademark of Electronic Arts. This project is not made, endorsed or supported by EA or the NFL. The plays are football concepts named in plain football words; many of them are also in the playbooks of Madden NFL. No text, play name, play list, ratings, art or sound of Madden NFL is copied.
+- NCAA is a trademark of the National Collegiate Athletic Association. EA Sports College Football is a trademark of Electronic Arts. Madden NFL is a trademark of Electronic Arts. NFL is a trademark of the National Football League. This project is not made, endorsed or supported by the NCAA, any conference, school or team, EA or the NFL. The game's name does not use any of these marks.
+- School and team names will be used plainly, to say which team is which. An audio game has no logos, uniforms or mascot art, and none are used. No text, play name, play list, ratings, art or sound of EA's games is copied; the plays are football concepts named in plain football words.
+- The names of real players and coaches are facts (names, positions, numbers), used descriptively, from public sources that will be named with their terms in the `spec` folder. Today's program holds the NFL's real names, as described in [spec/NFL_NAMES_RESEARCH.md](spec/NFL_NAMES_RESEARCH.md). High school recruits in the Dynasty will always be made-up people. A person who asks for his name to be removed will have it removed.
 
 ## Tests and building
 
-- The tests are in `game/tests`: more than 6,000, run in both the 64-bit and the 32-bit Python. From the `game` folder: `.venv\Scripts\python -m pytest`.
-- `game/tools/build.ps1` builds the 64-bit and 32-bit programs with PyInstaller. `release/installer.iss` is the Inno Setup script for one installer that holds both. Full releases are published on the Releases page with the installer and a portable zip (`game/tools/make_portable.py`); test installers are published there as pre-releases.
-- The Classic mode has a recorded transcript of the original's behavior that the tests compare with, so a change cannot alter the original game.
+- The tests are in `game/tests`: more than 7,000, run in both the 64-bit and the 32-bit Python. From the `game` folder: `.venv\Scripts\python -m pytest`.
+- `game/tools/build.ps1` builds the 64-bit and 32-bit programs with PyInstaller. `release/installer.iss` is the Inno Setup script for one installer that holds both. Test installers will be published on the Releases page as pre-releases.
 
 ## License and credits
 

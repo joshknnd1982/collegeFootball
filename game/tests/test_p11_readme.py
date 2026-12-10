@@ -21,12 +21,18 @@ def readme_text() -> str:
 
 
 def test_the_readme_exists_with_lf_line_ends_and_the_attribution_and_the_notes():
+    """College Football, session C0.1b (2026-12-10): the README speaks for the college game in development, which today still plays as
+    NFL Football 4; the trademark notes name the NCAA, EA's college game, Madden NFL and the NFL."""
     text = readme_text()
-    assert "\r" not in text and text.endswith("\n") and text.startswith("# NFL Football 4")
+    assert "\r" not in text and text.endswith("\n") and text.startswith("# College Football\n")
     for needed in ("This is inspired by Jim Kitchen", "blind from birth", "died in 2015", "MIT License", "If something goes wrong",
                    "Madden NFL is a trademark of Electronic Arts", "If a rights holder asks for them to be removed, they will be removed",
-                   "https://github.com/joshknnd1982", "Status: released"):      # 2026-11-12 (D-228): 1.0.0 is the first full release
+                   "NCAA is a trademark of the National Collegiate Athletic Association",
+                   "EA Sports College Football is a trademark of Electronic Arts", "High school recruits in the Dynasty will always be made-up",
+                   "https://github.com/joshknnd1982", "Status: in development", "still plays as NFL Football 4",
+                   "](college-00-master-plan.md)", "](PLAYTEST_LIST.md)", "](nfl-baseline/)"):
         assert needed.lower() in text.lower(), needed
+    assert "Status: released" not in text and "nfl-football-4-audio-game" not in text
 
 
 def test_the_keys_block_is_what_the_generator_writes_and_has_every_key():
@@ -49,7 +55,8 @@ def test_every_link_of_the_readme_points_at_a_file_that_is_in_the_repository():
 
 
 def test_the_front_of_the_repository_speaks_for_this_game_only():
-    for path in (README, GAME / "CHANGELOG.md", GAME / "SOUNDS_NOTICE.txt", GAME / ".github" / "ISSUE_TEMPLATE" / "bug_report.md"):
+    for path in (README, GAME / "CHANGELOG.md", GAME / "PLAYTEST_LIST.md", GAME / "SOUNDS_NOTICE.txt",
+                 GAME / ".github" / "ISSUE_TEMPLATE" / "bug_report.md"):
         text = path.read_bytes().decode("utf-8")
         assert "My Brain" not in text and "Brain" not in text, path.name
     assert "NFL Football 4" in (GAME / "SOUNDS_NOTICE.txt").read_text(encoding="utf-8")
@@ -61,7 +68,7 @@ def test_no_text_a_reader_meets_calls_the_game_a_clone_or_a_new_version_of_jim_k
     The files a player or a visitor reads, and the About of the game, say loosely inspired / loosely based; a code span
     is not a word of the text."""
     from nfl4.game import extra_texts
-    files = [README, GAME / "CHANGELOG.md", GAME / "SOUNDS_NOTICE.txt", GAME / "release" / "installer_info.txt",
+    files = [README, GAME / "CHANGELOG.md", GAME / "PLAYTEST_LIST.md", GAME / "SOUNDS_NOTICE.txt", GAME / "release" / "installer_info.txt",
              GAME / ".github" / "ISSUE_TEMPLATE" / "bug_report.md", CODE / "CUSTOMIZE.md", CODE / "README_if_something_goes_wrong.md",
              CODE / "README_nfl_rules_and_franchise.md", CODE / "THIRD_PARTY_NOTICES.txt", CODE / "PLAYS_GUIDE.md"]
     texts = {path.name: path.read_bytes().decode("utf-8") for path in files}
@@ -73,17 +80,32 @@ def test_no_text_a_reader_meets_calls_the_game_a_clone_or_a_new_version_of_jim_k
         assert not re.search(r"new version of|remake|re-creation|recreation", text, re.IGNORECASE), name
 
 
-def test_the_changelog_calls_the_versions_before_1_0_0_test_builds_and_has_the_version_of_the_code():
-    """D-228 (2026-11-12): 1.0.0 is the first full release; every version before it is a test build, never a release; later versions
-    may be either (a test build of fixes before 1.0.1, for example)."""
-    from nfl4 import VERSION
-    text = (GAME / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert "published on GitHub as pre-releases" in text and "## %s " % VERSION in text
+def test_the_nfl_changelog_record_calls_the_versions_before_1_0_0_test_builds():
+    """D-228 (2026-11-12): 1.0.0 was the NFL game's first full release; every version before it is a test build, never a release.
+    College Football, C0.1b (2026-12-10): the NFL game's changelog is kept whole in nfl-baseline\\ as a record of the base."""
+    text = (GAME / "nfl-baseline" / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert text.startswith("# Changelog") and "## 1.1.0 (2026-12-08, release)" in text
     headings = re.findall(r"^## (\d+)\.(\d+)\.(\d+) \(\d{4}-\d{2}-\d{2}, (test build|release)\)$", text, re.MULTILINE)
     assert headings
     for major, _minor, _patch, kind in headings:                       # after 1.0.0 a version may be a test build or a release
         assert int(major) >= 1 or kind == "test build", (major, _minor, _patch, kind)
     assert "## 1.0.0 (2026-11-12, release)" in text
+
+
+def test_the_college_changelog_has_no_build_yet_and_says_test_builds_are_pre_releases():
+    """C0.1b: no college build exists; the top section is Unreleased until the first test build (0.1.0, CD-13) renames it."""
+    text = (GAME / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert "published on GitHub as pre-releases" in text
+    assert "\n## Unreleased (since NFL Football 4, released 2026-12-08)\n" in text
+    assert not re.search(r"^## \d+\.\d+\.\d+ \(", text, re.MULTILINE)
+    assert "](nfl-baseline/CHANGELOG.md)" in text and (GAME / "nfl-baseline" / "CHANGELOG.md").is_file()
+
+
+def test_the_playtest_list_names_the_four_listening_gates():
+    text = (GAME / "PLAYTEST_LIST.md").read_bytes().decode("utf-8")
+    assert "\r" not in text and text.startswith("# Playtest list")
+    for gate in ("## G3: test build 0.1.0", "## G4: test build 0.2.0", "## G5: test build 0.3.0", "## G6: test build 0.5.0"):
+        assert gate in text, gate
 
 
 def test_no_installer_or_archive_or_checksum_of_a_test_build_is_tracked_by_the_ignore_file():
