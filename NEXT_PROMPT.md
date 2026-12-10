@@ -1,6 +1,6 @@
 # NEXT_PROMPT: College Football (collegefootball)
 
-- Updated: 2026-12-10 14:55, end of session C1.2 (teams and the season's rules). Finished. Next: phase CP1, session C1.3a (the model game's features).
+- Updated: 2026-12-10 14:58, after session C1.2 (teams and the season's rules) and the owner's answer to Q-1001. Finished. Next: phase CP1, session C1.3a (the model game's features).
 - Game: College Football, folder `C:\Users\joshk\OneDrive\dev\games\collegefootball` (the game folder and the top of the Git repository; the program is in `game\`). Public repository https://github.com/joshknnd1982/collegeFootball (remote `origin`).
 - The owner's order, given in C0.3: after each prompt, session and phase, ALL changes are uploaded to his GitHub in this repository (rule 0.35, r10). Push every commit to `origin`, check that the remote tip equals the local commit, and say so in the report. Never `nfl-upstream`.
 
@@ -10,20 +10,25 @@ How to read this file: written for any AI coding agent; "the agent" is whichever
 
 CP0 (bootstrap) is finished; CP1 (research) has two sessions done: the rules (C1.1) and the teams and the season's rules (C1.2). The program is still NFL Football 4 in College Football's name: it plays NFL rules, with NFL teams and rosters (D-1021). Nothing a player hears has changed since C0.2. CP1 and CP2 are research and design; they write spec files and no program code. The first college change is in CP3.
 
-## This session (2026-12-10, C1.2, Claude Code on Opus 5.5, effort high, eight Tier 2 research helpers)
+## The last prompt (2026-12-10, after C1.2)
+
+- The owner asked why the CollegeFootballData key would be needed; the agent explained that it is optional, that CFBD's terms make it only a private cross-check (D-1041), and what it would add (a second check of rosters and schedules, every stadium's elevation and time zone, real play-by-play data for calibration). The owner answered Q-1001: "skip for now". Recorded in `spec\OPEN_QUESTIONS.part05.md` (Q-1001, answered, SRC-OWNER), `PROJECT_STATE.md` and college-07's C1.2 status line. C1.3b asks once more only if it finds no other free source of real play-by-play data (Q-1020).
+- Ran: nothing but the edit, the commit and the push. No program code changed.
+
+## Session C1.2 (2026-12-10, Claude Code on Opus 5.5, effort high, eight Tier 2 research helpers)
 
 - DONE: `spec\COLLEGE_TEAMS_RESEARCH.part01.md` (method; counts of every level; every FBS and FCS conference with its 2026 title game and tie-breakers; Chicago State; Divisions II and III by conference; the NAIA's 96, the NJCAA's 59 and California's 65 teams by name; sprint and club) and `part02.md` (stadiums, rivalries, awards); `spec\COLLEGE_SEASON_RULES_RESEARCH.part01.md` (the Division I players' rules of 2026-27, bowl eligibility, who may not play in 2026, the playoff of 2026-27 and of 24 teams from 2027-28, the lower levels' playoffs and aid) and `part02.md` (the bowls, their plain names and tie-ins); `spec\COLLEGE_DATA_SOURCES.md` (every source's terms and what the game may take); the tables `spec\college_venues_2026.tsv` (266 stadiums with roof, surface, elevation), `college_rivalries_2026.tsv` (328 pairs), `college_bowls_2026.tsv` (43 games).
 - FOUND: every FBS and FCS member list of college-03 confirmed on the conferences' own pages; NJCAA 59 (not about 50); James Madison joins the American on 2027-07-01 (not 2028); the ACC, Big Ten, Big 12 and SEC played their last title games in 2026; Chicago State is an FCS independent in 2026 and in the Northeast Conference from 2027; the age-based eligibility rule is in the 2026-27 manual and the redshirt and medical hardship year are gone for new players; the transfer window is ten days from the first business day of January; schools moving up from the FCS may play bowls from 2026; fifteen named rivalries are not played in 2026; Ourlads' and Disney's terms bar any automated use, NCAA.org's bar scraping.
 - The plan corrected with "C1.2:" notes: college-03 (25 places), college-06 (DY-01, DY-02, DY-09, DY-15, DY-64), college-02 section 10, college-00 section 7; college-07 has the C1.2 status line.
-- Commits, each pushed to `origin` and the remote tip checked equal to the local commit: 8015242 (the research, the tables, the decisions, the questions), f679d4a (the plan corrected); the commit of the lessons, the state files and this file follows them.
+- Commits, each pushed to `origin` and the remote tip checked equal to the local commit: 8015242 (the research, the tables, the decisions, the questions), f679d4a (the plan corrected), 46fb5b4 (the lessons, the state files, the next prompt); the commit of the owner's answer and this file follows them.
 - RAN: `tests\test_p11_readme.py`, `test_changelog.py` and `test_college_no_nfl_words.py` (28 passed), `release_notes.py --check 0.1.0` (PASS), `sync_playbooks.py --check --skip nfl4` then the sync (all copies identical, nfl4 skipped).
 - NOT RUN: the full suites, the build, an installer: no program code changed. Nobody listened to the game.
 - NOT DONE: the SEC's and six FCS leagues' written tie-breakers (a default, D-1038); the NCAA's academic-rate database (the 2026 ban list is checked again each season); the California associations' rules and the northern association's 2026 list (its page says 2025); the terms of the NCAA Directory and PrestoSports (both refused, 403); the lower levels' awards' own pages.
 - One call was refused: a script inside the NCAA Directory's page calling its API (the session's safety check). It was not retried; the Directory was read by hand in its own search form.
 - Lessons: B-T181 to B-T188, B-P241 and B-P242 in the master `fixesforgames.part18.md`, synced with `--skip nfl4` (nfl4's copies stay older on purpose).
-- Open questions: answered Q-1010, Q-1011, Q-1014, Q-1015, Q-1018, Q-1030; noted Q-1000 (the schools' platform terms say personal use only, so the owner's decision covers the published rosters), Q-1012 (no structured source for coordinators), Q-1019 (the FCS teams and the bowls confirmed; the rest is C1.3a's). Q-1001 was asked once in this session's closing message. No question went to GitHub: none is a player's to answer, and the repository has no issues. The sweep of Q-1000 to Q-1042 found no other item the evidence settles today; each open one names its later session.
+- Open questions: answered Q-1001 (the owner: no key for now), Q-1010, Q-1011, Q-1014, Q-1015, Q-1018, Q-1030; noted Q-1000 (the schools' platform terms say personal use only, so the owner's decision covers the published rosters), Q-1012 (no structured source for coordinators), Q-1019 (the FCS teams and the bowls confirmed; the rest is C1.3a's). No question went to GitHub: none is a player's to answer, and the repository has no issues. The sweep of Q-1000 to Q-1042 found no other item the evidence settles today; each open one names its later session.
 
-Decisions made automatically this session (each can be overturned in a sentence):
+Decisions made automatically in C1.2 (each can be overturned in a sentence):
 - D-1033: the C1.2 research files are the evidence and win over the plan's summaries.
 - D-1034: eligibility is the age-based five-year clock; the men on 2026 rosters keep the better of the old and new rules.
 - D-1035: the transfer window is ten days from the first business day of January (January 4 to 13 in 2027).
@@ -32,12 +37,12 @@ Decisions made automatically this session (each can be overturned in a sentence)
 - D-1038: title games and tie-breakers as data per conference and season, with one general chain where a conference's rules were not found.
 - D-1039: stadiums (dome or open, grass or turf, elevation), rivalries keyed by their two schools and called only when scheduled, awards named by the game for its own season.
 - D-1040: no sponsor's name by default; the Mobile, Hall of Fame, Orlando, Charlotte and Idaho Potato Bowls; bowl selection by preferred conferences, then ranking.
-- D-1041: no script reads NCAA pages, ESPN, Disney sites or Ourlads; the team list from the conferences' pages, rosters from the schools' pages; CollegeFootballData only a private cross-check.
+- D-1041: no script reads NCAA pages, ESPN, Disney sites or Ourlads; the team list from the conferences' pages, rosters from the schools' pages; CollegeFootballData only a private cross-check (and, by the owner's answer, not used for now).
 
 ## Owner-needed (one at a time; the recommended answer first)
 
-1. Optional, asked once in C1.2 (gate G2, Q-1001): a free API key for CollegeFootballData, a sign-up only you can do. Recommended: yes if you are willing to sign up; it would be kept in your own settings folder, never on GitHub. Nothing waits on it: the stadium data came from other public sources.
-2. Before session C4.2 (gate G1, Q-1000): real college players' names in the public repository. Recommended: yes, as your rules 0.19, 0.32 and r13 say, with the four safeguards (the players in a separate data file, a made-up-rosters option, removal on request, facts only). New this session: the schools' sites say their content is for personal use, which this decision covers.
+1. Nothing is needed to start C1.3a.
+2. Before session C4.2 (gate G1, Q-1000): real college players' names in the public repository. Recommended: yes, as your rules 0.19, 0.32 and r13 say, with the four safeguards (the players in a separate data file, a made-up-rosters option, removal on request, facts only). New in C1.2: the schools' sites say their content is for personal use, which this decision covers.
 3. Optional, at the first listening (G3, Q-1041): braille display output. Recommended: no for version 1.0.
 4. When you like: restart the PC once (frees the empty `nfl4\game` folder) and empty the Windows Recycle Bin.
 
@@ -51,7 +56,7 @@ CP1, session C1.3a: the model game's features (college-07, entry C1.3a; `college
 5. Write `spec\CFB27_FEATURE_RESEARCH.md` (in parts under 55 KB), every fact tagged SRC-OFFICIAL, SRC-SECONDARY or UNVERIFIED with its address and date; correct college-04 with "C1.3a:" notes and its status line; college-07 gets the C1.3a status line.
 6. Tier 2 research helpers by topic if useful (Dynasty and recruiting, gameplay and plays, presentation and accessibility), each told its pages, the files to write into `work\c13a\`, the tags, and that a claimed error is a question for the lead (B-T179); check their key claims in the saved pages yourself.
 7. Every commit pushed and checked; lessons into the master `fixesforgames.part18.md` (next B-T189, B-P243) then `sync_playbooks.py --check --skip nfl4` and the sync; sweep Q-1000 to Q-1042 (rule 3.2.1); `PROJECT_STATE.md` (a new paragraph at the top, under "How to run things"), `SESSION_LOG.md` and this file rewritten whole for C1.3b (college plays, college-05; Tier 3, effort high), and this file again after every completed prompt (rule 0.44).
-After it: C1.3b (college plays, college-05, with its "C1.3b also" line: the data on college coaches' fourth-down, two-point and clock decisions).
+After it: C1.3b (college plays, college-05, with its "C1.3b also" line: the data on college coaches' fourth-down, two-point and clock decisions). C1.3b also looks for free sources of real college play-by-play data (Q-1020); only if it finds none does it ask the owner once more about the CollegeFootballData key (Q-1001, answered "skip for now").
 
 ## Model and effort for C1.3a
 
