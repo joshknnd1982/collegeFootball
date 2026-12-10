@@ -8,7 +8,7 @@ A screenless audio game of college football for blind players: no graphics, no p
 
 - Name: College Football, by Josh Kennedy, inspired by Jim Kitchen.
 - Game folder: `C:\Users\joshk\OneDrive\dev\games\collegefootball`
-- Repository (still to be created, in session C0.1b): `https://github.com/joshknnd1982/collegeFootball`, public.
+- Repository: `https://github.com/joshknnd1982/collegeFootball`, public, created 2026-12-10 in session C0.1b (the remote `origin`).
 - Language: Python 3.14, as every game of the owner's.
 
 ## 2. The files of the plan
@@ -40,11 +40,11 @@ A session reads `college.md`, this file and `NEXT_PROMPT.txt` always, and the ot
 - r5 College rules in place of NFL rules: college-02; C1.1 reads the rulebook; phase CP3 builds; C3.9 audits against the book.
 - r6 College plays in place of NFL plays: college-05; C1.3b, C2.3 and phase CP5.
 - r7 U.S. college teams in place of NFL teams: college-03; phase CP4 for the FBS and FCS (266 schools) in version 1.0; phase CP12 for Division II, Division III, the NAIA and the junior colleges.
-- r8 A new collegeFootball repository on github.com/joshknnd1982: session C0.1b, the next session (the local half of C0.1 was done on 2026-12-10). Checked 2026-12-10: `gh` is signed in as joshknnd1982 and no repository of that name exists yet.
+- r8 A new collegeFootball repository on github.com/joshknnd1982: DONE 2026-12-10 in session C0.1b (`https://github.com/joshknnd1982/collegeFootball`, public, `origin`, master pushed and checked); planned as session C0.1b (the local half of C0.1 was done on 2026-12-10). Checked 2026-12-10: `gh` is signed in as joshknnd1982 and no repository of that name exists yet.
 - r9 All source code, sounds and documentation in that repository: C0.1 (the program, its assets with every sound, the spec, these plan files, the rule files) and C0.3 (the soak and calibration scripts, which the NFL game kept outside its repository). Never committed, as always: `original\`, `work\`, `extracted\`, built files, tokens, anything private.
 - r10 Every change pushed to GitHub: item 6 of "what every session does" in college-07; the standing rule 0.35.
 - r11 Installers under the Releases section: test builds as pre-releases at four milestones (C4.6, C6.4, C7.4, C7.13) by rule 0.37; version 1.0.0 as a full release at the owner's word (C11.1). An installer is never committed into the source; it is a release asset.
-- r12 The repository is public: created public in C0.1 and checked there.
+- r12 The repository is public: created public in C0.1b on 2026-12-10 and checked there (gh says PUBLIC; the page answers without sign-in).
 - r13 Research of college rules, teams, players, coaches and the rest, and all of it built into the game: phase CP1 (seven research sessions, every fact tagged with its source), then CP3 (rules), CP4 (teams, players, coaches), CP5 (plays), CP7 (the Dynasty's real-world rules).
 - r14 Written in Python: the program stays the NFL game's Python 3.14 code; no other language is introduced; sound math stays without numpy unless the owner chooses it (rule 0.11).
 

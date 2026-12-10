@@ -56,6 +56,7 @@ Nothing below was a tracked file, and nothing was deleted for good.
 - The danger of section 1 is closed: the remote that pointed at the NFL game is renamed `nfl-upstream`, its push address is the text `DISABLED_never_push_to_the_NFL_game`, it fetches no tags, and `master` follows no remote branch. A push fails. There is no `origin` yet.
 - The 34 version tags of the NFL game (v0.16.1 to v1.1.0) were deleted from this copy only; they are on the NFL repository and in the NFL game's folder. The college game's first tag will be its own.
 - Still to do, in session C0.1b: create the public repository `joshknnd1982/collegeFootball`, add it as `origin` and push. That is a public step and waits for the owner's word. The NFL game's history goes with it (decision CD-2: it is public already, and a fix can then be carried from one game to the other).
+- DONE 2026-12-10 in C0.1b: the public repository `https://github.com/joshknnd1982/collegeFootball` is `origin`; master was pushed with the whole history (the NFL game's commits to a763ba5, which its own repository already shows, then the college commits); the remote tip was checked equal to the local commit. `nfl-upstream` keeps its disabled push address. NFL Football 4's changelog moved into `nfl-baseline\` (D-1017).
 
 ## 1. What the copy is
 

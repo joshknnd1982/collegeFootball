@@ -26,3 +26,67 @@
 
 Session S-D for GitHub issue 23 (2026-12-08): the tester's issue 23 withdraws his answers to Q-089's exception, Q-095 and Q-098 (D-233, D-242, D-243): a T pressed during a play is kept again everywhere (D-251, 1.0.9; SRC-PLAYER, https://github.com/joshknnd1982/nfl-football-4-audio-game/issues/23). Q-089's choice a (the ball is live from "Hike!") stays. One new item:
 - **Q-104 When the play itself stops the clock (a score, an incomplete pass, out of bounds late in a half, a change of possession), should a T pressed during it still use a time out (issue 23, D-251)?** Why: since D-251 a T pressed during a play is called when the play ends, as before 1.0.3; where the clock is stopped anyway the time out saves no seconds and is spent (the tester's first answer on issue 11, "you wouldn't want a timeout most likely after the play is over", may have meant this; his issue 11 report had one spent before a kick-off). A coach decides after he sees the play; the key is pressed before. Only a player's wish settles it. Choices: (a) it is used, as before 1.0.3 and now; (b) no time out is used when the play stopped the clock by itself, one sentence says so, and T in the next menu still calls one. Default kept until a reply: a. Asked: https://github.com/joshknnd1982/nfl-football-4-audio-game/issues/23#issuecomment-7531919018 (question 1), 2026-12-08. Answers-by: a reply on that issue (rule 0.41 (5)). Status: asked-on-github. Session: S-D (issue 23).
+
+## College Football (rule 0.43): the plan's questions CQ-1 to CQ-80
+
+From here on the questions are the college game's, numbered from Q-1000 (decision D-1011, CD-12). Q-1000 to Q-1041 are the questions of `college-08-open-questions-and-risks.md` (sections 1 to 3 and 6), copied in session C0.1b (2026-12-10) in CQ order; college-08 keeps the risks R-1 to R-15 and the longer text. Format as above: ID (CQ); question; why; status; answers-by; answer or default; tag; session. Tag PLAN means the plan of 2026-11-13 or its review of 2026-12-10. No college question has been asked on GitHub yet (rule 0.41): the college repository has no player or tester yet; a question a player can answer goes to its issues once it has one.
+
+Session C0.1b (2026-12-10): 42 items: 1 answered (Q-1037), 4 owner-needed and not blocking (Q-1000 before C4.2, Q-1001 optional in C1.2, Q-1002 the listening gates, Q-1041 optional at G3), 16 accepted defaults (recorded as decision D-1019), 21 open with the session that answers each. Nothing else was settled by this session's evidence (it changed no code).
+
+The owner:
+- **Q-1000 (CQ-1) Real college players' names in the public repository?** Why: a public act with a legal side (college-03 section 5: the old NCAA video games were sued over real players and the courts ruled for the players; a free text game is much less like them; no case about one is known). Choices: (1, recommended) real names as rules 0.19, 0.32 and r13 say, with the four safeguards of D-1007; (2) made-up players in the repository and installer, and each player's copy fetches the real rosters when he asks. Either costs no rework. Status: owner-needed, asked before C4.2 (gate G1). Default until then: D-1007. Tag: PLAN. Session: planning.
+- **Q-1001 (CQ-2) A free API key for CollegeFootballData?** Why: schedules, stadiums and play-by-play data for calibration; the schools' pages give rosters anyway. Status: owner-needed, optional, asked once in C1.2 (gate G2). Default: without it, other sources (C1.3b names them). Tag: PLAN. Session: planning.
+- **Q-1002 (CQ-3) Listening to each test build and the word for 1.0.0.** Status: owner-needed at gates G3 to G6 (after C4.6, C6.4, C7.4, C7.13) and G7 (C11.1); `PLAYTEST_LIST.md` says what to listen for. Tag: PLAN. Session: planning.
+
+Rules:
+- **Q-1003 (CQ-10) Does the NAIA play by the NCAA rulebook, and do the junior colleges?** Status: open. Answers-by: C1.1. Tag: PLAN.
+- **Q-1004 (CQ-11) The three items concluded from the book's silence (no limit on who covers a punt, no reporting as eligible, no illegal contact foul): the rule text or an official interpretation.** Status: open. Answers-by: C1.1. Tag: PLAN.
+- **Q-1005 (CQ-12) Model the hash marks (CR-47)?** Why: a kick's angle and the ball placement cost menus and speech. Status: accepted-default: a small make-rate effect, no extra question except on tries and in overtime, where the book gives the choice. Answers-by: C2.2. Tag: PLAN.
+- **Q-1006 (CQ-13) Do the lower levels play without a replay booth (CR-69)?** Status: accepted-default: replay everywhere. Answers-by: C2.2. Tag: PLAN.
+- **Q-1007 (CQ-14) What does the NFL engine do today for the momentum exception, the fair-catch kick and blocked-kick advances?** Why: whether each is new or a change. Status: open. Answers-by: C1.1 reads the code. Tag: PLAN.
+- **Q-1008 (CQ-15) The wide side and the short side (CR-77): does the engine keep the ball's hash as state?** Status: accepted-default: the hash is kept for kicks, tries and overtime only. Answers-by: C2.2, with Q-1005. Tag: PLAN (review).
+- **Q-1009 (CQ-16) The enforcement spot of a live-ball unsportsmanlike foul by the runner before the goal line (CR-75).** Status: open. Answers-by: C1.1 (rule 10-2 read in full). Tag: PLAN (review).
+
+Teams and data:
+- **Q-1010 (CQ-20) Each conference's exact tie-breakers and title-game rule, per season.** Status: open. Answers-by: C1.2. Tag: PLAN.
+- **Q-1011 (CQ-21) The terms of the NCAA Directory API and of the school sites; whether CollegeFootballData's operator allows a roster file checked against his data to be published.** Status: open. Answers-by: C1.2 (asks the operator by his public contact if the terms do not say; a "no" only removes the cross-check from the published path). Tag: PLAN.
+- **Q-1012 (CQ-22) A source for coordinators and for what each team runs.** Status: accepted-default: the schools' staff pages and season articles, settled by hand per team. Answers-by: C1.2 and C1.3b. Tag: PLAN.
+- **Q-1013 (CQ-23) Depth charts below the FBS.** Status: accepted-default: the staff model orders them and the file says so. Answers-by: C4.3. Tag: PLAN.
+- **Q-1014 (CQ-24) The official team counts of the NAIA and the junior colleges; Chicago State's conference; the one-school difference in Division II.** Status: open. Answers-by: C1.2. Tag: PLAN.
+- **Q-1015 (CQ-25) Plain names for the bowls whose only name is a sponsor's.** Status: open. Answers-by: C1.2. Tag: PLAN.
+- **Q-1016 (CQ-26) Real past champions and records in 1.0?** Status: accepted-default: after 1.0, C12.6. Tag: PLAN.
+- **Q-1017 (CQ-27) How hard names are respelled for the voices at this scale (30,000 players).** Status: accepted-default: a rule-based respeller for common patterns, the schools' printed pronunciation guides where they exist, and the customize file for the rest. Answers-by: C2.5. Tag: PLAN.
+- **Q-1018 (CQ-28) Who may not play in the 2026 postseason, how many wins over FCS teams count for a bowl, and a source for each stadium's roof, surface and altitude (DY-64, CF-110).** Status: open. Answers-by: C1.2. Tag: PLAN (review).
+
+The model game:
+- **Q-1019 (CQ-30) The unconfirmed list of college-04 section 9 (its FCS teams, bowls, polls by name, the offseason's order, the recruiting board's size, the offer cap, tempo options and trick plays, contracts).** Status: open. Answers-by: C1.3a. Tag: PLAN.
+
+Plays:
+- **Q-1020 (CQ-40) Which public play-by-play data exists for college football, for which levels and seasons, under what terms, and how big.** Status: open. Answers-by: C1.3b. Tag: PLAN.
+- **Q-1021 (CQ-41) The option pitch and the kick as timed moments: fun by ear or only stress?** Status: accepted-default: built off by default in C5.5 (D-1005). Answers-by: the owner's ear at gate G4. Tag: PLAN.
+- **Q-1022 (CQ-42) How tempo is said so that it never slows the menus.** Status: open. Answers-by: C2.3. Tag: PLAN.
+- **Q-1023 (CQ-43) What data exists on college coaches' fourth-down, two-point and clock decisions, to calibrate the computer coach (college-05 section 10.1).** Status: open. Answers-by: C1.3b. Tag: PLAN (review).
+
+Dynasty:
+- **Q-1024 (CQ-50) The speed of a week with hundreds of games and the save's size and write time on the owner's PC.** Status: open. Answers-by: C0.3 measures the baseline, C2.5 sets the budget (risk R-2). Tag: PLAN.
+- **Q-1025 (CQ-51) The recruiting board's size and the number of offers; how the other schools recruit quickly but believably.** Status: open. Answers-by: C2.4b. Tag: PLAN.
+- **Q-1026 (CQ-52) How the 2027 changes enter a dynasty begun in 2026.** Status: accepted-default: the rules-year table follows the real rules as they change, and the player may freeze one year (D-1010). Answers-by: C2.4a. Tag: PLAN.
+- **Q-1027 (CQ-53) The names of the polls.** Status: accepted-default: "the media poll" and "the coaches poll". Answers-by: C2.4e. Tag: PLAN.
+- **Q-1028 (CQ-54) Is the real transfer portal of the current winter researched as a starting list?** Status: accepted-default: no. Answers-by: C2.4d. Tag: PLAN.
+- **Q-1029 (CQ-55) Play between coaches over the internet?** Status: accepted-default: not in 1.0 (D-1009). Answers-by: C2.4a. Tag: PLAN.
+- **Q-1030 (CQ-56) The lower levels' roster and scholarship rules (FCS, Division II, Division III, NAIA).** Status: open. Answers-by: C1.2. Tag: PLAN.
+- **Q-1031 (CQ-57) How long a whole game takes to hear today, and the target for a game and for a dynasty season by ear (CF-93, CF-94).** Status: open. Answers-by: C0.3 measures, C2.4a sets the target (risk R-13). Tag: PLAN (review).
+- **Q-1032 (CQ-58) What the NFL base already has of two players at one keyboard, computer against computer, a box score, a check for a new version.** Status: open. Answers-by: C0.3 records it (CF-91, CF-92, CF-97, CF-112). Tag: PLAN (review).
+
+Broadcast and sound:
+- **Q-1033 (CQ-60) Where whole college radio broadcasts can be had for the study of rule 0.33.** Status: open. Answers-by: C1.4 (the Internet Archive first). Tag: PLAN.
+- **Q-1034 (CQ-61) The crew's new made-up names, checked against real people by a web search.** Status: open. Answers-by: C2.6. Tag: PLAN.
+- **Q-1035 (CQ-62) A drumline or band-like bed from the tone generator, or only slots?** Status: accepted-default: slots only (rule 0.31). Answers-by: C2.6, then the owner's ear. Tag: PLAN.
+- **Q-1036 (CQ-63) Which sound cues are on by default; is the field-position cue a word or a tone (CF-101)?** Status: accepted-default: all cues off. Answers-by: C2.6 designs, the owner's ear at gate G4 decides. Tag: PLAN (review).
+
+The folder and the tools:
+- **Q-1037 (CQ-70) Does any test or tool read the NFL state files from the root?** Status: answered 2026-12-10: no. A search of `game\` for NEXT_PROMPT, PROJECT_STATE, SESSION_LOG and PLAYTEST_LIST found one comment (`tests\test_sz7_likely_key.py`); the files moved to `nfl-baseline\` and both suites passed after it. Tag: MEASURED. Session: the review of 2026-12-10. (C0.1b moved the NFL changelog there too; its tool's tests read it on purpose, D-1017.)
+- **Q-1038 (CQ-71) Do the build and smoke tools work unchanged after the package is renamed?** Status: open. Answers-by: C0.2. Tag: PLAN.
+- **Q-1039 (CQ-72) How fixes made later in the NFL game reach the college game and back.** Status: accepted-default: `nfl-upstream` is fetched (without tags) and single fixes are carried by hand with their tests; shared code is not moved into `games\shared\` during this project; the session that carries a fix says so in both games' logs (rule 0.43 (3)). Answers-by: C2.1 confirms. Tag: PLAN.
+- **Q-1040 (CQ-74) The tests that read gitignored `work\` files and skip when they are missing (`work\lift\`, `work\s81\`, `work\pause_table_s43.txt`, `work\make_help_texts_s74a.py`, `work\make_game_plan_sx8e.py`): move the files into the repository, or let the tests leave with Classic?** Why: a fresh clone of the public repository skips those tests. Status: accepted-default: they leave with Classic in C3.1, except the two generator scripts, which C0.3 moves into `game\tools\`. Answers-by: C0.3. Tag: PLAN (review). C0.1b: both suites still say 11 skipped.
+- **Q-1041 (CQ-80) A braille display (CF-104): should the game's text also go to a braille display through the screen reader, for deaf-blind players?** Status: owner-needed, optional, blocks nothing, asked once at gate G3. Default: not built. Tag: PLAN (review).

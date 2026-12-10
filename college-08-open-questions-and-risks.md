@@ -2,6 +2,8 @@
 
 Written 2026-11-13 in the planning session. The decisions already made are in college-00 (CD-1 to CD-17). This file holds what is still open. Session C0.1 carries these items into the game's `spec\OPEN_QUESTIONS` file in its format (ID, question, why it matters, status, answers-by, answer, tag, session), and every session sweeps them (AGENTS.part02.md 3.2.1).
 
+Copied 2026-12-10 (session C0.1b) into `spec\OPEN_QUESTIONS.part05.md` as Q-1000 to Q-1041, in CQ order (CQ-1 is Q-1000, CQ-80 is Q-1041); from now on a session sweeps and answers them there, and this file keeps the risks and the longer text.
+
 Statuses: owner-needed (only the owner can answer), open (a named session answers it), accepted-default (the plan goes on with a recorded default until a session's evidence confirms or breaks it).
 
 ## 1. The owner's one decision
