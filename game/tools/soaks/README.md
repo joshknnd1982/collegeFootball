@@ -52,6 +52,7 @@ Timing and the autosave:
 - `time_save_sx8d.py`: one write of `league.sav` in a league in its draft: 24.4 ms, file 137,909 bytes; 224 saves 5.5 s; the check of the file alone 7.4 ms.
 - `sx14_autosave_time.py`: the autosave of a game in progress: Classic 130 writes, median 0.83 ms, p95 1.08 ms, file 11,011 bytes; rules mode 146 writes, median 0.87 ms, p95 1.20 ms, file 12,516 bytes.
 - `measure_game_time.py fast N [seed]` and `measure_game_time.py ear N [seconds-per-character] [seed]` (new in C0.3): the wall time of N whole simulated games, and the minutes a game takes to hear at a speech speed (Q-1031). Reports go to `work\soaks\measure_game_time_<mode>.txt`.
+- `measure_week_time.py [seasons]` (new in C0.3): the cost of the Franchise's weekly preparation and of a whole regular season on the Franchise test rig, with the rig's stand-in for the player's game: `weekly.prepare` mean 45 ms (slowest 66 ms), 13 ms a store save, about 6.1 s a season of 16 weeks (3 seasons). Report: `work\soaks\measure_week_time.txt`.
 - `run_pytest_s77.py <pytest arguments>`: runs pytest in this folder's environment and prints the tail; used to run one test file by name.
 
 ## Stale: what does not run any more, and why
