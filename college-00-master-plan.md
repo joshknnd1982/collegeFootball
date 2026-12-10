@@ -107,7 +107,7 @@ The owner is needed at seven points only (college-07, "Owner gates"): one decisi
 1. The folder was moved and made safe on 2026-12-10: the NFL game's repository is now the remote `nfl-upstream` with pushing disabled, so nothing can reach it by mistake. The next session (C0.1b) creates the public repository `joshknnd1982/collegeFootball` and pushes for the first time.
 2. One decision is yours and has a legal side: real college players' names in a public repository (college-08, CQ-1). It is asked before the first rosters are pulled, not now.
 3. This is a large project: 66 sessions to version 1.0 as planned. You hear a first college game after 23 of them.
-4. Rules of college football changed in 2026 and change again in 2027 (the playoff grows to 24 teams, eligibility becomes age-based, the season gets 14 weeks). The plan holds such things as data by season, and a yearly upkeep session keeps the game current.
+4. Rules of college football changed in 2026 and change again in 2027 (the playoff grows to 24 teams, eligibility becomes age-based, the season gets 14 weeks; C1.2: the age-based eligibility is already in the 2026-27 rules for the men who choose it, and the 14 weeks fix the start date while the limit stays 12 games). The plan holds such things as data by season, and a yearly upkeep session keeps the game current.
 5. Nothing in this plan was built or tested yet. The facts in college-02 to college-04 were researched once on 2026-11-13; phase CP1 confirms each from its raw source before anything is built on it.
 
 ## 8. The review of 2026-12-10

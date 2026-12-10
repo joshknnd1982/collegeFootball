@@ -140,6 +140,7 @@ Found in the same research pass; every line here is SRC-SECONDARY unless marked,
 - College Football Playoff, 2026 season: still 12, but the automatic places go to the champions of the ACC, the Big Ten, the Big 12 and the SEC and to the highest-ranked champion of the other conferences; Notre Dame has a place when ranked in the top 12.
 - College Football Playoff from the 2027 season: 24 teams (approved 9 November 2026 by the sources found): 19 at-large, the four power-conference champions, the best team of the other conferences; seeds 1 to 8 with a bye; 16 games on campus; the power conferences' championship games end. The Dynasty must hold all three formats, switched by season, and let the player choose one.
 - Lower levels: FCS play-off of 24 teams; Division II 32; Division III 40; NAIA 20 in 2025 (2026 not confirmed).
+- C1.2 (2026-12-10) read all of this section in official pages: spec\COLLEGE_SEASON_RULES_RESEARCH.part01.md and part02.md hold the sourced rules and win where they differ (D-1033). The main corrections: the age-based rule is in the 2026-27 manual (Bylaw 12.6, effective 2026-08-01), the men of today choosing the better rule (D-1034); the transfer window is ten days from the first business day of January (D-1035); "six wins" is FBS wins at least equal to losses, with one FCS win counting (D-1036); the 105 has no aid limit for opted-in schools; the NAIA's 20 is confirmed for 2026. The revenue-sharing cap was not read (UNVERIFIED).
 
 ## 11. What is still not verified
 
