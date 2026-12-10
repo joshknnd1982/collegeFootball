@@ -1,0 +1,86 @@
+NEXT SESSION BLOCK (rewritten WHOLE 2026-12-10 at the end of the review session: the plan is reviewed and added to, the folder is cleaned and the game moved up out of nfl4; the next session is C0.1b, the public repository and the shared rule files)
+
+How to read this block: it is written for any AI coding agent (Claude Code, OpenAI Codex or another); "the agent" is whichever one runs the session. Models are named by tier (AGENTS.part02.md 3.4): Tier 1 cheapest and fastest, Tier 2 everyday, Tier 3 strong, Tier 4 top. Claude Code today: Tier 1 Haiku 5.5, Tier 2 Sonnet 5.5, Tier 3 Opus 5.5, Tier 4 Fable 5.2 (C:\Users\joshk\OneDrive\dev\games\tools\MODEL_GUIDE.md still says Fable 5.1; session C0.1b adds one line about it). Codex: the Codex section of that guide.
+
+WHERE WE ARE
+The game: College Football by Josh Kennedy, an audio game for blind players, being made from NFL Football 4 version 1.1.0 (Python 3.14). Game folder AND top of the Git repository: C:\Users\joshk\OneDrive\dev\games\collegefootball. The program is in game\ there, the spec in spec\, the installer script in release\. The code is still the NFL game's, unchanged: package nfl4, every word says NFL. No college code exists yet.
+The plan, all in that folder:
+  college.md                               the owner's objective and his rules r1 to r14 (his words; edited only at his word)
+  college-00-master-plan.md                START HERE: how each rule is carried out, the decisions CD-1 to CD-17, the phases in short, section 8 = the review of 2026-12-10
+  college-01-nfl4-baseline.md              what the NFL game has; section 0 = the facts of 2026-12-10 (version 1.1.0, the new layout, what was removed, the Git state)
+  college-02-rules-ncaa-vs-nfl.md          college rules against NFL rules, items CR-01 to CR-77
+  college-03-teams-and-data.md             teams of every level, the 2026 conferences, data sources and their terms, real names, section 10 = data the review added
+  college-04-features-cfb27.md             the features, EA Sports College Football 27 as the measure, items CF-01 to CF-114
+  college-05-plays-and-playbooks.md        college plays, tempo, playbooks, calibration, the computer coach's game management
+  college-06-dynasty-mode.md               the Dynasty, items DY-01 to DY-67
+  college-07-phases-and-sessions.md        phases CP0 to CP12, 66 sessions to version 1.0, each with its model and effort; the entry C0.1 says what is done and what is left
+  college-08-open-questions-and-risks.md   open questions and risks; section 6 = added in the review
+State files of the college game: NEXT_PROMPT.txt (this file), PROJECT_STATE.md, SESSION_LOG.md. The NFL game's own state files are a record in nfl-baseline\ (never edited).
+Working material, gitignored, never committed: work\ (the two 2026 rule books as PDF in work\rulebooks\, and the NFL game's kept scripts).
+
+WARNINGS FOR ANY SESSION
+1. The NFL game itself lives in C:\Users\joshk\OneDrive\dev\games\kitchensinc\nfl4 and in https://github.com/joshknnd1982/nfl-football-4-audio-game. A college session NEVER writes to either. Read-only comparisons are allowed.
+2. The only Git remote today is nfl-upstream (the NFL game). Its push address is the text DISABLED_never_push_to_the_NFL_game, it fetches no tags, and master follows no remote branch. Never give it a push address again, never fetch its tags, never push to it. There is no origin until C0.1b creates the college repository.
+3. Local commits exist that are not on GitHub anywhere: d5d60a8 and the plan commit after it (git log). The first push of C0.1b carries them.
+4. Tests pin the words of README.md, CHANGELOG.md, SOUNDS_NOTICE.txt, .github\ISSUE_TEMPLATE\bug_report.md and release\installer_info.txt (game\tests\test_p11_readme.py, test_changelog.py). Change such a text and its test in the same commit.
+5. Tests read some gitignored files of work\ and SKIP in silence when one is missing (work\lift\, work\s81\, work\pause_table_s43.txt, work\make_help_texts_s74a.py, work\make_game_plan_sx8e.py). The suites must keep saying 11 skipped; a higher number means a file was lost (college-08, CQ-74).
+
+THIS SESSION (2026-12-10, Claude Code on Fable 5.2; the owner: analyze the folder, review the plan and add what is missing, clean up the nfl4 folder and prepare it to become the college game)
+  READ: the rule files (rules 0.1 to 0.42), all nine plan files, the renewed copy (it was NFL Football 4 version 1.1.0, commit a763ba5, 52 commits past the 1.0.0 the plan was written against), the 2026 NCAA rule book's text for the new rule items.
+  ADDED TO THE PLAN (41 items, each with a verdict and a session): CF-90 to CF-114, DY-57 to DY-67, CR-73 to CR-77; the computer coach's game management (college-05 section 10); data fields (college-03 section 10); questions CQ-15, CQ-16, CQ-28, CQ-43, CQ-57, CQ-58, CQ-63, CQ-74, CQ-80 and risks R-12 to R-15; session C6.3 split into C6.3a and C6.3b (66 sessions). Rules 0.41 and 0.42 are now in the plan.
+  DONE TO THE FOLDER (the local half of C0.1): the remote made safe (warning 2); the 34 NFL version tags deleted in this copy; the NFL state files moved to nfl-baseline\ with a README (commit d5d60a8); 57 built NFL installer, zip and checksum files (233 MB) and the old work\ folder (10,596 files, 1,197 MB) sent to the Windows Recycle Bin, after a slim work\ was kept (1,416 files: every loose script, the session folders' scripts, lift\, s81\, radio\, the pause table, the rule books); the empty folders 32, 64, clone, .claude and the cache folders deleted; everything moved up one level out of nfl4\; the plan and state files committed locally. Before anything was removed, work\, original\, extracted\ and observations\ were compared file by file (path and size) with the NFL game's own folder: identical. Three old builds that the NFL folder lacks are assets of the NFL repository's releases.
+  CHECKS: the full 64-bit suite before any change: 7,205 passed, 11 skipped. After everything, from game\ in the new place: 64-bit 7,205 passed, 11 skipped, 0 failed (8 min 52 s); 32-bit 7,205 passed, 11 skipped, 0 failed (13 min 21 s).
+  NOT RUN: the stand-alone tests (audio alone, real engines alone, random bytes); no build, no installer; the game was not started; sync_playbooks.py --check.
+  NOT DONE (left for C0.1b): everything under "What the next session does".
+  LEFT OVER: one empty folder, C:\Users\joshk\OneDrive\dev\games\collegefootball\nfl4 (inside it only an empty folder named game). A running program held it open. It holds no file; delete it first thing.
+
+Decisions made automatically this session (each can be overturned in a sentence; full text in college-00-master-plan.md sections 5 and 8):
+  - CD-12 amended: college decisions are numbered from D-1000 and college questions from Q-1000 in the inherited spec files (the NFL game is at D-253 and Q-104 now, so D-300 was too close).
+  - CD-16 amended: the rule that the college game is made from nfl4 at the owner's word becomes the next free rule number in AGENTS.part03.md (0.43 as things stand); that file exists already.
+  - The public repository, the new README and every change to files all games share were left to their own session, because the first is a public step and the others touch every game.
+  - Removed files went to the Recycle Bin, not deleted for good.
+  - The NFL game's Git history is kept (CD-2); the README, CHANGELOG and the game's code were not touched.
+  - Verdicts worth knowing: a braille display is not built unless the owner asks (CF-104, CQ-80); a "running clock" in a rout is not offered because the college book forbids it, shortened quarters by agreement are (CR-76); the game never invents trouble off the field for a named person (DY-67).
+
+Owner-needed (one at a time; the recommended answer first):
+  1. Nothing is needed to start C0.1b. Pasting the prompt below is the word to create the public repository joshknnd1982/collegeFootball (your rules r8 and r12 in college.md order it).
+  2. Not now, but before session C4.2 pulls the first rosters (question CQ-1, college-08): real college players' names in the public repository. Recommended: yes, as your rules 0.19, 0.32 and r13 say, with the four safeguards (the players in a separate data file, a made-up-rosters option, removal on request, facts only). The other choice: made-up players in the repository, and each player's own copy fetches the real rosters when he asks.
+  3. Optional, in session C1.2: a free API key for CollegeFootballData (a sign-up only you can do).
+  4. Optional, at the first listening (G3): whether you want braille display output (CQ-80). Recommended: no for version 1.0; speech is the game.
+  5. When you like: empty the Windows Recycle Bin (about 1.4 GB of old NFL build and scratch files are in it; the same files are in the NFL game's folder).
+
+WHAT THE NEXT SESSION DOES
+CP0, session C0.1b: the public repository and the shared files. Its list is in college-07-phases-and-sessions.md under C0.1, the line that starts "LEFT, as session C0.1b". In short:
+  1. Delete the empty folder nfl4 (see LEFT OVER). Check git status is clean and git remote -v shows only nfl-upstream with the disabled push address.
+  2. A truthful front for the repository, in one commit with the tests that pin it: a new README.md (what the game is, that it is in development and today still plays as NFL Football 4, the attribution, the trademark and names notices, the truthful sounds note, the links rule 0.39 asks for), CHANGELOG.md with "## Unreleased" for the college game (the NFL game's changelog kept as an archive file), a new PLAYTEST_LIST.md. Both suites after it.
+  3. Create the PUBLIC repository joshknnd1982/collegeFootball with gh repo create, add it as origin, push master, check the page is public and the remote tip equals the local commit (rule 0.35). Before the push: git status, the .gitignore, and a search that no original program file, nothing from work\, no token and nothing private is tracked.
+  4. Make C:\Users\joshk\OneDrive\dev\games\tools\sync_playbooks.py reach this folder (today it walks only games\kitchensinc); run it; its --check must pass.
+  5. In the master folder C:\Users\joshk\OneDrive\dev: the short rule of decision CD-16 as the next free number in AGENTS.part03.md, named in AGENTS.md where needed; one line in games\tools\MODEL_GUIDE.md's observed results (Tier 4 is Fable 5.2; a plan review and a folder clean-up need Tier 2 or 3, not Tier 4); the lessons below into the master fixesforgames; then the sync.
+  6. Copy decisions CD-1 to CD-17 into spec\DECISIONS (last part, from D-1000) and the open CQ items into spec\OPEN_QUESTIONS (last part, from Q-1000), in those files' formats.
+  7. Commit, push, check; rewrite this file whole for C0.2.
+After it: C0.2 (the game's own name: package cfb, "College Football", its own per-user folder and installer ID; Tier 2, effort high), then C0.3 (the baseline measured; Tier 2, effort medium), then CP1, the research.
+
+MODEL AND EFFORT FOR C0.1b
+  - Model: Tier 2 (Claude Code: Sonnet 5.5). Reason: the steps are mechanical and each can be checked by a command.
+  - Effort: high. Reason: one step is public (the new repository) and two touch files every game shares (the master rule files and sync_playbooks.py), so a slip costs more than usual.
+  - Tier 4 (Fable 5.2) is more than this project's build sessions need; do not use it for C0.1b.
+Set the model and the effort in the agent's own controls (Claude Code: the app's model menu and effort control; Codex: /model and model_reasoning_effort). Start a fresh session (Claude Code: /clear or a new session; Codex: /new); the entry files load again.
+
+LESSONS OF THIS SESSION FOR THE MASTER fixesforgames (C0.1b writes each as an entry with its Check; they exist only here until then)
+  a. A game folder copied from another game keeps that game's remote, its upstream branch and its tags. Before the first commit: rename the remote, set its push address to a text that is no address, set remote.<name>.tagOpt to --no-tags, unset the branch's upstream, delete the local tags. Check: git push --dry-run fails; git tag lists nothing.
+  b. A copy can be renewed after the plan was written. A session that builds on a copy measures it first (version in the code, git log, counts) and compares with the plan's baseline.
+  c. Before removing scratch or build files from a copy, compare them with the other copy by path and size, and send them to the Recycle Bin (SHFileOperation with undo), never delete for good.
+  d. A folder that some running program holds open cannot be renamed or moved, and no tool names the holder when it is not a file handle or a working directory. Move the folder's contents instead and delete the empty shell in a later session. Find a holder that uses the folder as its working directory by reading each process's current directory.
+  e. Tests that read gitignored working files skip in silence when the files are gone. After slimming a work folder, the suites' skipped count must be the same as before.
+  f. Run a suite with PYTHONDONTWRITEBYTECODE=1 and -p no:cacheprovider when the folder is about to be moved or committed: no cache folders to clean, same results.
+  g. A README or changelog that tests pin cannot be replaced alone: the text and its tests change in one commit.
+
+HOW TO RUN THINGS (today; until C0.2 renames them)
+The full paragraph is "How to run things" in C:\Users\joshk\OneDrive\dev\games\collegefootball\nfl-baseline\NEXT_PROMPT.txt; read "the nfl4 folder" there as this folder. What ran today, with C:\Users\joshk\OneDrive\dev\games\collegefootball\game as the working directory and PYTHONHASHSEED=0:
+  C:\Users\joshk\.kitchensinc-venvs\nfl4-64\Scripts\python.exe -m pytest -q -n 12 --timeout=1200 -p no:cacheprovider -k "not test_damaged_player_file_falls_back_to_the_original"     (about 9 minutes)
+  C:\Users\joshk\.kitchensinc-venvs\nfl4-32\Scripts\python.exe -m pytest -q -n 8 --timeout=1200 -p no:cacheprovider -k "not test_damaged_player_file_falls_back_to_the_original"      (about 13 minutes)
+One suite at a time, in the background, waiting for its notice. The two test environments have no installed copy of the game: pytest finds the package through pythonpath = ["src"] in game\pyproject.toml, so the tests always run this folder's code. Every text file of the repository is LF. Edit scripts and commit messages are written to a file with the file-writing tool (git commit -F), never through a shell heredoc.
+
+Prompt for the next session (C0.1b; paste it as the first message; it works in any agent):
+
+Follow AGENTS.md and the rule parts it names (an agent that did not load AGENTS.part01.md, AGENTS.part02.md and AGENTS.part03.md reads them in full first). Game: collegefootball. Folder: C:\Users\joshk\OneDrive\dev\games\collegefootball (it is the game folder and the top of the Git repository; the program is in game\). First read NEXT_PROMPT.txt, PROJECT_STATE.md, college.md and college-00-master-plan.md in that folder in full, then section 0 of college-01-nfl4-baseline.md, the entry "C0.1" with the section "What every session does" in college-07-phases-and-sessions.md, section 6 of college-08-open-questions-and-risks.md, and playbook-3-release-platforms.md section 8.3 (GitHub). Run phase CP0, session C0.1b: the public repository and the shared files. Before anything else run git status and git remote -v: the only remote must be nfl-upstream with the push address DISABLED_never_push_to_the_NFL_game; never push to it, never fetch its tags, and never touch C:\Users\joshk\OneDrive\dev\games\kitchensinc\nfl4. Then do the seven steps under "What the next session does" in NEXT_PROMPT.txt, in that order: delete the empty leftover folder nfl4; write the new README.md, CHANGELOG.md and PLAYTEST_LIST.md together with the tests that pin today's texts, in one commit, and run both test suites (64-bit, then 32-bit, one at a time, as NEXT_PROMPT.txt says under "How to run things"; they must say 7,205 passed and 11 skipped or you explain every difference); create the PUBLIC repository joshknnd1982/collegeFootball with gh (my rules r8 and r12 in college.md and this prompt are the approval; ask nothing), add it as origin, push master and check that the repository is public and the remote tip equals the local commit, after checking that nothing private, no original program file and nothing from work\ is tracked; make games\tools\sync_playbooks.py reach this folder; add the rule of decision CD-16 to the master rule files in C:\Users\joshk\OneDrive\dev as the next free rule number in AGENTS.part03.md, add one line to games\tools\MODEL_GUIDE.md's observed results, write the lessons a to g of NEXT_PROMPT.txt into the master fixesforgames, and run the sync; copy the decisions CD-1 to CD-17 into the spec's DECISIONS from D-1000 and the open questions of college-08 into the spec's OPEN_QUESTIONS from Q-1000. Change no code of the game in this session; the rename to College Football is session C0.2. Use absolute paths; write edit scripts and commit messages with your file-writing tool. Say what was and was not run. Do only this session, then rewrite NEXT_PROMPT.txt whole for C0.2 with its model and effort, and give me the next session block.
