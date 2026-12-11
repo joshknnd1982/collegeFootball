@@ -121,7 +121,7 @@ The stages, in order. Each is a place in the weekly flow with its own menu items
 - DY-42 The lower levels' own play-offs when their level is built (FCS 24 teams in 1.0).
 - DY-43 Awards: the weekly Heisman watch, the finalists and the ceremony; every award of college-03 section 6.3 by a stat-and-team model; All-American and All-Conference teams; freshman honours; coach of the year.
 - DY-44 History: every season of the dynasty (records, champions, poll finishes, award winners, the class ranks), the school's and the conference's record book for a game, a season and a career, the rivalry series and where each trophy is, the coach's career, the drafted players.
-- DY-45 The weekly radio show (CF-62): the crew previews the player's game, names the top games of the week, reads the poll and the Heisman watch; scores from the other games at the breaks and at halftime of the player's game (the other games are simulated to that point first, so the scores are true).
+- DY-45 The weekly radio show (CF-62): the crew previews the player's game, names the top games of the week, reads the poll and the Heisman watch; scores from the other games at the breaks and at halftime of the player's game (the other games are simulated to that point first, so the scores are true). C1.4: the real calls read the other scores at the breaks and the half, the conference first, then the ranked teams, and the station's post-game named the next opponent and the kick-off time (`spec/RADIO_COLLEGE_FOOTBALL_STYLE.md` sections 3 and 7).
 
 ## 9. Conferences and schedules
 
