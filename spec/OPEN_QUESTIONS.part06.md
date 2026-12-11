@@ -43,3 +43,17 @@ Session C1.6 (2026-12-11), the audit and the freeze; the sweep of Q-1000 to Q-10
 - Owner-needed and blocking nothing now: Q-1000 (gate G1, before C4.2), Q-1002 (the listening gates), Q-1041 (gate G3).
 - Accepted defaults kept: Q-1005, Q-1006, Q-1008, Q-1012, Q-1013, Q-1016, Q-1017, Q-1021, Q-1026, Q-1027, Q-1028, Q-1029, Q-1035, Q-1036, Q-1039, Q-1042, Q-1044; asked on GitHub: Q-1045, Q-1046; the other nineteen are answered.
 - No new question: every choice the audit made is technical and recorded in D-1056 to D-1060.
+
+- **Q-1047 Two players at one keyboard: how does one coach's play call stay secret from the other?** Why: both coaches hear the same speakers or headphones, so the second coach hears the first coach pick his play, and a game between two people is no contest (CF-92, DY-55, architecture section 8.3). Status: asked-on-github: issue 2, https://github.com/joshknnd1982/collegeFootball/issues/2 (label `question`), asked 2026-12-11 in C2.1, question 1, with the present plan first. Default until a player answers (D-1069): before each call the game asks the other coach to take off his headphones or step away and says when he may listen again; a chosen play is confirmed only with "called". The other choices offered: the play menus not read aloud in a two-player game (a play picked by its number from the plays guide), or both as a setting. Answers-by: C2.4a designs it with the answers; C7.11 builds it. Tag: PLAN. Session: C2.1.
+- **Q-1048 Two players at one keyboard: whose time out is the T key?** Why: in a one-player game T always calls the player's own time out (rules 0.22, 0.42); with two coaches the game must know whose it is (CF-92, DY-55). Status: asked-on-github: issue 2, https://github.com/joshknnd1982/collegeFootball/issues/2, asked 2026-12-11 in C2.1, question 2, with the present plan first. Default until a player answers (D-1069): the coach whose menu is open; while the ball is live, a T belongs to the coach who pressed it during his own call and is called when the play ends. The other choice offered: a time-out key for each coach. Answers-by: C2.4a; C7.11 builds it. Tag: PLAN. Session: C2.1.
+
+Session C2.1 (2026-12-11), the architecture; the sweep of Q-1000 to Q-1048 (listed by a script, `work\c15\list_questions.py`):
+
+- Read first (rule 0.41): issue 1 of the college repository (Q-1045, Q-1046) had no comment by 2026-12-11; its defaults stand.
+- Answered: Q-1039 (fixes carried by hand between the two games, confirmed; a carried fix names the renamed rules file in both games, D-1062).
+- Settled further: Q-1040's rest leaves in C3.1, step 7 of the architecture's order (D-1063); Q-1032's nine engine steps are the ones listen mode and two players change (D-1069, D-1070).
+- Asked on GitHub (rule 0.41): Q-1047 and Q-1048, in issue 2, https://github.com/joshknnd1982/collegeFootball/issues/2, each with the present plan first; nothing waits on them.
+- Still open, each with its session: Q-1022 (C2.3), Q-1025 (C2.4b), Q-1034 (C2.6); partly answered: Q-1024 (C2.5), Q-1031 (C2.4a), Q-1040 (C3.1).
+- Owner-needed and blocking nothing now: Q-1000 (gate G1, before C4.2), Q-1002 (the listening gates), Q-1041 (gate G3).
+- Accepted defaults kept: Q-1005, Q-1006, Q-1008, Q-1012, Q-1013, Q-1016, Q-1017, Q-1021, Q-1026, Q-1027, Q-1028, Q-1029, Q-1035, Q-1036, Q-1042, Q-1044; asked on GitHub: Q-1045, Q-1046, Q-1047, Q-1048; the other twenty are answered.
+- Every choice of this session's decisions that a player could make is asked (Q-1047, Q-1048); the rest are technical and recorded in D-1061 to D-1071.

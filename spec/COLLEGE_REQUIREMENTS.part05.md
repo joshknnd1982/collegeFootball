@@ -111,9 +111,9 @@ Still unverified, each with the session that settles it (no work waits for any; 
 - Players' rules (SEASON, D-1034): the old four-game redshirt rule and the medical hardship year's conditions for the men who keep the old clock (C2.4c).
 - Radio (RADIO s1): no named rivalry game and no big-network call after 2015 were found; the crew's rivalry and atmosphere lines rest on the five calls (C2.6, C6.1).
 
-## 11. The open questions Q-1000 to Q-1046, and what each means for the requirements
+## 11. The open questions Q-1000 to Q-1048, and what each means for the requirements
 
-Listed by a script from `spec\OPEN_QUESTIONS.part05.md` and `part06.md` on 2026-12-11 (47 items, none missing, none twice). No item waits on any of them: each open one has a default and a session.
+Listed by a script from `spec\OPEN_QUESTIONS.part05.md` and `part06.md` on 2026-12-11 (47 items, none missing, none twice); C2.1 added Q-1047 and Q-1048 and answered Q-1039. No item waits on any of them: each open one has a default and a session.
 
 Owner-needed (asked at their gates, one at a time):
 - Q-1000 Real college players' names in the public repository: gate G1, before C4.2. Until then the roster work builds with the four safeguards (D-1007).
@@ -128,19 +128,20 @@ Open, with the session that answers them:
 Partly answered, the rest with its session:
 - Q-1024 The speed of a week with hundreds of games and the save's size: the baseline measured in C0.3; C2.5 sets the budget (DY-52, DY-53).
 - Q-1031 How long a game takes to hear, and the target: measured in C0.3; C2.4a sets the targets (CF-94, DY-72).
-- Q-1040 The tests that read gitignored files: the generators moved in C0.3; the rest leave with Classic in C3.1.
+- Q-1040 The tests that read gitignored files: the generators moved in C0.3; the rest leave with Classic in C3.1 (step 7 of the architecture's order, D-1063).
 
 Accepted defaults, each confirmed or changed by its session:
 - Q-1005 The hash marks' effect: a small make-rate effect (CR-47), C2.2. Q-1006 Replay at the lower levels: everywhere by default, the junior colleges without a booth (C2.2, C12.4). Q-1008 The ball's hash as state: for kicks, tries and overtime only (CR-77), C2.2.
 - Q-1012 Coordinators and team styles from the schools' pages: C4.4. Q-1013 Depth charts below the FBS from the staff model: C4.3. Q-1016 Real past champions after 1.0: C12.6. Q-1017 Names respelled by rule, the schools' guides and the customize file: C2.5 (CF-125).
 - Q-1021 The timed option pitch and kick, off by default: C5.5 and the owner's ear at G4 (CF-73). Q-1026 The 2027 changes enter a running dynasty as data, with a freeze option: C2.4a. Q-1027 The polls named "the media poll" and "the coaches poll": C2.4e. Q-1028 No real portal list as a start: C2.4d (DY-15). Q-1029 No play over the internet in 1.0: C2.4a (DY-56).
-- Q-1035 The band and drumline as slots only: C2.6 (CF-86). Q-1036 All sound cues off by default: C2.6 and G4 (CF-101). Q-1039 Fixes carried by hand between the two games: C2.1. Q-1042 The book's silences: C2.2 and C3.9. Q-1044 Play concepts with no allowed source stay out: C2.3, and each is settled before C8.1 (D-1059).
+- Q-1035 The band and drumline as slots only: C2.6 (CF-86). Q-1036 All sound cues off by default: C2.6 and G4 (CF-101). Q-1042 The book's silences: C2.2 and C3.9. Q-1044 Play concepts with no allowed source stay out: C2.3, and each is settled before C8.1 (D-1059).
 
 Asked on GitHub, each keeping its default until a player answers (rule 0.41; issue 1, https://github.com/joshknnd1982/collegeFootball/issues/1, asked in C1.6, D-1057):
 - Q-1045 A neutral crew by default (D-1052); C2.6 designs it and reads the answers.
 - Q-1046 (new, C1.5) A kept T charged when the play itself stopped the clock: charged, as in the NFL game (D-1054); C3.2 builds and tests the default and reads the answers.
+- Q-1047 and Q-1048 (new, C2.1; https://github.com/joshknnd1982/collegeFootball/issues/2) How a call stays secret when two people play at one keyboard, and whose time out T is then: the other coach steps away and a call is confirmed only as "called", and T is the time out of the coach whose menu is open (D-1069); C2.4a designs and C7.11 builds with the answers (CF-92, DY-55).
 
-Answered (the requirements already use the answers): Q-1001 and Q-1043 (no CollegeFootballData key for now: CF-121 uses published rates), Q-1003 (one rulebook for every level, the CCCAA unverified), Q-1004, Q-1007, Q-1009 (rules, C1.1), Q-1010, Q-1011, Q-1014, Q-1015, Q-1018, Q-1030 (teams and the season, C1.2), Q-1019 (the model's features, C1.3a), Q-1020, Q-1023 (data, C1.3b), Q-1032 (the base's two players, box score and version check, C0.3), Q-1033 (the radio, C1.4), Q-1037, Q-1038 (the copy and the tools, CP0).
+Answered (the requirements already use the answers): Q-1039 (fixes carried by hand between the two games, confirmed in C2.1), Q-1001 and Q-1043 (no CollegeFootballData key for now: CF-121 uses published rates), Q-1003 (one rulebook for every level, the CCCAA unverified), Q-1004, Q-1007, Q-1009 (rules, C1.1), Q-1010, Q-1011, Q-1014, Q-1015, Q-1018, Q-1030 (teams and the season, C1.2), Q-1019 (the model's features, C1.3a), Q-1020, Q-1023 (data, C1.3b), Q-1032 (the base's two players, box score and version check, C0.3), Q-1033 (the radio, C1.4), Q-1037, Q-1038 (the copy and the tools, CP0).
 
 Every question here that a player can answer is on GitHub (Q-1045, Q-1046); a new one is asked in the session that finds it (rule 0.41, D-1057).
 
@@ -150,4 +151,4 @@ Every question here that a player can answer is on GitHub (Q-1045, Q-1046); a ne
 - CF: 125 items: IN 1.0 111, OPTIONAL 3, LATER 5, NOT BUILT 6. (the features)
 - DY: 72 items: IN 1.0 69, OPTIONAL 0, LATER 2, NOT BUILT 1. (the Dynasty)
 - All: 309 items.
-- IN 1.0 and OPTIONAL items by the test build that first carries them: 0.1.0 122, 0.2.0 47, 0.3.0 34, 0.5.0 85.
+- IN 1.0 and OPTIONAL items by the test build that first carries them: 0.1.0 122, 0.2.0 46, 0.3.0 34, 0.5.0 86.
