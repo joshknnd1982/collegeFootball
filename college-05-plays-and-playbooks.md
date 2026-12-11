@@ -2,6 +2,8 @@
 
 Written 2026-11-13 in the planning session. This is the plan for the plays, not the research itself: session C1.3b (college-07) does the research from coaching sources and the model game's playbook lists and writes `spec\COLLEGE_PLAYS_RESEARCH.md`; C2.3 designs; phase CP5 builds.
 
+Status 2026-12-11 (C1.3b done): the research is `spec\COLLEGE_PLAYS_RESEARCH.part01.md` to `part03.md` (D-1045), the authority on college plays for C2.3. The notes marked "C1.3b:" below correct this plan from it.
+
 ## 1. What the rules ask
 
 - r6: replace NFL plays with college football plays.
@@ -31,18 +33,21 @@ Each line is a family to research in full in C1.3b, with its real variants, tagg
 - Spread option: zone read, read option with a bubble or arrow behind it, inverted veer (power read), the speed option, the shovel option, the triple option from the shotgun.
 - The pistol's version of all of these.
 - The NFL game has `option_play` and an "Option" style; college needs the whole family with the three-way decision modelled: who the defense's read man takes decides give, keep or pitch.
+- C1.3b: research sections 2.1 to 2.4 and 2.10. Every form above is studied. The model's coin-flip reads become reads of one named defender (the dive key, then the pitch key), with the defense's call (squeeze, scrape, slow play, mesh charge, assignment) moving him (D-1048). No cut block outside the tackle box (RB26 9-1-6), so the option model must not assume the perimeter men are cut. The trap and load options are UNVERIFIED as plays of their own. The academies run on 83 to 89 percent of plays (research 7.4).
 
 ### 3.2 Run-pass options
 
 - First-level, second-level and third-level reads: the quarterback gives the ball or throws by what one named defender does.
 - Why college has more: linemen may be 3 yards downfield on a pass (CR-53; the NFL allows 1). The play model's success and its "ineligible downfield" foul rate both follow that.
 - The common pairs: inside zone with a bubble screen, with a slant or a glance route, with a stick route; power with a pop pass; the run with a "now" screen.
+- C1.3b: research 2.5. Wikipedia dates the college rule that allows three yards to 2009. The pairs are mapped to the catalog: the arrow route, the counter with a bubble and the pass-pass option are NEW. The pop pass and the three levels of read are UNVERIFIED (no allowed source); C2.3 keeps the read as "which defender" only.
 
 ### 3.3 Tempo
 
 - No-huddle as the normal way to play for many teams; the hurry-up; the "check with me" look at the sideline (the offense lines up, the play is changed from the sideline); the freeze or hard count; sugar huddle.
 - What tempo does in a simulation: less time off the clock a play, more plays a game, a defense that cannot substitute (tired men, fewer special packages), a higher chance of a defensive substitution foul or a busted coverage, and a tired offense too when drives fail fast.
 - The NFL game has O for formation and tempo. C2.3 designs tempo as a standing choice (huddle, no-huddle, hurry-up, slow it down) that stays until changed, said in one word in the play menu's prompt.
+- C1.3b: research 2.6. The four standing choices hold. The sideline look is a VARIANT of no-huddle, and the hard count is SRC-SECONDARY. The names "check with me", sugar huddle and muddle huddle are UNVERIFIED: C2.3 folds them into the no-huddle or leaves them out (Q-1044). In college the defense may match a substitution all game; the NFL holds the snap for it only before the two-minute warning (NFL26 5-2-10).
 
 ### 3.4 Spread and passing systems
 
@@ -50,12 +55,14 @@ Each line is a family to research in full in C1.3b, with its real variants, tagg
 - Screens of every kind: bubble, tunnel, slip, jailbreak, the swing.
 - The quarterback as a runner by design: draw, power, counter, sweep. (The NFL game has QB runs: `qb_runs.py`.)
 - Unbalanced lines, tackle-over, the swinging gate on a try, heavy sets with extra linemen (legal by number rules: CR-60).
+- C1.3b: research 2.7 to 2.9. The systems are studied as styles. The veer and shoot's details are UNVERIFIED. The slip screen is NEW. A lineman numbered 50 to 79 can never report eligible in college (RB26 7-3-3-c, unlike NFL26 5-3-1), so an unbalanced line adds blockers, never a receiver.
 
 ### 3.5 Trick plays and special plays
 
 - The flea flicker, the double pass, the reverse and double reverse, the halfback pass, the hook and lateral, the Statue of Liberty, the fumblerooski's legal cousins, the "Philly special" kind of reverse pass, the wildcat package.
 - Fake punts and fake field goals (the NFL game has them), the swinging gate, the muddle huddle on a try.
 - The late laterals on the last play of a game.
+- C1.3b: research 4.5. Never built, because the college book bars them: the fumblerooski (RB26 7-1-7), the hide-out and fake substitution (9-2-2-b), the fake kneel (4-1-3-o) and the fake slide (4-1-3-r). The muddle huddle is UNVERIFIED. The tackle-eligible pass and the lineman-around are NEW and of low value. The wildcat with a defensive tackle is a VARIANT.
 
 ### 3.6 Defense
 
@@ -64,12 +71,14 @@ Each line is a family to research in full in C1.3b, with its real variants, tagg
 - Pressures: zone blitzes, simulated pressures (four rush but not the usual four), corner and safety blitzes, stunts and twists.
 - Option defense as calls of their own: who takes the dive, the quarterback and the pitch (assignment football); "squeeze and scrape" against the zone read.
 - Tempo defense: a simple call the defense can always get lined up in.
+- C1.3b: research section 3. The 4-2-5 is a base front (NEW); the 3-3-5 is NEW; the 3-2-6 is a VARIANT of the dime. "Tite" and "mint" as one front has one source only. "Cover 7" is dropped as a name. Cover 9 needs a source or is dropped. The run-first or pass-first rule for the conflict defender and the tempo check are NEW.
 
 ### 3.7 Special teams
 
 - The college kickoff (CR-36 to CR-40): deep, squib, sky kick, the pooch to the corner, onside kicks of several kinds, and on the return side the fair catch for the 25 (CR-38).
 - The punt: the spread or "shield" punt formation, rugby-style rollout punts (very common in college), the coffin corner, the pooch punt by the quarterback, and the punt block or return call on the other side.
 - The fair-catch kick (CR-35).
+- C1.3b: research section 4. The inherited catalog leaves out the sky kick, the surprise onside kick and the kick-off fair catch for NFL reasons that do not hold in college (D-1050). The spread punt and the shield punt are one punt with a protection setting. A punt's touchback is at the 20 (RB26 8-6-2). A missed field goal returns to the previous spot (RB26 8-4-2-b-1); in the NFL it is the spot of the kick (NFL26 11-4-2).
 
 ## 4. Before the snap (features CF-69 to CF-72)
 
@@ -81,6 +90,7 @@ Each line is a family to research in full in C1.3b, with its real variants, tagg
 ## 5. Playbooks
 
 - One style playbook for each real system (CF-66): on offense air raid, fast spread, multiple, flexbone option, pistol, power spread, pro style, run and shoot, spread, spread option, veer and shoot, wing-T; on defense the families of 3.6 played as man, man pressure, shell, zone, zone pressure or multiple. The NFL game's seven styles become about twelve offensive and about ten defensive ones.
+- C1.3b correction (research 5.1 and 5.2, D-1049): the model game's eleven offensive styles have an "option" style and no wing-T and no wishbone. This game takes thirteen: the eleven (its own name for the fast-tempo spread), the wing-T and the wishbone. A team's defense is two values: a front family (4-3, 3-4, 4-2-5, 3-3-5, 3-2-6, with tite and three-high forms) and a coverage style (man, man pressure, two-deep shell, zone, zone pressure, multiple), not "about ten" styles.
 - Every team is mapped to an offensive and a defensive style from researched facts about what its coordinators run (college-03 section 4.4), in a data file (`team_styles.txt` exists in the NFL game). A team's playbook is its style's plays plus the formations that team is known for.
 - The player may take any playbook for his team, and in a dynasty the playbook follows the coordinators he hires.
 - Scheme fit: a roster recruited for one system plays another less well (a pocket passer in an option offense). C2.3 and C2.4c design this as one modest number per unit, never a hidden penalty: the depth chart says "fits your offense" or "does not".
@@ -90,6 +100,7 @@ Each line is a family to research in full in C1.3b, with its real variants, tagg
 
 - The NFL game's models were fitted to public NFL play-by-play data. College football is a different game in its numbers: more plays a game, more points, more big plays, more turnovers by young quarterbacks, a far wider gap between the best and the worst team, worse kicking (shorter field-goal range, more misses, more missed extra points even from the 3), more penalties, and option teams that live on four yards a carry.
 - Source: public college play-by-play data. CollegeFootballData's play-by-play is the known free source (its terms allow analysis and private caching: college-03 section 4.2; the calibration publishes only the fitted numbers, never the data). C1.3b names the tables, the seasons and the size, and what a free key allows.
+- C1.3b (research section 7, D-1046): free copies of college play-by-play exist (FBS and FCS, ESPN's feed from 2004, CollegeFootballData's from 2014, the NCAA site's from 2013), but each carries its source's bar on collecting or re-publishing, so none is used. The clean route is CollegeFootballData with the owner's own key (raw plays from 2001; 1,000 calls a month), asked again as Q-1043. Division II, Division III and the NAIA have no public play-by-play: their numbers are scaled from FCS and the game says so. No national averages were collected from an allowed site. Without a key, C5.4 fits the published rates and states its defaults.
 - Targets to fit, per level where the data reaches: plays a game, points a game, yards a play by play type, completion rate, sack rate, interception and fumble rates, explosive-play rate, third-down and fourth-down conversion by distance, field-goal make rate by distance, punt net yards, kickoff return and touchback and fair-catch shares, penalties a game by kind, and the spread of scores between unequal teams.
 - The talent gap: the models take both units' ratings; a top-five team against an FCS team must usually win by 40, and sometimes lose. C5.4 fits the "mismatch curve" on real results between rated tiers; this matters more than any single play number, because a dynasty is mostly unequal games.
 - The method is the NFL game's: a probe script that prints every model number beside its target, sweeps in parallel, 10,000-game measurements, and a fresh reviewer who measures the distributions, not only the means (MODEL_GUIDE observed results, SX.10b and SX.8b).
@@ -107,7 +118,7 @@ The triple option is the one college play where the quarterback's choice is the 
 
 ## 9. Sessions that carry this file
 
-- C1.3b: research of college plays and of the model game's playbook families.
+- C1.3b: research of college plays and of the model game's playbook families. Done 2026-12-11.
 - C2.3: design (catalog additions, option and run-pass-option models, tempo, pre-snap menus and keys, playbook styles, scheme fit, calibration plan).
 - CP5 (C5.1 to C5.6): the catalog and models, tempo and pre-snap, playbooks and team styles, calibration, the optional pitch, descriptions and the guide.
 - Model and effort for each: college-07.
@@ -126,6 +137,7 @@ The plan named the computer's play calling by style (section 5) but not its deci
 - Penalties: accept or decline by the down, the distance and the clock, with college's yardages (CR-49 to CR-55).
 - A rout: when the computer's coach puts in his backups, and when he agrees to shorten the game (CR-76).
 - The same tables answer the player's W key and "suggest a play" (CF-74), so the game never recommends by NFL habits.
+- C1.3b (research 7.2, Q-1023 answered): FBS teams tried 25.4 percent of fourth downs in 2024 and made 53.1 percent of the tries; the share tried rose from 20.0 percent in 2016. They went for two 493 times in 2024 and made 45.8 percent. No open data on clock decisions exists. An open fourth-down model (cfb4th, MIT) gives the structure: field position, distance, score and time.
 
 ### 10.2 Tempo and substitution
 
