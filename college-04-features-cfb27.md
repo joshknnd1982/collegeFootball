@@ -2,6 +2,8 @@
 
 Written 2026-11-13 in the planning session. First research pass. Session C1.3a (college-07) reads EA's own pages again, in full, and writes `spec\CFB27_FEATURE_RESEARCH.md`; this file is what the plan is built on until then.
 
+STATUS 2026-12-11, C1.3a DONE: EA's pages were read again in full, by a person in a browser, with no copy kept (D-1042), and every feature has its verdict in `spec\CFB27_FEATURE_RESEARCH.part01.md` and `part02.md`, which are now the authority for verdicts (D-1043). No verdict of CF-01 to CF-114 moved; CF-34 and CF-42 are corrected; many items are widened with the model's concepts (research part 2 section 10); new items CF-115 to CF-119 are in section 12 below. Section 9 is answered (Q-1019).
+
 ## How to read this file
 
 - Rule r3: the game must have as many of the features of EA Sports College Football 27 as possible. The standing rule 0.20 says the same for plays.
@@ -14,8 +16,8 @@ Written 2026-11-13 in the planning session. First research pass. Session C1.3a (
 ## 1. Basic facts of the model
 
 - Released 9 July 2026 for PlayStation 5, Xbox Series X and S, and for the first time PC (SRC-OFFICIAL, [FAQ], [WELCOME]).
-- 138 playable teams: every FBS school of 2026, with North Dakota State and Sacramento State new (SRC-OFFICIAL, [DYN], [RATINGS]). FCS schools appear to be generic stand-ins, not real schools (UNVERIFIED).
-- Its modes: Play Now, Dynasty (alone or online with up to 32 people, up to 30 seasons), a single-player career from high school to the draft, a ranked online ladder, a card-collecting online mode, a mascot game, practice and skills training, and a create-a-school tool (SRC-OFFICIAL, [FAQ]).
+- 138 playable teams: every FBS school of 2026, with North Dakota State and Sacramento State new (SRC-OFFICIAL, [DYN], [RATINGS]). FCS schools appear to be generic stand-ins, not real schools (UNVERIFIED). C1.3a: the 138 are the FBS programs ("all 138 FBS programs", [ABLE]; the ratings table holds only FBS schools, [RATINGS]); whether its FCS opponents are generic is not stated on any EA page read.
+- Its modes: Play Now, Dynasty (alone or online with up to 32 people, up to 30 seasons), a single-player career from high school to the draft, a ranked online ladder, a card-collecting online mode, a mascot game, practice and skills training, and a create-a-school tool (SRC-OFFICIAL, [FAQ]). C1.3a: the FAQ does not name create-a-school; the model's created schools are made on a web site and imported ([DYN]). Paid progression was removed from the career and the online dynasty on 2026-07-11 ([TU-JUL]); a mobile card game also launched ([LAUNCH]).
 - EA says more than 1,500 new plays and more than 300 real coaches (SRC-OFFICIAL, [LAUNCH]).
 
 Where this game goes further than the model: rule r7 asks for all U.S. college teams, so the FCS schools are real here, and the lower levels follow (college-03).
@@ -74,7 +76,7 @@ The design is in college-06. This is the list to cover.
 - CF-31 Actions that cost hours: learn about him (scouting shows his true ratings and whether he is a hidden gem or a bust), contact him, offer a scholarship, make a pitch that matches what he cares about, try to sway what he cares about. BUILD.
 - CF-32 School grades (about 14: playing time, contender, exposure, facilities, stadium, campus life, academics, tradition, the coach's prestige and stability, the conference, nearness to home, the path to the pros). Each prospect has a deal-breaker grade; below it he never signs. BUILD.
 - CF-33 Pipelines: regions where a school or a coach recruits better. BUILD.
-- CF-34 Stages: open, top five, top three, a spoken commitment that another top-three school can still flip, a firm commitment. BUILD.
+- CF-34 Stages: open, top five, top three, a spoken commitment that another top-three school can still flip, a firm commitment. BUILD. C1.3a: a firm commitment is final unless his deal-breaker is broken before signing day, and a spoken commitment on signing day signs (D-1044; research part 1, CF-34).
 - CF-35 Campus visits on game weeks: a win helps, a rival visiting the same week is said. BUILD.
 - CF-36 Name-image-likeness offers to prospects: an expected amount by stars and position; offering under it costs interest. BUILD.
 - CF-37 Automatic recruiting for a player who does not want to do it. BUILD: one switch, and "do this week for me".
@@ -88,7 +90,7 @@ The design is in college-06. This is the list to cover.
 
 ### 3.7 The players
 
-- CF-42 Class years (freshman to senior), the redshirt (at most four games, once in a career), graduation, leaving early for the NFL draft, and from 2027 the five-year model (college-02 section 10). BUILD.
+- CF-42 Class years (freshman to senior), the redshirt (at most four games, once in a career), graduation, leaving early for the NFL draft, and from 2027 the five-year model (college-02 section 10). BUILD. C1.3a: corrected by C1.2's D-1034: from 2026-27 Division I eligibility is by age, and the redshirt remains only for players in transition.
 - CF-43 Progression in the offseason by a development trait and by training; weight gain; position changes. BUILD (the NFL game's progression is the base).
 - CF-44 Weekly practice plans for a player or a group: full, limited, none, a week off; experience against wear and injury risk. BUILD.
 - CF-45 Wear and tear by body part within a game and through a season; an injury report; a setting for how many injuries. BUILD (the NFL game's injuries are the base; wear is new).
@@ -105,7 +107,7 @@ The design is in college-06. This is the list to cover.
 
 ### 3.9 The postseason, polls, awards, history
 
-- CF-53 A media poll of 25 and the playoff committee's rankings, each week they are published. BUILD: a poll model written for the game; F-key or menu to hear the top 25 and where the player's team stands. A coaches' poll is added if C1.3a confirms the model has one, and may be added anyway.
+- CF-53 A media poll of 25 and the playoff committee's rankings, each week they are published. BUILD: a poll model written for the game; F-key or menu to hear the top 25 and where the player's team stands. A coaches' poll is added if C1.3a confirms the model has one, and may be added anyway. C1.3a: the model's pages name a media top 25 and the committee's ranking and no coaches' poll; this game adds its own coaches' poll anyway (Q-1027).
 - CF-54 The playoff: 12 teams with first-round games on campus and byes, by the rules of the season (college-02 section 10: the 2025, 2026 and 2027 formats). BUILD, with the format as a league rule the player can choose.
 - CF-55 Conference championship games and the whole bowl season with its tie-ins. BUILD: real bowl names are facts; sponsor names are left out by default (they change yearly and are trademarks).
 - CF-56 The Heisman: a weekly watch list, four finalists, a ceremony. AUDIO FORM: the crew announces the finalists and the winner in a short ceremony.
@@ -185,6 +187,8 @@ The model's recorded commentary, real announcers, licensed music and recorded ba
 
 C1.3a settles these from EA's pages or records them as unknown:
 
+C1.3a: settled in `spec\CFB27_FEATURE_RESEARCH.part01.md` section 3 (Q-1019 answered). In short: the model plays the FBS only; it names a media poll and the committee's ranking; EA states no bowl list, tempo choices, quarter-length values, board size, offer cap, penalty list, pregame or postgame show, salary or contract length; it has a stadium announcer as sound and a yearly coach-point award per job.
+
 - Whether the model's FCS teams are real; its list of bowls; whether it has a coaches' poll by name.
 - The exact order of the offseason weeks and the number of portal weeks.
 - The size of the recruiting board, the scholarship offer cap, the full list of pitches and deal-breakers, the pipeline regions.
@@ -218,7 +222,7 @@ Other sites (SRC-SECONDARY):
 - https://collegefootball.gg/how-each-teams-recruiting-hours-are-determined-in-cfb-27/
 - https://en.wikipedia.org/wiki/EA_Sports_College_Football_27
 
-The pages were read through a tool that summarizes, so every number of the model in this file is "as reported once". The numbers do not matter for the build: the game's own numbers are designed and calibrated in its own sessions (college-06), never taken from the model.
+The pages were read through a tool that summarizes, so every number of the model in this file is "as reported once". C1.3a: every page above was read again in full on 2026-12-11, in a browser as a person reads, because EA's robots file reserves its rights against scraping and text and data mining (D-1042); the dates and the added pages (EA's help article on recruiting, a fan site's recruiting guide) are in the research file's section 2. The numbers do not matter for the build: the game's own numbers are designed and calibrated in its own sessions (college-06), never taken from the model.
 
 ## 11. Added in the review of 2026-12-10 (CF-90 to CF-114)
 
@@ -257,3 +261,13 @@ A second pass over the plan found features that a college football game by ear n
 - CF-112 A new version, on request: F9, About says the installed version and, when the player asks, whether GitHub has a newer release and what its changelog section says. Never by itself (rule 0.15). BUILD if the NFL base lacks it; C0.3 records that. C4.5.
 - CF-113 Data updates that stay small: the repository's data folder has a manifest (the data's date and one hash a file). "Get the latest rosters, teams and schedule" downloads only the files that changed, checks every hash, never replaces a good file with a bad one, and says in one sentence when there is no network. BUILD. With one file a team (college-03 section 8) a whole download would be hundreds of requests each time. Design C2.5, build C4.5.
 - CF-114 Saves that outlive test builds: from test build 0.3.0 on, a dynasty saved by an older build is opened and mended by every newer one (rule 0.32 part 4), or refused in one plain sentence that names the build that can still open it. A test opens one kept save of every published build. BUILD. Testers play a dynasty for weeks; a build that orphans it loses the tester. C7.1 sets the rule, C7.4, C7.13 and C8.3 test it.
+
+## 12. Added in C1.3a (CF-115 to CF-119)
+
+Concepts of the model that no item above covered, found when EA's pages were read in full on 2026-12-11. The full text, sources and dates: `spec\CFB27_FEATURE_RESEARCH.part02.md` section 8.
+
+- CF-115 The coach experience speed: a dynasty setting of three speeds that applies to every coach, the computer's too. BUILD. C2.4a.
+- CF-116 A real play clock for the person's calls, with a warning tone before the cutoff (the model's coach mode closes the talk to the quarterback at 15 seconds and warns with a sound). OPTIONAL, off by default; C2.3 designs it with tempo; the owner's ear at gate G4 keeps or drops it (D-1043).
+- CF-117 Growth by hand: the coach spends a player's growth points himself. LATER (after 1.0). C2.4c records it.
+- CF-118 Spoken hints, off, on or adaptive. LATER unless C6.3a finds it cheap.
+- CF-119 Who is on the field, before the snap: one key reads the eleven men with their wear in a word, Enter swaps one, another key puts the starters back. BUILD. Design C2.3, built with the depth chart (rules 0.30, 0.34); keys in the master list (rule 0.24), never T.
