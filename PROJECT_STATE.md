@@ -50,7 +50,7 @@ The commands are the same for every agent; only the way the agent's tool starts 
   - The sneak push is legal in college, so CF-67 was corrected (D-1050).
   - No free play-by-play copy is clean, so the owner's own CollegeFootballData key is asked again (D-1046, Q-1043).
   - FBS teams tried 25.4 percent of fourth downs in 2024 and made 53.1 percent; they went for two 493 times and made 45.8 percent.
-- Decisions D-1045 to D-1050. Questions: Q-1020 and Q-1023 answered; Q-1022 noted; Q-1001's condition met; new `spec\OPEN_QUESTIONS.part06.md` with Q-1043 (the key, owner-needed before C5.4) and Q-1044 (the UNVERIFIED concepts, C2.3). Nothing asked on GitHub: no player question, no tester yet.
+- Decisions D-1045 to D-1050. Questions: Q-1020 and Q-1023 answered; Q-1022 noted; Q-1001's condition met; new `spec\OPEN_QUESTIONS.part06.md` with Q-1043 (the key; the owner answered "Not now" after the session, so no key and C5.4 fits the published rates) and Q-1044 (the UNVERIFIED concepts, C2.3). Nothing asked on GitHub: no player question, no tester yet.
 - Corrected: college-05 (status line and "C1.3b:" notes in 3.1 to 3.7, 5, 6, 9 and 10.1), college-07 (the C1.3b status line), CF-67 in the feature research.
 - Not done: no national averages were collected (every site with them bars scripts). College kicking numbers by distance were not found. The UNVERIFIED concepts stay for C2.3 (Q-1044).
 - Commits, each pushed to `origin` and the remote tip checked equal: ffc52f1 (the research), abdc9bd (the plan, decisions and questions), then the commit of the lessons, the state files and the next prompt.

@@ -1,6 +1,6 @@
 # NEXT_PROMPT: College Football (collegefootball)
 
-- Updated: 2026-12-11 09:10, after session C1.3b (college plays). Finished. Next: phase CP1, session C1.4, the radio study of rule 0.33.
+- Updated: 2026-12-11 09:14, after session C1.3b (college plays) and your answer on the data key (Q-1043: "Not now"). Finished. Next: phase CP1, session C1.4, the radio study of rule 0.33.
 - Game: College Football. Its folder is `C:\Users\joshk\OneDrive\dev\games\collegefootball`, the game folder and the top of the Git repository; the program is in `game\`. Public repository: https://github.com/joshknnd1982/collegeFootball (remote `origin`).
 - The owner's order, given in C0.3: after each prompt, session and phase, ALL changes go up to his GitHub, in this repository (rule 0.35, r10). Push every commit to `origin`, check that the remote tip equals the local commit, and say so in the report. Never push to `nfl-upstream`.
 
@@ -47,21 +47,22 @@ How to read this file. It is written for any AI coding agent; "the agent" is whi
   - `sync_playbooks.py --check --skip nfl4`, then the sync: all copies identical, nfl4 skipped.
 - NOT RUN: the full suites, the build, an installer. No program code changed, and nobody listened to the game.
 - NOT DONE:
-  - National averages: every site that has them bars scripts. C5.4 gets them with your key, or by a person's reading.
+  - National averages: every site that has them bars scripts. With no key, C5.4 gets them by a person's reading in the browser, or states defaults.
   - College kicking numbers by distance were not found.
   - The UNVERIFIED concepts stay for C2.3 (Q-1044).
 - Lessons B-T191 to B-T193, B-P243 and B-P244, in the master `fixesforgames.part18.md` (now 52.3 KB), synced with `--skip nfl4`.
 - Open questions:
   - Answered: Q-1020 and Q-1023.
   - Q-1022 keeps C2.3, with the real tempo choices settled.
-  - Q-1001's condition is met, so it is asked again as Q-1043.
+  - Q-1001's condition was met, so it was asked again as Q-1043.
   - New: `spec\OPEN_QUESTIONS.part06.md`, with Q-1043 (the key) and Q-1044 (the UNVERIFIED concepts).
+  - Q-1043 answered by you after the session: "Not now". So there is no key: C5.4 fits the game to the published rates and says which numbers are defaults. It is not asked again, and you may give a key at any time.
   - Still open, each with its session: Q-1022 (C2.3), Q-1025 (C2.4b), Q-1033 (C1.4), Q-1034 (C2.6), Q-1044 (C2.3).
   - Nothing went to GitHub: no question is a player's to answer, and the repository has no tester yet.
 
 Decisions made automatically in C1.3b (each can be overturned in a sentence):
 - D-1045: the plays research is the authority on college plays; college-05 keeps the design.
-- D-1046: no free copy of play-by-play is used; the clean route is your own CollegeFootballData key.
+- D-1046: no free copy of play-by-play is used; the clean route would be your own CollegeFootballData key, and with your "Not now" C5.4 uses the published rates.
 - D-1047: pages are saved only from hosts with a recorded terms verdict; barred sites are read by a person, notes only.
 - D-1048: option plays are reads of named defenders, with no perimeter cut blocks.
 - D-1049: thirteen offensive styles; the defense as a front family with a coverage style (C2.3 may change it with a reason).
@@ -69,7 +70,7 @@ Decisions made automatically in C1.3b (each can be overturned in a sentence):
 
 ## Owner-needed (one at a time; the recommended answer first)
 
-1. Q-1043, needed by C5.4 and blocking nothing before then: will you get a free CollegeFootballData key? Recommended: yes. It is the only clean source of real college play-by-play for tuning the game's numbers. The key would stay in your own settings, never on GitHub, and no data rows would ever be published. Without it, the game is tuned to a few published rates and says which numbers are guesses.
+1. Nothing is needed to start C1.4.
 2. Before session C4.2 (gate G1, Q-1000): real college players' names in the public repository. Recommended: yes, as your rules 0.19, 0.32 and r13 say, with the four safeguards (the players in a separate data file, a made-up-rosters option, removal on request, facts only).
 3. Optional, at the first listening (G3, Q-1041): braille display output. Recommended: no for version 1.0.
 4. When you like: restart the PC once (it frees the empty `nfl4\game` folder) and empty the Windows Recycle Bin.

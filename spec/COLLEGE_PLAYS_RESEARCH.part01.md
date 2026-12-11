@@ -32,7 +32,7 @@ What it is. A study of the plays of real college football: the option, the run-p
    - the fair-catch kick;
    - the try from the 3;
    - overtime two-point tries.
-7. Q-1020, the data (7.1). Free play-by-play copies exist for FBS and FCS from 2004 on, but each carries its source's bar on collecting or re-publishing. The clean route is CollegeFootballData with the owner's own free key. The owner is asked once more (Q-1043), with yes recommended, needed by C5.4. Division II, Division III and the NAIA have no public play-by-play.
+7. Q-1020, the data (7.1). Free play-by-play copies exist for FBS and FCS from 2004 on, but each carries its source's bar on collecting or re-publishing. The clean route is CollegeFootballData with the owner's own free key. The owner was asked once more (Q-1043) and answered "Not now" on 2026-12-11, so C5.4 fits the published rates. Division II, Division III and the NAIA have no public play-by-play.
 8. Q-1023, the coaches' decisions (7.2). FBS teams tried 25.4 percent of fourth downs in 2024 and made 53.1 percent of the tries. They went for two 493 times in 2024 and made 45.8 percent. No open data on clock decisions exists. An open fourth-down model gives a structure to follow.
 9. Corrections:
    - college-05 section 5 (its style list; the defensive styles as two values);
