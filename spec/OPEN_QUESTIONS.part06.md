@@ -24,3 +24,12 @@ Session C1.4 (2026-12-11), the sweep of Q-1000 to Q-1045 (listed by a script):
 - Q-1045 is one a player could answer, but the college repository has no tester yet, so it waits for C2.6 and is asked on GitHub when the game has testers (rule 0.41), as C1.3b did.
 
 - **Q-1045 A neutral radio crew, or a home crew for the player's team?** Why: the real school networks lean to their own team (they name it up to twice as often as the other, and some say "we" for it), while the national calls are even (`spec\RADIO_COLLEGE_FOOTBALL_STYLE.md` sections 2 and 4). A home crew sounds like a school's own radio; a neutral one fits any matchup. Status: accepted-default (D-1052): neutral by default; C2.6 decides whether a home crew is a setting. Answers-by: C2.6, then testers on GitHub (rule 0.41) once the game has them. Tag: PLAN. Session: C1.4.
+
+Session C1.5 (2026-12-11), the sweep of Q-1000 to Q-1045 (listed by a script, `work\c15\list_questions.py`), with the requirements file:
+- No question was answered by C1.5: the requirements needed no new evidence, and each item's verdict names the question that may still change it (part 5 section 11 of `spec\COLLEGE_REQUIREMENTS`).
+- Still open, each with its session: Q-1022 (C2.3), Q-1025 (C2.4b), Q-1034 (C2.6); partly answered: Q-1024 (C2.5), Q-1031 (C2.4a), Q-1040 (C3.1).
+- Owner-needed and blocking nothing now: Q-1000 (gate G1, before C4.2), Q-1002 (the listening gates), Q-1041 (gate G3).
+- Accepted defaults kept: Q-1005, Q-1006, Q-1008, Q-1012, Q-1013, Q-1016, Q-1017, Q-1021, Q-1026, Q-1027, Q-1028, Q-1029, Q-1035, Q-1036, Q-1039, Q-1042, Q-1044, Q-1045; the other nineteen are answered.
+- New: Q-1046. It and Q-1045 are ones a player could answer, but the college repository has no tester and no issue yet, so both wait and are asked on GitHub when the game has testers (rule 0.41).
+
+- **Q-1046 Is a time out asked for during a play still charged when the play stopped the clock anyway?** Why: rule 0.42 keeps a T pressed while the ball is live and calls the time out when the play ends; when the play itself stops the clock (a score, an incomplete pass, a change of possession), the time out saves no time, and rule 0.42 (5) asks each game to decide. Status: accepted-default (D-1054): it is charged, as in the NFL game (nfl4 D-251, Q-104). Answers-by: C3.2 builds and tests the default; testers on GitHub (rule 0.41) once the game has them. Tag: PLAN. Session: C1.5.

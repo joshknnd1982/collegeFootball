@@ -177,3 +177,13 @@ Found missing in a second pass. Each names the session that designs and the sess
 - DY-65 Future non-conference games as agreements: a home-and-home pair or a neutral-site game for later seasons is made in the preseason and kept in the save; when a conference change forces a cancellation the cost in budget is said first. It widens DY-48 and DY-49. Build C7.10.
 - DY-66 What cannot be undone asks once, with "no" as the first answer, and says the cost: cutting a player, burning a redshirt (DY-02 already warns), dismissing a coordinator, leaving for another school, retiring. Deleting a dynasty follows rule 0.23. The last roster move of a stage can be taken back until the stage ends. Build C7.11.
 - DY-67 Real people and made-up news. With real players' names in the game (CQ-1), the news, the crew and the reports say only what the simulation's football produced: games, statistics, injuries on the field, awards, depth-chart moves, transfers, commitments. The game never invents trouble off the field (studies, discipline, arrests), a quote, or a private fact for a named player or coach, real or made-up. Academic and discipline systems are therefore NOT BUILT, and this line is here so that no later session adds them by habit. A test scans the news and crew pools for such words. Design C2.4d, test C7.12.
+
+## 15. Added in C1.5 (DY-68 to DY-72)
+
+Requirements of sections 2, 3 and 12 above that had no ID, found when the requirements were merged on 2026-12-11 (`spec\COLLEGE_REQUIREMENTS.part05.md` section 10, D-1053).
+
+- DY-68 The Franchise's NFL parts leave the player's path: trades are gone; the draft, contracts, the cap, the market, the practice squad, injured reserve, the NFL calendar and the Hall of Fame are replaced as section 2 says (the ring of honor and retired numbers in the Hall's place). Design C2.4a, build C7.1; the no-NFL-word test is switched on for the Dynasty's area.
+- DY-69 The Dynasty's own save: a new save marker at its own format 1; a saved NFL franchise is refused in one plain sentence and never converted (section 2). Design C2.4a, build C7.1.
+- DY-70 The twelve stages of a Dynasty year in order (section 3), each with its menu items and to-do list, simulated through on request, its dates and counts from the season's rules year. Design C2.4a, build C7.1.
+- DY-71 The Dynasty guide for players, `game\README_college_rules_and_dynasty.md`, which replaces the NFL game's rules-and-franchise guide (section 12). Build C7.11.
+- DY-72 A spoken time budget for a Dynasty week, by hand and with recruiting automated, set in C2.4a and kept by a test in C7.12 (section 12; risks R-3 and R-13).

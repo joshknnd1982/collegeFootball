@@ -271,3 +271,14 @@ Concepts of the model that no item above covered, found when EA's pages were rea
 - CF-117 Growth by hand: the coach spends a player's growth points himself. LATER (after 1.0). C2.4c records it.
 - CF-118 Spoken hints, off, on or adaptive. LATER unless C6.3a finds it cheap.
 - CF-119 Who is on the field, before the snap: one key reads the eleven men with their wear in a word, Enter swaps one, another key puts the starters back. BUILD. Design C2.3, built with the depth chart (rules 0.30, 0.34); keys in the master list (rule 0.24), never T.
+
+## 13. Added in C1.5 (CF-120 to CF-125)
+
+Requirements the plan held in `college-05` and `college-03` without an ID, found when the requirements were merged on 2026-12-11 (`spec\COLLEGE_REQUIREMENTS.part05.md` section 10, D-1053). Each now has its line, its session and its test in the requirements.
+
+- CF-120 The computer coach's game management under college rules: fourth downs, the try and the two-point choice, overtime, the late clock, kicks, accepting or declining penalties, routs, resting starters (`college-05` section 10.1). BUILD. Design C2.3, build C5.3, fit in C5.4; the W key's suggestion uses the same tables.
+- CF-121 The outcome models calibrated to college numbers, level by level: the gap between unequal teams, kicking by distance, the option and run-pass-option models (`college-05` section 6). BUILD. Design C2.3, build C5.4, with the published rates and stated defaults while there is no CollegeFootballData key (Q-1043).
+- CF-122 The defensive calls of college football: the base fronts (4-2-5, 3-3-5, 3-2-6, the tite and three-high forms), coverages, pressures, the read tags against the option, field and boundary alignment (`college-05` section 3.6, D-1049). BUILD. Design C2.3, build C5.1.
+- CF-123 College special-teams plays and choices: the sky kick, the surprise onside kick, the kick-off fair catch, the rugby and shield punts, the quick kick, the swinging gate, the jumbo package (`college-05` section 3.7, D-1050). BUILD. Design C2.3, build C5.1; the kicking rules themselves are C3.5's.
+- CF-124 A plain description of every new play, front and choice (rule 0.25, at most 35 words), the glossary's college words and the plays guide made from them (`college-05` section 7). BUILD. C5.6.
+- CF-125 Names said right: the spoken form and the voices' respelling of every school, nickname, stadium and trophy that a voice gets wrong, and of players' names by rule, the schools' printed guides and the customize file (`college-03` section 10, Q-1017). BUILD. Design C2.5, build C4.1 and C4.3.
