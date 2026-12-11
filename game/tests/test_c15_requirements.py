@@ -8,6 +8,12 @@ verdict (IN 1.0, OPTIONAL, LATER, NOT BUILT), the sessions that build it and the
 that the plan lacks. It also names every standing rule 0.10 to 0.44 and every open question of the college game, and
 its counts section agrees with its lines. Every part is ASCII, LF and under 55,000 bytes (AGENTS.md: no part past
 55 KB).
+
+C1.6 (D-1060) froze the file as version 1 after its audit (spec/COLLEGE_REQUIREMENTS_AUDIT.md): part 1 carries the
+frozen status line, and from then on an item changes only through a decision that names it. The audit found 37
+items with no design session and two whose design session could come after their build, so every IN 1.0 and
+OPTIONAL item now has a design session, and one first built in CP3 or CP4 is designed in a session that college-07
+runs before that phase (CP3 needs only C2.1 and C2.2; test build 0.1.0 comes after C2.5 too).
 """
 import re
 from pathlib import Path
@@ -25,6 +31,9 @@ SESSION = re.compile(r"^(C0\.1b?|C0\.[23]|C1\.[1-6]|C1\.3[ab]|C2\.[1-36]|C2\.4[a
                      r"|C5\.[1-6]|C6\.[124]|C6\.3[ab]|C7\.(?:[1-9]|1[0-3])|C8\.[1-3]|C9\.1|C10\.1|C11\.[12]"
                      r"|C12\.[1-7]|CP12|upkeep)$")
 BUILDS = ("0.1.0", "0.2.0", "0.3.0", "0.5.0")
+FROZEN = "Status: Version 1, frozen 2026-12-11 in session C1.6 (D-1060)."
+# college-07: CP3 needs only C2.1 and C2.2; CP4 (test build 0.1.0) also comes after C2.5.
+DESIGNED_BEFORE = {"C3.": {"C2.1", "C2.2"}, "C4.": {"C2.1", "C2.2", "C2.5"}}
 
 
 def parts():
@@ -99,6 +108,30 @@ def test_every_item_has_a_verdict_sessions_and_a_test():
         if design:
             for name in [s.strip() for s in design.split(",")]:
                 assert SESSION.match(name), f"{item_id}: unknown design session {name!r}"
+
+
+def test_the_file_is_frozen_as_version_1():
+    lines = parts()[0].read_text(encoding="ascii").splitlines()
+    status = [line for line in lines if line.startswith("Status: ")]
+    assert len(status) == 1 and status[0].startswith(FROZEN), status
+    assert "DRAFT" not in whole_text()
+    decisions = "\n".join(p.read_text(encoding="utf-8") for p in SPEC.glob("DECISIONS.part*.md"))
+    assert re.search(r"^- \*\*D-1060 .*frozen", decisions, re.M), "D-1060, the freeze, is not recorded"
+    assert (SPEC / "COLLEGE_REQUIREMENTS_AUDIT.md").is_file()
+
+
+def test_every_built_item_is_designed_before_its_build():
+    for item_id, body in items():
+        word = VERDICT.search(body).group(1)
+        if word not in ("IN 1.0", "OPTIONAL"):
+            continue
+        design = field(body, "Design")
+        assert design, f"{item_id}: no design session"
+        designs = {s.strip() for s in design.split(",")}
+        first = field(body, "Build").split(",")[0].strip()
+        for phase, allowed in DESIGNED_BEFORE.items():
+            if first.startswith(phase):
+                assert designs & allowed, f"{item_id}: built in {first}, designed only in {sorted(designs)}"
 
 
 def test_no_note_is_left_for_the_writer():

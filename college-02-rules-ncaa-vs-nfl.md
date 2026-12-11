@@ -201,3 +201,9 @@ The reading of the whole book (2026-12-10) found these differences or college ru
 - CR-109 Fouls the booth may create (12-3-8).
 - CR-110 Correcting the down (12-3-6-f).
 - CR-111 What is reviewable on field goals, a passer ruled down, a spot against a line (12-3-1-b, 12-3-3-d-3, 12-3-3-e).
+
+## 15. Added in C1.6 (CR-112)
+
+C1.6 (2026-12-11), the audit of `spec\COLLEGE_REQUIREMENTS`, found one requirement of the plan with no item: CD-5 (D-1004) gives the game one rule set, but no CR item carried taking the Classic mode and the N. F. L. rules mode out of the player's path, so session C3.1 had no item and no test (`spec\COLLEGE_REQUIREMENTS_AUDIT.md`, D-1056).
+
+- CR-112 One rule set, college rules: the Classic mode and the N. F. L. rules mode leave the player's path; no menu, setting, save or key offers them; the engine and its rule hooks stay (CD-5, D-1004). C2.1 sets the order, C3.1 does it.

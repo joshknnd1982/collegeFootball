@@ -73,6 +73,7 @@ Each session writes its own spec file, in parts under 55 KB, every fact tagged. 
   Model: Tier 3, effort high.
   STATUS 2026-12-11, C1.5 DONE (Opus 5.5, effort high, four Tier 2 helpers that only read): `spec\COLLEGE_REQUIREMENTS.part01.md` to `part05.md` (DRAFT for C1.6): every CR, CF and DY item with its verdict (IN 1.0, OPTIONAL, LATER, NOT BUILT), the research that settles it, its design and build sessions, the test build that first carries it and the test that will prove it; the owner's rules r1 to r14 and the standing rules 0.10 to 0.44 in their college form; the gaps; the questions Q-1000 to Q-1046; the counts. The plan's requirements with no ID became CF-120 to CF-125 (college-04 section 13) and DY-68 to DY-72 (college-06 section 15). Decisions D-1053 to D-1055; Q-1046 new. `game\tests\test_c15_requirements.py` checks the count. No program code changed.
 - C1.6 The audit and the freeze. A fresh reviewer (another session or a subagent that did not write C1.5) checks the requirements against the research and the owner's rules r1 to r14 and the standing rules; the findings are settled; the file is frozen with a version. Later changes go into DECISIONS.
+  STATUS 2026-12-11, C1.6 DONE (Opus 5.5, effort high, four Tier 2 helpers that only read): the audit `spec\COLLEGE_REQUIREMENTS_AUDIT.md`, 77 findings, every one settled (37 items given a design session, tests that would have pinned a wrong rule corrected against the research, CF-84 brought into 1.0, the gap CR-112 added); the requirements frozen as version 1 and the test requiring it (D-1060); Q-1045 and Q-1046 asked on GitHub, issue 1 (D-1057); decisions D-1056 to D-1060. Phase CP1 is done; next C2.1.
   Model: Tier 3, effort high, the reviewer fresh.
 
 ## CP2 Design
@@ -96,7 +97,7 @@ CP3 needs only C2.1 and C2.2, so the rules build may start while the later desig
 
 Each session builds the named CR items of college-02 with tests made of hand-derived draws, keeps the suite green, and updates the conformance table (CR ID to test).
 
-- C3.1 The switch. Adds `CollegeRules` (first as a copy of the NFL answers) and `rules_college.py`; makes it the only rule set a player can choose; removes the Classic switch, its menu, its golden transcript and its own tests in the order C2.1 set; the engine and its hooks stay.
+- C3.1 The switch. Adds `CollegeRules` (first as a copy of the NFL answers) and `rules_college.py`; makes it the only rule set a player can choose; removes the Classic switch, its menu, its golden transcript and its own tests in the order C2.1 set; the engine and its hooks stay (CR-112, added in C1.6).
   Model: Tier 3, effort high. It reaches across the program.
 - C3.2 The clock: CR-11 to CR-23. Then a 10,000-game measurement of plays a game against the college target.
   Model: Tier 3, effort high (the NFL clock session needed the strong tier and a fresh review found a major fault).
@@ -249,15 +250,15 @@ One session is split: C6.3 becomes C6.3a (Play Now made whole, as written above,
 - C2.4a also: the single season (CF-90), the settings' defaults (DY-57), the rule for saves across builds (CF-114), the target length of a game and of a season by ear (CQ-57).
 - C2.4b also: athletes and early enrollees (DY-61). C2.4c also: the spring game's cost (CF-95). C2.4d also: the coach's contract, the coordinator's seat, the rule on made-up news (DY-58, DY-59, DY-67). C2.4e also: projections (DY-63).
 - C2.5 also: team ratings and the power rating (CF-99, CF-100), the list of player types (CF-106), the data manifest (CF-113), the place data's format.
-- C2.6 also: the sound cues and the field-position cue (CF-101, CQ-63), the college moments (CF-111).
+- C2.6 also: the sound cues and the field-position cue (CF-101, CQ-63), the college moments (CF-111), the second crew (CF-84, C1.6).
 - C3.2 also: CR-73, CR-74, CR-76. C3.6 also: CR-75. C3.8 also: the rules half of CF-103.
 - C4.1 also: the list component (CF-102) and the team ratings said in the team choice (CF-99).
 - C4.3 also: the ratings script run, the player types assigned, editing a team (CF-99, CF-106, CF-107).
 - C4.5 also: the manifest and the small download, the version check (CF-113, CF-112).
 - C5.3 also: the player's own playbook and call sheets, the game-management tables built (CF-105; college-05 section 10.1).
-- C6.1 also: the favourite's words and the college moments' lines (CF-100, CF-111). C6.2 also: the sound cues and the place (CF-101, CF-110).
+- C6.1 also: the favourite's words and the college moments' lines (CF-100, CF-111), the second crew after the first (CF-84, C1.6). C6.2 also: the sound cues and the place (CF-101, CF-110).
 - C7.1 also: playing part of a game inside the week, the opponent's report, the save rule (CF-93, CF-109, CF-114).
-- C7.3 also: the single season, the season's statistics and report, weekly honours, projections, who may play in the postseason (CF-90, CF-97, CF-98, DY-62, DY-63, DY-64).
+- C7.3 also: the single season, the season's statistics and report, weekly honours, projections, who may play in the postseason, the weekly show on the polls and the award watch (CF-90, CF-97, CF-98, DY-45, DY-62, DY-63, DY-64).
 - C7.6 also: team needs, athletes and early enrollees, types for prospects (DY-60, DY-61, CF-106).
 - C7.9 also: the contract and the coordinator's seat (DY-58, DY-59). C7.10 also: sharing by file and future games (CF-108, DY-65).
 - C7.11 also: the settings list, the questions before what cannot be undone, the Dynasty half of CF-103 (DY-57, DY-66).
