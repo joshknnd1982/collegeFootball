@@ -19,4 +19,6 @@ r12. repo must be public.
 r13. claude must research college football rules, teams, players, coaches, etcetera and implement them all into the college football audiogame.
 r14. game must be written in python like all other audiogames that I make.
 
-(r8 to r14 added 2026-11-13 at the owner's word. How each rule is carried out: college-00-master-plan.md, section "The owner's rules".)
+r15. this game will always be free, and it is for people **who are blind.** So we can take liberty with audio, sounds and music. But it must be american college football audio sources, music, sounds, bands, crowds, and so on.
+
+(r8 to r14 added 2026-11-13 at the owner's word. How each rule is carried out: college-00-master-plan.md, section "The owner's rules". r15 added 2026-12-11 at the owner's word ("in a markdown file, ensure that [the agent] understands that this game will always be free, and it is for people who are blind..."); his request of the same day for realistic crowd sounds, college band music and sound effects, "preferably using youtube audio", is planned in college-09-real-college-sound.md.)

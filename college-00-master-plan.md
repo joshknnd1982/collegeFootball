@@ -25,6 +25,7 @@ All in `C:\Users\joshk\OneDrive\dev\games\collegefootball`. Each is under 55,000
 - `college-06-dynasty-mode.md`: the Dynasty, as items DY-01 to DY-67, and how the Franchise becomes it.
 - `college-07-phases-and-sessions.md`: phases CP0 to CP12, every session with its model and effort, and the list of the review's items by session.
 - `college-08-open-questions-and-risks.md`: what is open, who answers it, and the risks.
+- `college-09-real-college-sound.md` (added 2026-12-11 at the owner's word): the sub-plan for real crowd sounds, real college band music and real sound effects from American college football sources (YouTube among them), phase CPS, sessions CS.1 to CS.7; the owner's rule r15 and the use of ffmpeg.
 - `NEXT_PROMPT.md`: where we are and the prompt for the next step, rewritten whole after every completed prompt, phase and session (the owner's rule 0.44 of 2026-12-10; it was `NEXT_PROMPT.txt` until C0.2).
 - `PROJECT_STATE.md`, `SESSION_LOG.md`: the college game's state files. The NFL game's own state files are in `nfl-baseline\`, as a record only.
 - Working material, never committed: `work\rulebooks\ncaa_football_rules_2026.pdf` and `nfl_rules_2026.pdf`; the NFL game's kept scratch scripts in the rest of `work\`.
@@ -47,6 +48,7 @@ A session reads `college.md`, this file and `NEXT_PROMPT.md` always, and the oth
 - r12 The repository is public: created public in C0.1b on 2026-12-10 and checked there (gh says PUBLIC; the page answers without sign-in).
 - r13 Research of college rules, teams, players, coaches and the rest, and all of it built into the game: phase CP1 (seven research sessions, every fact tagged with its source), then CP3 (rules), CP4 (teams, players, coaches), CP5 (plays), CP7 (the Dynasty's real-world rules).
 - r14 Written in Python: the program stays the NFL game's Python 3.14 code; no other language is introduced; sound math stays without numpy unless the owner chooses it (rule 0.11).
+- r15 (2026-12-11) Always free, made for blind players, so the sound may take liberty with audio, sounds and music, but every sound, song, band and crowd comes from American college football: college-09 section 0 says what that liberty allows and which limits stay (no real person's speech, no commercial records, no broadcast audio, a ledger, true notices, removal on request); phase CPS carries it out.
 
 ## 4. The standing rules that shape this game
 
@@ -59,7 +61,7 @@ The rule files (`AGENTS.md` and its parts) apply in full. The ones that need a c
 - 0.22 The T key calls a timeout at once: kept as built; the college rule is NCAA 3-3-4.
 - 0.27, 0.33, 0.36 The radio crew, modelled on real broadcasts, with the excited voice: a college crew with new made-up names; the study of real college radio broadcasts is session C1.4.
 - 0.30, 0.34, 0.40 Depth charts, the order moved man by man, each real position on its own, returners like every man, one whistle: kept as built. Their NFL-only parts have college forms: the practice squad's like is the redshirt and scout team; free agents' like is the transfer portal; injured reserve's like is "out for the season" with the medical hardship year (college-06, DY-09, DY-14, DY-15).
-- 0.31 No music and no celebration sounds unless the player or the developer adds them: the school sound slots of CF-80 follow this.
+- 0.31 No music and no celebration sounds unless the player or the developer adds them: the school sound slots of CF-80 follow this. AMENDED 2026-12-11: the owner, as the developer, asks for real college band music and crowd celebrations (college-09, SD-2), so they ship and play by default, and the player can switch the band off.
 - 0.35, 0.37, 0.39 Every commit pushed; test installers as pre-releases; the changelog kept on GitHub: as r10 and r11.
 - Section 10 Sounds and licence: Jim Kitchen's sounds ship as in the NFL game, with the same truthful note; the licence is MIT.
 
@@ -99,6 +101,7 @@ Details, sessions, models and efforts: college-07.
 - CP7 Dynasty (13): the frame; standings and polls; the postseason and awards; test build 0.3.0; the players through the years; recruiting in two sessions; the portal; the coach, director and budget; schedules, custom conferences and create a school; several coaches and the menus; the long runs; test build 0.5.0.
 - CP8 Verification (3), CP9 to CP11 compile, installer, release 1.0.0 (4).
 - CP12 After 1.0: Division II, Division III, the NAIA, the junior colleges, the player career, real history.
+- CPS Real college football sound (7, added 2026-12-11; college-09): the sources and the sound list (CS.1, before C2.6); crowds, bands and field sounds collected (CS.2 to CS.4); the engine for real sound (CS.5, before C6.2); each school's band (CS.6); the check and the listening before test build 0.2.0 (CS.7).
 
 The owner is needed at seven points only (college-07, "Owner gates"): one decision, one optional sign-up, four listening rounds and the word for 1.0.0.
 

@@ -31,6 +31,7 @@ The owner is needed only at these points; everything else runs without him.
 - G2, optional, in C1.2: a free API key for CollegeFootballData (a sign-up only he can do).
 - G3 to G6: listening to the test builds after C4.6, C6.4, C7.4 and C7.13 (the PLAYTEST_LIST says what to listen for).
 - G7: the word "release 1.0.0" (C11.1).
+- GS1 (added 2026-12-11, recommended, may be folded into G4): after CS.4, the owner hears the real crowd, band and field sounds by number and keeps or rejects each (college-09 section 7). Optional owner steps of phase CPS: a free Freesound account, the testers' call for recordings, letters to band offices (college-09 section 11).
 
 ## CP0 Set-up: the folder, the repository, the name
 
@@ -159,6 +160,16 @@ Each session builds the named CR items of college-02 with tests made of hand-der
 - C6.4 Test build 0.2.0 and the owner's listening. Gate G4.
   Model: Tier 2, effort medium.
 
+## CPS Real college football sound (r15; added 2026-12-11; the detailed plan is college-09)
+
+The owner asked on 2026-12-11 for realistic crowd sounds, realistic college band music and realistic sound effects, preferably from YouTube and other public American football sounds, and gave rule r15 (always free, for blind players, liberty with sound, American college football sources only). `college-09-real-college-sound.md` is the whole plan: the limits that stay, the sources in order, the sound list, the recipe with ffmpeg and yt-dlp, the game side, the school map, the tests, decisions SD-1 to SD-9, questions SQ-1 to SQ-6 and risks R-S1 to R-S7. The sessions, where each fits, and their starting model and effort:
+
+- CS.1 Sources and the sound list (research and records, no program code): before C2.6. Model: Tier 3, effort high.
+- CS.2 Crowds, CS.3 Bands (generic), CS.4 Field sounds (sound files only, no program code): after C2.6; they may run while CP3 or CP4 is under way, one writer at a time. Model: Tier 2, effort high (CS.4 medium). Then gate GS1.
+- CS.5 The engine for real sound: after C2.6, before C6.2. Model: Tier 3, effort high if the mixer must change, else Tier 2, effort high.
+- CS.6 The school map (every FBS, then every FCS school's band and tradition sounds): after C4.1, before C6.4; may split into CS.6a and CS.6b. Model: Tier 2, effort high.
+- CS.7 The check (a fresh Tier 3 reviewer that only reads) and the listening, folded into G4: before C6.4. Model: Tier 2, effort medium; reviewer Tier 3, effort high.
+
 ## CP7 Dynasty (r4)
 
 Built from the frozen design of C2.4a to C2.4e. Each session keeps a many-season soak running against a control from its first hour (the NFL game's lesson: the soaks, not the unit tests, find the real faults).
@@ -231,7 +242,7 @@ Each is its own run of sessions (research, data, the level's play-off and rules,
 
 ## How big this is
 
-66 sessions to version 1.0 as planned here (65 before the review of 2026-12-10 split C6.3): 36 judgment sessions on Tier 3 and 30 routine ones on Tier 2 or Tier 1. For scale: NFL Football 4 went from its first session to 1.0.0 in a month of many sessions a day, and the college game starts from its finished program, tools and rules. The first thing the owner hears is test build 0.1.0, after 23 sessions when only the research and design that CP3 and CP4 need are done first (CP0; C1.1 and C1.2; C2.1, C2.2 and C2.5; CP3; CP4). The Dynasty is the largest phase by far (5 design sessions and 13 build sessions).
+73 sessions to version 1.0 as planned here: 66 (65 before the review of 2026-12-10 split C6.3) and the 7 of phase CPS added on 2026-12-11 (college-09). Of the 66: 36 judgment sessions on Tier 3 and 30 routine ones on Tier 2 or Tier 1; of the 7: CS.1 and CS.5 on Tier 3, the other 5 on Tier 2. For scale: NFL Football 4 went from its first session to 1.0.0 in a month of many sessions a day, and the college game starts from its finished program, tools and rules. The first thing the owner hears is test build 0.1.0, after 23 sessions when only the research and design that CP3 and CP4 need are done first (CP0; C1.1 and C1.2; C2.1, C2.2 and C2.5; CP3; CP4). The Dynasty is the largest phase by far (5 design sessions and 13 build sessions).
 
 ## The review of 2026-12-10: where the added items go
 
