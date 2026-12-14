@@ -1,6 +1,6 @@
 # Fixes for games: everything learned so far, so no game repeats it
 
-Owner: Josh Kennedy. Kept by the agent. Mapped in `AGENTS.md` (rule 0.9). Master copy: `C:\Users\joshk\OneDrive\dev\games\fixesforgames.md`, identical copies beside every `AGENTS.md` (dev, games, kitchensinc, each game folder). First game: Brain (2026-10-12 to 2026-10-13).
+Owner: Josh Kennedy. Kept by the agent. Mapped in `AGENTS.md` (rule 0.9). Master copy: the parts in `C:\Users\joshk\OneDrive\dev\fixes\`; identical copies sit beside the `AGENTS.md` of kitchensinc and of each game folder. First game: Brain (2026-10-12 to 2026-10-13).
 
 ## How this file works (the agent: follow it every session)
 1. Before S6.1, S7.1, S9.1, S10.1 and S11.1 of a game, read section A (the checklist) and the entries of section B that name your phase. Do not rediscover a fix that is written here.

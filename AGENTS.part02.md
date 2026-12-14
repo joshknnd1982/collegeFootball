@@ -119,7 +119,7 @@ games/<slug>/
   release/        Installer script, builds, portable zip, checksums, notes (attached to release, not committed); optional linux/ android/ macos/ ios/.
   PROJECT_STATE.md (phase, session, status, blockers), SESSION_LOG.md, NEXT_PROMPT.md
 ```
-Root: `fixesforgames.md` (0.9), `shared/starter-kit/` (the proven code and tools to start every game from, `shared/starter-kit/README.md`), `tools/` (scripts, downloaded tools with versions and hashes, `sound_review` listening tool, `MODEL_GUIDE.md` model and effort guide, 3.4; `JAWS_GUIDE.md` JAWS research, only if JAWS support is chosen, 7.3.1), `shared/` (reusable speech layer, customization-file code).
+Root: `fixes/fixesforgames.md` (0.9; a game folder keeps its copy at its top), `shared/starter-kit/` (the proven code and tools to start every game from, `shared/starter-kit/README.md`), `tools/` (scripts, downloaded tools with versions and hashes, `sound_review` listening tool, `MODEL_GUIDE.md` model and effort guide, 3.4; `JAWS_GUIDE.md` JAWS research, only if JAWS support is chosen, 7.3.1), `shared/` (reusable speech layer, customization-file code).
 
 ---
 
